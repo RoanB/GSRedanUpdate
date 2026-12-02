@@ -7,7 +7,7 @@
  * title, download password hash, etc.). Read via static helpers; admin
  * edits persist through the model.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

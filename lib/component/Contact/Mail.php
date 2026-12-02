@@ -17,7 +17,7 @@ declare(strict_types=1);
  * (session language), not in the site default: the submitted text is
  * already in that language, and the club is Brussels-multilingual.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Contact_Mail {

@@ -13,7 +13,7 @@ declare(strict_types=1);
  * endpoint. robots.txt lives on the other side of the media detector and is
  * served by App\Front\Event\Media — see that file for why.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

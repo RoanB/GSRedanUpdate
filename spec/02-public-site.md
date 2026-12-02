@@ -6,6 +6,87 @@
 `../gsredanupdate` (the deployed site at https://gsredanupdate.buysse.io/),
 looking exactly like it, with FR/NL/EN switchable.
 
+## Performance pass, 2026-10-21 (Lighthouse mobile 93 → target 100)
+
+[Decision 2026-10-21] The homepage scored 93/100 with four scored offenders:
+render-blocking requests (860 ms), a short-cached asset set (179 KiB), image
+delivery (68 KiB) and the network dependency tree, plus a wrong-MIME image
+diagnostic. All are fixed by app-owned changes; no vendor package was
+touched (lib/external/packages is the composer vendor-dir, edits there are
+lost on update).
+
+- **Inlined CSS.** `layout.public.twig` carries one `<style>` block with
+  Bootstrap 5.3.3 (verbatim from jsDelivr, sourcemap comment stripped) plus
+  the minified design css (csso over `media/css/styles.css`). The two
+  render-blocking `<link rel=stylesheet>` (jsDelivr bootstrap, local
+  `styles.css?v=`) are gone, as is every `<link rel=preconnect>`; there are
+  no third parties left on the critical path. Regeneration procedure is
+  written into the twig comment next to the block. **Guard:** minified css
+  can form `{#` the moment an id selector follows an opening brace
+  (`@media (min-width:992px){#mainNav…`), and twig treats `{#` as a
+  comment opener that swallows everything to the next `#}` — it silently
+  cut ~17 KB of css out of the render once. Inline-ready css always gets
+  `{#` → `{ #` (a space after the brace; css parses identically).
+- **Self-hosted fonts.** Baloo 2 and Nunito woff2 (latin + latin-ext only —
+  FR/NL/EN never need devanagari/cyrillic/vietnamese) live in
+  `app/front/media/font/`; the `@font-face` block points at them, the two
+  latin files are preloaded, the `fonts.googleapis.com`/`fonts.gstatic.com`/
+  `cdn.jsdelivr.net`/`unpkg.com` preconnects are gone.
+- **AVIF with webp fallback.** Every public photo has an `.avif` sibling in
+  `media/image/` (magick -quality 45 for the banners, 50 for content):
+  the hero background via `image-set(url() type('image/avif'), url()
+  type('image/webp'))` over a plain webp declaration, and each `<img>`
+  wrapped in `<picture>` with an avif `<source>`. Preloads pair up per
+  breakpoint with `type=` hints, so a browser downloads exactly one
+  variant. The mobile LCP hero goes from a 104.6 KB webp portrait to a
+  42.3 KB avif.
+- **Local bootstrap JS.** The public layout's `bootstrap.bundle.min.js`
+  moved from jsDelivr to `media/javascript/` (same bytes, `?v=` bumped)
+  and it already was `defer`, so TBT stays 0; the last jsDelivr request is
+  gone from the public pages.
+- **App-owned media serving with real cache lifetimes.** `config/core.php`
+  sets `detect_media' => false`, which makes
+  `\Skeleton\Application\Web::run()` skip the framework's media detector
+  (in the composer vendor dir: 30-minute `Expires`, no `max-age`,
+  images as `application/octet-stream`; its whole pipeline is `private`,
+  so there is nothing to subclass). `handler.php` now calls
+  `Front_Media_Http::detect()` right after `Bootstrap::boot()` and before
+  `Session::start()`: serving stays cookie-free, and a response that
+  satisfies the request ends there. The class
+  (`lib/base/Front/Media/Http.php`, Class_Name autoloaded from lib/base)
+  reuses the framework's path resolution (application media_path, then
+  the global asset paths for /tabler--core and /fullcalendar) and its
+  byte-range serving, and changes three things: cache lifetimes per file
+  type (`public, max-age=31536000, immutable` for css/js/fonts — every
+  such URL is versioned; `public, max-age=2592000` for images, whose
+  filenames are stable but not versioned — a swapped photo surfaces
+  within a month), correct MIME types for webp/avif/woff/woff2/ttf/otf,
+  and a refusal of request paths containing `..` (the framework's
+  pathinfo resolution would follow dot segments out of the media
+  folders; the extension whitelist limits it to viewable types, but the
+  guard closes it outright). A known extension with no file on disk
+  still goes through the app's media event (the generated /robots.txt
+  family, `Seo_*::get_txt()`), and an unclaimed request returns false so
+  handler.php continues to the normal routing/404 flow.
+  `Application::detect()` is called first in handler.php (idempotent;
+  the media lookup reads `Application::get()->media_path`), which is why
+  the hook cannot live inside `event/Module.php::not_found()`: there the
+  session is already open, and a missing file throw would escape the
+  module-not-found catch.
+- **Page weight.** With the css inlined the homepage document ships at
+  ~47 KB brotli (was ~10 KB HTML + 2 blocking css requests ≈ 33 KB brotli
+  cache-busting-less). The homepage zero render-blocking requests, one
+  third party (Umami analytics, `defer`).
+
+Not done (honest gaps, and why): *Reduce unused CSS* (31 KiB) still counts
+unpurged Bootstrap selectors — purging grid/flex/dropdown/accordion-order
+needs a safelist for the runtime-added classes (`collapsing`, `show`,
+`:not(.collapsed)`…) and the inline `<style>` made it a diagnostics item
+only, not a scored one; a purge pass remains the next step if wanted.
+*phpinsights* is not installed in this project (absent from
+composer.json), so lint passes could not run here.
+
+
 **2026-10-19 — the blocks-based public page was replaced by the static
 design, and the block system was removed entirely.** The public pages no
 longer render anything from the database *except what the club edits in
@@ -289,6 +370,21 @@ accent. The contact form gained its missing `<option value="reserve">`
 (between Youth and Rally) — it had been lost with the index revert,
 which is why `data-topic="reserve"` pre-selected nothing.
 
+**2026-10-20 — sticker/h2 alignment across the two cards.** The h2
+titles did not sit at the same height: the rally band starts its
+content at `padding: 2.2rem` while the camp-panel used `1.8rem`, so
+everything in the reserve card sat 0.4rem higher. `.camp-panel` padding
+is now `2.2rem`, matching `.rally-band-body` (about.twig reuses
+camp-panel standalone, where the slightly larger padding is harmless).
+The sticker→title gap is `1rem` on both sides — the rally band gets it
+from the flex `gap`, the reserve card from the sticker's bottom margin;
+that margin was `sec-badge mb-2`, a conflict where `.sec-badge` (1rem)
+happened to win the cascade over `.mb-2` (0.5rem) because styles.css
+loads after bootstrap. `mb-2` is now `mb-3` (about.twig's camps panel
+too) so both rules agree on 1rem and the spacing no longer depends on
+stylesheet order. The rally band keeps its desktop `rotate(-.4deg)`
+tilt, so a residual ±2px difference at the card edges is by design.
+
 **2026-10-19 — placement, and the rebuild after the index revert.** An
 editor save reverted index.twig to its last committed shape, which
 dropped the reserve panel entirely (along with the rally band's
@@ -334,9 +430,19 @@ data-topic preselect needed no change.
 **Found while testing (same day): the Twig compiled-template cache
 served stale templates on this dev box.** `auto_reload` compares file
 mtimes, and on the gvfs/sftp mount source edits could read older than
-the compiled copy — edits never reached the page. `Bootstrap` now only
-enables the cache directory when `debug` is false: development always
-compiles fresh, production keeps the cache.
+the compiled copy — edits never reached the page. The intent was to
+skip the cache in development, but the first attempt only skipped
+*configuring* the directory in `Bootstrap` — `skeleton-template-twig`
+always builds its Environment with a filesystem cache and falls back
+to `sys_get_temp_dir()` when none is set. On the server that default
+is `/tigron/var/tmp/`, which the web user cannot write to, so every
+page failed with "Unable to write in the cache directory
+(/tigron/var/tmp/72)" (2026-12-02). Fixed by making the choice
+explicit in `Bootstrap`: `debug => true` sets
+`Skeleton\Template\Twig\Config::$cache_path = false` (cache disabled
+outright, development always compiles fresh), `debug => false` sets
+`$cache_directory` to the application's own `tmp/twig/` (production
+keeps the cache, inside the tree that must be writable anyway).
 
 ## Monday openings (calendar-fed)
 
@@ -618,8 +724,10 @@ month anyway.
 carrying the full hreflang set and an `x-default` pointing at the unprefixed
 page. `<lastmod>` was dropped: the pages are static templates now, so no
 database row tracks when they changed, and a made-up date is worse than none.
-The page list is `Seo_Sitemap::PAGES`; adding a public page means adding it
-there (and the route in `app/front/config/routes.php`).
+The page list is `Seo_Sitemap::get_pages()` (public since the llms.txt
+addition of 2026-10-21, see below); adding a public page means adding it
+there, giving it its link text in `Seo_Llm::PAGES`, and adding the route in
+`app/front/config/routes.php`.
 
 *(Historical, 2026-09-29 — the blocks-era reasoning, kept because the
 hreflang argument still applies:)*
@@ -700,6 +808,90 @@ assistants. This is the deliberate choice, not the untouched default: do not
 fill the array in without asking again. Flipping it later is a one-line edit,
 which is the point of keeping the knob visible in `Seo_Robots` rather than
 hand-writing the groups into a static file.
+
+### ai.txt, llms.txt and humans.txt (2026-10-21 — added)
+
+Three more generated discovery documents joined /robots.txt and /sitemap.xml,
+served by the same `App\Front\Event\Media` intercept — one component per
+document (`Seo_Ai`, `Seo_Llm`, `Seo_Humans`, each with a `get_txt()`), in the
+`Seo_Robots` / `Seo_Sitemap` pattern.
+
+- **`/ai.txt` — the AI-usage statement.** The same 2026-09-29 allow-all
+  decision, expressed on the AI side: where robots.txt decides whether a
+  crawler may come, ai.txt declares what may be done with what it finds —
+  `Training: allow`, `Scraping: allow`, `Indexing: allow`, `Caching: allow`,
+  `Attribution: recommended`, plus a `Sitemap:` line pointing at the
+  generated sitemap (added the same day, after a third-party
+  ai.txt-generator — aiwebsitedetector.com, crawling the dev host — showed
+  that real AI indexers read these files and expect the pointer; its output
+  was otherwise a downgrade and carried a `disallowed` training default the
+  club never chose). Format: the block-based key-value format of the
+  IETF draft draft-car-ai-txt-wellknown (the successor of Spawning's 2023
+  ai.txt proposal). Served at the draft's canonical location
+  `/.well-known/ai.txt` **and** at the root `/ai.txt`.
+- **`/llms.txt` — the llmstxt.org document.** An English prose summary of the
+  club plus markdown links to the public pages. The page list is
+  `Seo_Sitemap::get_pages()` (promoted private → public so the sitemap and
+  this file cannot disagree), and the intro prose is conditioned on that list
+  too: with `rally_enabled` off, the file carries **no rally traces at all**,
+  the same rule as the site itself. The Rally entry is titled
+  `Rally {year}` from `rally_start_date` and its description ends with the
+  English `Date_Label::format_range()` label of the stored datetimes — a
+  same-month span renders as "10 / 11 / 12 September 2027". Contact email and
+  the Facebook/Instagram links come from the settings and are simply omitted
+  when a setting is empty. Also served as `/llm.txt`: the file was originally
+  asked for as "LLM.txt", and the alias keeps both spellings working — but
+  `/llms.txt` (plural) is the standard filename, which is what tools fetch.
+- **`/humans.txt` — the humanstxt.org credit file.** Publisher (the club),
+  site build (Roan Buysse), the Grayscale / skeleton / open-source thanks and
+  the SITE block. No "Last update" line: the pages are static templates, no
+  row tracks when they changed, and a made-up date is worse than none — the
+  same reasoning that keeps `<lastmod>` out of the sitemap. **Bilingual
+  (FR first, EN kept) since 2026-10-21**, the only one of the four documents
+  written for actual humans: its prose lines about the club exist in French
+  and English, while the structure keys (the TEAM/THANKS/SITE markers), the
+  technical SITE lines and the project names stay English — humanstxt
+  convention, not translatable.
+- **None of the machine documents are translated, and must not be.** The
+  tokens of robots.txt and ai.txt (`Disallow:`, `Training: allow`,
+  `Spec-Version:`) ARE the format; translating them breaks the parser, and
+  the po/i18n machinery cannot apply anyway: all four documents are emitted
+  by the Media event **before routing**, where no session language exists
+  and a crawler carries none. llms.txt is deliberately English (models are
+  multilingual; the translated pages themselves are what a model reads when
+  it follows the links, discoverable through the sitemap's hreflang
+  alternates). This was asked and settled on 2026-10-21: humans.txt is the
+  one file where a language apart from English has an audience, and it took
+  the bilingual form above.
+
+Three behaviours of the lightened Media event to keep in mind:
+
+1. **The path match is case-insensitive on purpose, for every document.** The
+   media detector is basename-exact (`/AI.txt` searches
+   `app/front/media/doc/AI.txt`), so an uppercase request falls through to
+   the event, which lowercases the path before comparing — `/AI.txt` serves
+   the same generated file as `/ai.txt`. HTTP paths are case-sensitive, but
+   one document under every casing is friendlier than a 404 for a
+   capitalised spelling. (The request that prompted ai.txt arrived as
+   `/AI.txt`.)
+2. **Still generated, not committed** — the robots.txt argument, here with
+   one more reason per file: `Site-URL`/`Policy-URL` must be `Http_Base_Url`
+   (dev serves `gsredanupdate.buysse.io`, production `www.gsredan.be`), the
+   contact/social lines must follow the settings the club edits, and the
+   rallye presence must follow `rally_enabled`. A committed
+   `app/front/media/doc/<name>.txt` would be found by the detector **before**
+   the event and win; the framework leaves that door open deliberately, so
+   none of the four names (robots, ai, llms, humans) may ever be committed
+   there.
+3. **The headers are the robots.txt ones** (`text/plain; charset=utf-8`,
+   `Cache-Control: no-store`), factored into one `serve_txt()` helper in the
+   event — a generated document must never be cached against the session
+   cookie PHP attaches to the response.
+
+The three builders are pure string builders over `Setting::get_by_name()`,
+`Http_Base_Url`, `Seo_Sitemap::get_pages()` and `Date_Label`; they were
+checked with a stub harness (both rally variants) since the repo has no test
+path yet (spec 06) and no runnable DB in the work environment.
 
 ## Rendering flow
 
@@ -1461,6 +1653,88 @@ implements its own serving logic instead:
 `--bs-primary`/`--redan-accent` `#6F8227` → `#4d7c0f`, `--bs-yellow` warmed to
 `#f0b429`, `--bs-warning` to `#e0a32e`.
 
+## Dark mode + theme toggle (2026-12-02)
+
+The site now has a colour theme with three states — **auto** (follows the OS
+`prefers-color-scheme`, live), light and dark — switchable from a floating
+segmented control fixed bottom-right, on every page of every area (public,
+admin, members, login). One mechanism for both design systems: the attribute
+`data-bs-theme` on `<html>` (`light`/`dark`), which Bootstrap 5.3 (public
+site, inlined) and Tabler 1.4 (admin chrome) both theme from natively.
+
+- **Storage.** The choice lives in `localStorage` under `gsredan-theme`
+  (`auto|light|dark`, default `auto`), shared across areas because public and
+  admin are one origin. Storage access is try/caught (private mode falls back
+  to auto for the page view).
+- **No-FOUC.** A small inline script in every layout `<head>` reads the
+  choice and sets `data-bs-theme` before first paint (layout.public,
+  layout.base, layout.members, layout.login — same script, one comment).
+- **The toggle** (`media/javascript/theme.js`, new, shared) is injected by
+  the script rather than living in the layouts: it is useless without
+  JavaScript anyway (no-JS visitors keep the auto theme), and one copy
+  serves both design systems without a second stylesheet to keep in sync.
+  Its styles are self-contained (brown pill, yellow active) and injected
+  with the markup. Visible labels are server-translated: the extractor does
+  not scan JS, so each layout renders them onto `<html>` as
+  `data-theme-auto/-light/-dark/-title` attributes; theme.js reads them back
+  (English fallbacks). The control is a `role="radiogroup"` of three
+  buttons with `aria-pressed`/`aria-checked`.
+- **Public dark palette.** The design is token-driven, so dark is a token
+  swap under `[data-bs-theme="dark"]` (section 15 of `media/css/styles.css`):
+  `--cream` → warm dark `#1e1712`, `--paper` → `#2a211a`, `--ink` →
+  `#f2e9dc`, `--brown` → light `#c9b8a6`, `--border-ink` → light border,
+  shadows → black, plus `color-scheme: dark` and Bootstrap's body
+  color/bg/link pinned to the tokens (Bootstrap's own dark greys would
+  otherwise paint over the warm brown). Only "on light background" colours
+  flip: yellow accents, brown text **on** yellow (chips, table headers,
+  active pills) and the photo heroes stay as they are. `--cream` doubles as
+  page background *and* light text on dark sections (hero, footer,
+  error-hero, ghost buttons), so every text usage gets the light ink
+  explicitly in dark mode. Two specificity traps were guarded with `:not()`:
+  the solid-navbar link colour would have flattened the yellow
+  hover/current states, and the mobile language pills' active state.
+  `.mark`/`.stat-v` get dark text back on their yellow highlight band.
+- **Pipeline caveat.** The dark rules exist twice: readable in
+  `styles.css` (section 15) and minified-appended to the inline `<style>`
+  in `layout.public.twig`, hand-written (the csso regeneration has not been
+  run; the twig `{#` guard was checked). Both carry a keep-in-sync comment;
+  the next regeneration must merge section 15 into the inline block and
+  drop the appendix.
+- **Tabler area dark** (`base.css` additions): Tabler themes natively, so
+  only the colours hardcoded towards a light page needed dark overrides —
+  the sticky members footer (was translucent white), fullcalendar grid
+  borders/day numbers/weekend tint (amber today-highlight and the inline
+  category chip colours already work on dark).
+- **meta theme-color** follows the theme: `#FFC233` light / `#1E1712` dark,
+  synced by theme.js on load and on every change.
+- **Verification (headless Chromium, 2026-12-02):** fresh visit resolves
+  auto → light with Auto pressed; a stored `dark` applies before paint with
+  Dark pressed and the meta colour flipped; clicking Dark on a light page
+  flips the attribute, pressed state and meta colour in place, and the next
+  navigation re-applies dark from storage; the Tabler login renders the
+  native dark chrome with French labels (Clair/Sombre); no console errors.
+- **Second pass, same day (live pages driven over CDP, contrast probe on
+  every text node):** the first token pass still left four unreadable
+  groups, all "colour that assumes a light page": light ink on the yellow
+  surfaces (dates card, `section-yellow`, rally `status-card`), light ink
+  on the light-green camp panel, dark `sticker-cream` text on its own dark
+  background, and the dark footer `:not(:hover)` override flattening the
+  yellow "Members" button label. Fixes: yellow surfaces keep
+  `--brown-dark` text (chips and warning boxes on them go back to the
+  light ink, `fact-chip` included), `.camp-panel` text goes
+  `--brown-dark`, `.sticker-cream` goes `--ink`, the footer link override
+  is `:not(:hover):not(.btn-yellow)`, and `.mark`/`.stat-v` become full
+  yellow chips in dark (the half-height band left the glyph tops and
+  bottoms on the dark paper). After the pass, all twelve reachable pages
+  (`/`, `/about/`, `/rallye/`, `/legal/` in FR/NL/EN, members gate,
+  members calendar gate, login, 404, 500) probe **0 low-contrast text
+  nodes**; full-page screenshots of the home, about and rally pages and a
+  static admin-chrome replica confirm the layout holds. The Tabler
+  `.page-header .page-title` keeps the dark brand green on light and gets
+  the bright moss accent in dark (`base.css`). Cache-busters bumped again
+  to `20261202b` (the `20261202a` assets had already been served as
+  immutable).
+
 Two notes for whoever re-tunes this next:
 
 - **The green was duplicated in three forms.** Thirteen `#6f8227` literals plus
@@ -1658,3 +1932,201 @@ Verified with the real `styles.css` at 500/640/768/1024/1280/1366/1440/1512/
 1536/1600/1700/1919/1920/2560px: every viewport now gets a variant at least as
 wide as itself, against 1.07x–1.50x of upscaling before, and exactly one of the
 four preload queries matches at every width.
+
+## Mobile hero crop, about photo strip, yellow mobile menu (2026-10-21)
+
+Three defects from a mobile pass on the skeleton port (the hero ladder and
+photo strip described above under "Masthead hero resolution" belong to the
+previous `gsredanupdate` iteration; the port moved the preloads into
+`index.twig` and the ladder into `styles.css` `/* 5. Hero */`).
+
+**Hero: dedicated portrait crop for phones.** Below 768px the hero used
+`caving-banner-tiny.webp` (640x320, landscape) as a `background-size: cover`
+fill for a ~390x750 CSS px portrait hero: ~2.2x upscale at 1x DPR, ~4.5x at
+2x — visibly pixelated. No landscape variant can fix this: even `-mid`
+(1280x640) would still upscale ~2.3x at 2x DPR because the hero is taller
+than the source. Added `app/front/media/image/caving-banner-portrait.webp`
+(720x1280 webp q82, ~102 KB), cropped from the 2560x1280 master at
+`-crop 720x1280+840+0` — full height, centred on the dome (x≈1200). Worst
+remaining case is ~1.2x at 2x DPR (source height 1280 vs ~1500 physical
+pixels); acceptable. `caving-banner-tiny.webp` is now unreferenced but kept
+on disk (deleting files needs a human call). The `<head>` preload in
+`index.twig` for `(max-width: 767.98px)` was swapped to the same file so LCP
+preload and CSS stay in sync.
+
+**About photo strip: the sliver bug.** `.photo-strip img` set `width: 100%`
+and `aspect-ratio: 4 / 3` but never `height`, so the HTML `height="534"`
+attributes survived as presentational hints and fixed the height;
+`aspect-ratio` only applies when a dimension is `auto`. Every strip image
+rendered ~column-width x 534px — narrow portrait slivers showing mostly sky
+(the `rally.webp` one was all sky). Second defect, pure layout: the columns
+were `col-4` at every width, three ~110px-wide photos on a phone. Now
+`col-12 col-md-4`: stacked full-width on phones, three-across from md up.
+
+On desktop the sliver look turned out to be *wanted* — the tall
+cover-cropped photos are the design, and the first fix (a blanket
+`height: auto`) changed the md+ rendering to short 4:3 crops. Amended
+after review: `height: auto` lives in a `@media (max-width: 767.98px)`
+block only, so phones get the 4/3 crop while md+ keeps the original
+attribute-fixed heights (534/488px) pixel-for-pixel. Any author `height`
+beats the presentational hint, so the auto cannot be applied unscoped —
+it would win on desktop too.
+
+**Mobile menu: always a yellow panel.** The collapse panel had no
+background of its own, so below lg the open menu drew its links straight
+over the hero photo (and over the cream `navbar-solid` bar state on
+about/legal). Under 991.98px the panel is now always a yellow card
+(`--yellow`, ink border, hard shadow, rounded, margin-top) on every page
+and scroll state. Link colours swap inside it: default brown-dark on
+yellow; hover/focus a paper pill (the desktop hover is yellow text —
+invisible on yellow); `aria-current` a brown-dark pill with yellow text;
+the active language pill likewise brown-dark on yellow. Desktop (>=992px)
+is untouched.
+
+- `app/front/media/image/caving-banner-portrait.webp` — new static file,
+  served from `media/image/` like the other banners, no manifest needed.
+- `app/front/media/css/styles.css` — mobile-menu block (after the toggler
+  rules), `.hero` phone image, `.photo-strip img` `height: auto`
+  (phone breakpoint only).
+- `app/front/template/index.twig` — phone preload → portrait file.
+- `app/front/template/about.twig` — `col-4` → `col-12 col-md-4` x3.
+- Cache-buster: `styles.css` `?v=20261020a` → `?v=20261021b` in
+  `layout.public.twig` (the only stylesheet consumer).
+
+## Hero ladder: the wide tier the port dropped (2026-12-02)
+
+**2026-10-21 noted that the hero ladder and preloads "moved" from the
+`gsredanupdate` iteration into this repo. The move was lossy: the ladder in
+`styles.css` `/* 5. Hero */` came over as three tiers (portrait <768, mid
+768–1919, full ≥1920) and lost the `1920x960` wide step that the 2026-10-01
+"Masthead hero resolution" fix had added. The `caving-banner-wide.webp` file
+was copied but nothing referenced it.** Consequence: every viewport from 1280
+to 1919 px — 1366, 1440, 1512, 1536, 1600, 1700, i.e. most laptops — had the
+1280x640 mid file stretched by `background-size: cover` by up to 1.5x, exactly
+the defect the old iteration had fixed. The 2026-10-01 section above describes
+the old iteration's `/picture`-based masthead (`Masthead_Image`, `hero_image.twig`),
+which does not exist in this port; the ladder's real homes here are three:
+
+1. `app/front/media/css/styles.css` — the authored ladder in `/* 5. Hero */`;
+2. `app/front/template/_default/layout.public.twig` — the minified inline
+   `<style>` twin of that ladder (the stylesheet is inlined, so every edit
+   must be applied to both, by hand in the minified form);
+3. `app/front/template/index.twig` — the `<link rel="preload">` set.
+
+**The fix: boundaries now 768 / 1280 / 1920, each the width of the variant it
+switches away from** (the same load-bearing rule as 2026-10-01, one tier
+shifted because this port's first rung is the portrait crop, not `tiny`):
+portrait 720x1280 (<768px), mid 1280x640 (768–1279.98px), wide 1920x960
+(1280–1919.98px), full 2560x1280 (≥1920px). The mid and wide media queries are
+closed ranges, and the mid *preload* — which was still the open-ended
+`(min-width: 768px)` the spec warned about, downloading mid alongside full at
+≥1920 — was closed with it. Exactly one tier's preload pair matches at every
+width again, and only the supported type within it.
+
+- `app/front/media/image/caving-banner-wide.avif` — new file, 1920x960, 74 KB,
+  derived from the 2560px master (`magick caving-banner.webp -resize 1920x960
+  -quality 45`, the banner quality the assets section above fixes); the wide
+  webp (167 KB, q80) was already on disk from the old iteration.
+- `styles.css` — wide tier inserted between mid and full; ladder comment
+  rewritten to name all four tiers and the boundary rule.
+- `layout.public.twig` — same insertion in the minified twin, csso spacing
+  (`)and (`).
+- `index.twig` — mid preloads closed to `1279.98px`, wide preloads added for
+  `1280px–1919.98px` (avif + webp, `fetchpriority="high"` like the rest).
+- No cache-buster: the stylesheet is inlined, so the template change itself
+  busts the cache; the banner files are served with ETags and carry no `?v=`,
+  like the other banners.
+- Superseded same day: the DPR handling this bullet deferred is done — see
+  "Hero retina pass" below.
+- Verified by re-reading the ladder at 767/768/1279/1280/1919/1920: 767 →
+  portrait, 768–1279 → mid, 1280–1919 → wide, ≥1920 → full; one preload pair
+  per width.
+
+### Hero retina pass (same day, 2026-12-02)
+
+The deferred DPR work is now done — "the res should be increased for multiple
+screen sizes". The 2560px master already contained every 2x rung the ladder
+needed, so no new image files were required, only descriptors:
+
+- **`image-set` resolution descriptors.** The mid and wide tiers gained
+  `1x`/`2x` candidates: 768–1279.98px serves `mid` at 1x and `full` (2560x1280)
+  at 2x — which covers a 2x screen up to exactly 1280 CSS px; 1280–1919.98px
+  serves `wide` at 1x and `full` at 2x (1.0–1.5x soft upscale at device level,
+  against 1.33–2x if wide had been reused). The `≥1920` and `<768` tiers keep
+  a single file because `full` is already both their 1x and 2x (no 3840px
+  source exists) and the portrait crop is height-capped by the master's 1280px
+  either way. `image-set` picks the smallest candidate ≥ the device
+  resolution, so DPR 1.25/1.5 Windows laptops also land on 2x — intended: a
+  125%-scaled screen paints the hero at real density, at ~133 KB AVIF instead
+  of ~35 KB.
+- **Preloads follow the pick.** Each mid and wide preload pair was split by
+  `(max-resolution: 1dppx)` (→ the 1x file) and `(min-resolution: 1.01dppx)`
+  (→ the 2x file), so the browser preloads the file it will actually paint —
+  the resolution-detection gap that made this combination "impossible" in the
+  old iteration does not exist, standard `min/max-resolution` does the job.
+  Portrait and `≥1920` preloads are DPR-unsplit, matching their single-file
+  tiers. Twelve preload links in total; exactly one matches per (width, DPR,
+  supported-type).
+- **Files touched:** `styles.css` (descriptors + comment), the minified twin
+  in `layout.public.twig` (csso-adjacent `1x`/`2x` after the `type()` string),
+  `index.twig` (preload split + comment). No cache-buster needed: the
+  stylesheet is inlined, the banner files are ETag-served without `?v=`.
+
+### The rally banner gets the master it was missing (2026-12-02)
+
+The rallye page hero (`.page-hero-photo`, rallye.twig only) served
+`rallye-main.webp`/`.avif` — exactly **1200x800** — as a single file at every
+viewport width, no ladder and no DPR handling. This is what "1200x800 being
+shown" meant on the user's side. The blocker recorded earlier the same day —
+no larger source anywhere — was lifted when the user supplied the original:
+**`IMG_3708(1).jpg`, 5760x3840** (verified the same photo: downscaled to
+1200x800 it matches the committed webp at RMSE 2.0%). It is committed as
+`app/front/media/image/rallye-main.jpg`, following the `rally.jpg` /
+`salle.jpg` / `tower.jpg` original-in-`media/image` precedent, so future
+derivations do not depend on a Downloads folder.
+
+**The ladder** (same shape as the home hero: boundaries at the width of the
+variant they switch away from, `1x`/`2x` descriptors, one file painted per
+width + DPR + type). All new files derived from the master, webp q80 / avif
+q45, the banner quality the assets section fixes:
+
+| tier | file | size | serves |
+|---|---|---|---|
+| phone | `rallye-main-portrait` | 720x1280 | <768px, 1x and 2x |
+| base | `rallye-main` | 1200x800 | 768–1199.98px 1x |
+| | `rallye-main-1600` | 1600x1067 | 1200–1599.98px 1x |
+| | `rallye-main-1920` | 1920x1280 | 1600–1919.98px 1x |
+| | `rallye-main-2400` | 2400x1600 | ≥1920px 1x |
+| 2x rung | `rallye-main-3200` | 3199x2133 | 2x for every tier ≥768px |
+
+`rallye-main-3200` covers 2x exactly up to a 1600px CSS viewport and caps at
+1.2x beyond (a 3840px rung would cost ~4x the bytes for the last 20% of
+sharpness; the caving ladder caps at its master the same way). The 3200 width
+rounds to 3199 because 5760x3840 is exactly 3:2 and 2133x1.5 is not an
+integer — the name is the class, not the exact pixel count.
+
+- **Phone portrait crop.** The rallye hero is `min-height: 38rem` below
+  576px (~390x608 CSS px), so no landscape rung is sharp there — the 3:2
+  source tops out at 800px of height against a 1216px 2x hero. Same defect
+  and same fix as the home hero's portrait: full-height crop centred on the
+  dome, `-crop 2160x3840+648+0` → 720x1280 (dome centre ≈ x1728 of 5760;
+  amend the offset by eye if a future re-crop wants it). One file covers 1x
+  and 2x, so the phone tier carries no resolution descriptors, like the caving
+  portrait tier. A transient 800x533 landscape phone rung was generated and
+  then removed — unused files don't stay in the tree.
+- **`styles.css` + minified twin.** `.page-hero-photo` gained the five-tier
+  ladder; comment documents tiers, the 2x mapping and the crop geometry.
+- **`rallye.twig` preloads.** The two unconditional links became eighteen:
+  portrait pair for <768px, then per-tier pairs split by
+  `(max-resolution: 1dppx)` / `(min-resolution: 1.01dppx)`, boundaries
+  768/1200/1600/1920, mirroring the CSS exactly. The comment says so and names
+  the boundaries, so CSS and preloads are edited together.
+- **`og:image` and JSON-LD stay at `rallye-main.webp` (1200x800).** Crawlers
+  do not need LCP-grade resolution, the URL is already registered in shares,
+  and the in-page gallery `<picture>` reuses the same files unchanged — one
+  URL, two consumers, as before.
+- Derivation commands (from `rallye-main.jpg`, the 5760x3840 master):
+  `magick rallye-main.jpg -resize WxH -quality 80 rallye-main-W.webp` and the
+  same with `-quality 45` for the avif; portrait per the crop above.
+- No cache-buster: inline stylesheet change busts itself; banner files are
+  ETag-served without `?v=`.

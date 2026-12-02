@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Lists the download-center files with ordering/visibility, and edits a
  * download entry (display name, visibility, replacement file upload).
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Admin;

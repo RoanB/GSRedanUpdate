@@ -11,7 +11,7 @@ declare(strict_types=1);
  * not in the language of the admin who triggered the reset: the link is meant
  * for the account owner, who may be using another language in the admin.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Password_Reset_Mail {

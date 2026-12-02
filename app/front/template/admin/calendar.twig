@@ -87,8 +87,8 @@
 								<tr>
 									<td>{{ event.title }}</td>
 									<td>{{ event.starts_label }}</td>
-									<td>{% if event.all_day %}<span class="badge bg-secondary-lt">{% trans "all day" %}</span>{% elseif event.ends_label is not empty %}{{ event.ends_label }}{% else %}<span class="text-secondary">—</span>{% endif %}</td>
-									<td>{% if event.category is not empty %}<span class="badge bg-blue-lt">{{ event.category }}</span>{% else %}<span class="text-secondary">{% trans "no category" %}</span>{% endif %}</td>
+									<td>{% if event.all_day %}<span class="badge bg-secondary-lt">{% trans "all day" %}</span>{% elseif event.ends_label is not empty %}{{ event.ends_label }}{% else %}<span class="text-secondary">-</span>{% endif %}</td>
+									<td>{% if event.category is not empty %}<span class="badge" style="background-color: {{ event.category_color }}; color: {{ event.category_text_color }};">{{ event.category }}</span>{% else %}<span class="text-secondary">{% trans "no category" %}</span>{% endif %}</td>
 									<td class="text-end">
 										<a class="btn btn-sm btn-outline-primary" href="/admin/calendar?action=edit&amp;id={{ event.id }}">
 											{{ tabler.icon('edit') }} {% trans "Edit" %}

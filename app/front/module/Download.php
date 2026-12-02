@@ -10,7 +10,7 @@ namespace App\Front\Module;
  * Compatibility shim: the old /download URLs stay reachable after the
  * members-area rename (spec/07). Everything redirects to /members.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use Skeleton\Core\Http\Session;

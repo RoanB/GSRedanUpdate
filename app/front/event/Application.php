@@ -2,7 +2,7 @@
 /**
  * Event
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Event;
@@ -52,9 +52,10 @@ class Application extends \Skeleton\Core\Application\Event\Application {
 
 		$application = \Skeleton\Core\Application::get();
 
-		// Mask the members token URL (?access=...) so the shared password
-		// never lands in request.log; query strings otherwise unchanged.
-		$request_uri = (string)preg_replace('/([?&]access=)[^&]*/', '$1********', (string)$_SERVER['REQUEST_URI']);
+		// Mask the members token URL (?access=...) and the sync cron token
+		// (?token=...) so neither secret lands in request.log; query
+		// strings otherwise unchanged.
+		$request_uri = (string)preg_replace('/([?&](?:access|token)=)[^&]*/', '$1********', (string)$_SERVER['REQUEST_URI']);
 
 		\Util::log_request('Request: http://' . $application->hostname . $request_uri . ' -- IP: ' . $remote_ip . ' -- Queries: ' . $queries . ' -- Time: ' . $execution_time);
 	}

@@ -9,7 +9,7 @@ declare(strict_types=1);
  * from ../gsredanupdate, rendered from templates (spec/02): the content is in
  * the templates and the po catalogs, not in the database blocks.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

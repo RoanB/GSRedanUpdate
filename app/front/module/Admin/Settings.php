@@ -10,7 +10,7 @@ declare(strict_types=1);
  * renders a password field when one was submitted (the stored hash must
  * never leak back into the form).
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Admin;

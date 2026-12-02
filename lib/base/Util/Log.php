@@ -25,7 +25,7 @@ class Util_Log {
 			$url .= '?';
 		}
 		foreach ($get as $key => $value) {
-			if (in_array(strtolower($key), [ 'password', 'passwd', 'pwd', 'access' ])) {
+			if (in_array(strtolower($key), [ 'password', 'passwd', 'pwd', 'access', 'token' ])) {
 				$url .= $key . '=********&';
 			} else {
 				$url .= $key . '=' . $value . '&';

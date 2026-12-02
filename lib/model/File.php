@@ -9,7 +9,7 @@
  * its own; keeping it here lets the project override file behaviour later
  * without touching the package.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class File extends \Skeleton\File\File {

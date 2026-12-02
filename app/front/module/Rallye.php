@@ -15,7 +15,7 @@ declare(strict_types=1);
  * conditioned on it), so this page sends the visitor home instead of being
  * a straggler behind a hidden section.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

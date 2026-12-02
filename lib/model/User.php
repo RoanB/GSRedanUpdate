@@ -7,7 +7,7 @@
  * email/password/firstname/lastname/admin/verified/language_id; there are no
  * address or organisation fields in this project.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

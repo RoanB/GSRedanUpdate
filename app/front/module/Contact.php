@@ -19,7 +19,7 @@ declare(strict_types=1);
  * not the query string: index.twig shows the success or error alert that
  * belongs to this submission and forgets it on the next navigation.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

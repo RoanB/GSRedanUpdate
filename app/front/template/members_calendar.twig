@@ -94,7 +94,7 @@
 								<span class="ms-2"><strong>{{ event.title }}</strong></span>
 								<small class="d-block text-secondary ms-4">
 									{{ event.starts_label }}{% if event.time_label is not empty %} • {{ event.time_label }}{% if event.ends_label is defined %}–{{ event.ends_label }}{% endif %} {% else %} • {% trans "all day" %}{% endif %}
-									{% if event.location is not empty %} — {{ event.location }}{% endif %}
+									{% if event.location is not empty %} • {{ event.location }}{% endif %}
 								</small>
 							</li>
 						{% endfor %}

@@ -14,7 +14,7 @@ declare(strict_types=1);
  * spent in the process. There is no page to request a reset mail from, the
  * admin screen (/admin/user) is the only place that sends one.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;
@@ -47,6 +47,11 @@ class Login extends \Skeleton\Application\Web\Module {
 				}
 
 				$_SESSION['user'] = $user;
+
+				// Freshness kick (spec/09): a login-triggered background
+				// sync, fire-and-forget so the redirect never waits.
+				\Onecom\Calendar\Sync\Trigger::background();
+
 				Session::redirect('/admin');
 			} catch (\Exception $e) {
 				$template->assign('login_failed', true);

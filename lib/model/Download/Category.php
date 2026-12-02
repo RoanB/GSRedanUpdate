@@ -8,7 +8,7 @@ declare(strict_types=1);
  * A category of the members area files. Files that do not reference a
  * category are rendered in a default "All" group.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

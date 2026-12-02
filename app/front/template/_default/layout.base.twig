@@ -1,6 +1,6 @@
 {% import "_default/macro.tabler.twig" as tabler %}
 <!DOCTYPE html>
-<html lang="{{ env.session.language.name_short }}">
+<html lang="{{ env.session.language.name_short }}" data-theme-auto="{% trans 'Auto' %}" data-theme-light="{% trans 'Light' %}" data-theme-dark="{% trans 'Dark' %}" data-theme-title="{% trans 'Colour theme' %}">
 <head>
 	<title>{{ title is defined ? title : 'GS Redan admin'|trans }}</title>
 
@@ -8,6 +8,31 @@
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<meta http-equiv="Content-Language" content="{{ env.session.language.name_short }}" />
+	{# The colour theme is applied before first paint: the stored choice
+	   ("gsredan-theme" in localStorage, default auto = the OS preference)
+	   resolves to data-bs-theme on <html>, the attribute Bootstrap 5.3 and
+	   Tabler 1.4 both theme from. Same script in every layout; the toggle
+	   itself is injected by /theme.js. #}
+	<script>
+		(function () {
+			var choice = 'auto';
+
+			try {
+				choice = window.localStorage.getItem('gsredan-theme') || 'auto';
+			} catch (e) {
+				choice = 'auto';
+			}
+
+			var theme = choice;
+
+			if (theme !== 'light' && theme !== 'dark') {
+				theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+
+			document.documentElement.setAttribute('data-bs-theme', theme);
+			document.documentElement.setAttribute('data-theme-choice', choice);
+		}());
+	</script>
 	<meta name="msapplication-TileColor" content="#16210f">
 	<meta name="theme-color" content="#24401a">
 	<meta name="HandheldFriendly" content="True">
@@ -21,7 +46,7 @@
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-flags.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-payments.min.css" />
-	<link rel="stylesheet" href="/base.css?v=20261001h" />
+	<link rel="stylesheet" href="/base.css?v=20261202d" />
 
 	{% block header_css %}{% endblock header_css %}
 </head>
@@ -124,7 +149,8 @@
 	</div>
 	<script src="/tabler--core/dist/js/tabler.min.js"></script>
 	{% block footer_scripts %}{% endblock footer_scripts %}
-	<script src="/base.js?v=20261001b"></script>
+	<script src="/theme.js?v=20261202d"></script>
+	<script src="/base.js?v=20261202d"></script>
 	{% include '_default/analytics.twig' %}
 </body>
 </html>

@@ -69,5 +69,12 @@ return [
 			'/.well-known/caldav',
 			'/.well-known/caldavs',
 		],
+		// One.com calendar sync trigger (spec/09): token-protected,
+		// JSON-answering cron endpoint — one GET runs one sync cycle.
+		// Class: App\Front\Module\Caldav\Sync (submodule of the CalDAV
+		// namespace; the autoloader maps it to module/Caldav/Sync.php).
+		'\\App\\Front\\Module\\Caldav\\Sync' => [
+			'/caldav-sync',
+		],
 	],
 ];

@@ -9,7 +9,7 @@ declare(strict_types=1);
  * travels in the reset mail; this table stores its SHA-256 hash, so a leaked
  * database dump cannot be replayed against the login screen.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

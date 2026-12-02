@@ -11,7 +11,7 @@ declare(strict_types=1);
  * download and the ICS export; the calendar tab itself lives in
  * `Members\Calendar` (/members/calendar).
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;
@@ -104,6 +104,11 @@ class Members extends \Skeleton\Application\Web\Module {
 		if ($expected_hash !== null && $secret !== '' && password_verify($secret, $expected_hash)) {
 			$_SESSION['members_authenticated'] = true;
 			unset($_SESSION['download_authenticated']);
+
+			// Freshness kick (spec/09): a login-triggered background
+			// sync, fire-and-forget so the redirect never waits.
+			\Onecom\Calendar\Sync\Trigger::background();
+
 			Session::redirect('/members');
 		}
 

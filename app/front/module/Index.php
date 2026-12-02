@@ -10,7 +10,7 @@ declare(strict_types=1);
  * po catalogs, not in the database blocks. The blocks admin still exists, but
  * nothing it edits is displayed here any more.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

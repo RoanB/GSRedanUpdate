@@ -1,7 +1,8 @@
 /*!
  * GS Redan — playful design system
- * Bootstrap 5 (CDN) + custom layer. Palette: warm yellow, orange/teal/green
- * accents, earth browns on cream. Type: "Baloo 2" (display) + "Nunito" (body).
+ * Bootstrap 5 (inlined into layout.public.twig, minified by csso) + custom
+ * layer. Palette: warm yellow, orange/teal/green accents, earth browns on
+ * cream. Type: "Baloo 2" (display) + "Nunito" (body), self-hosted.
  */
 
 /* ------------------------------------------------------------------ */
@@ -433,6 +434,41 @@ svg.icon {
 	}
 }
 
+/* Mobile menu: the open collapse panel always gets a yellow card
+   background, on every page and scroll state — over the photo hero the
+   bare links were unreadable. Link colours switch accordingly: the
+   yellow active pill (and the yellow hover) would vanish on yellow. */
+@media (max-width: 991.98px) {
+	#mainNav .navbar-collapse {
+		background: var(--yellow);
+		border: var(--border-ink);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-hard-lg);
+		margin-top: .75rem;
+		padding: 1rem 1.25rem 1.25rem;
+	}
+
+	#mainNav .nav-link {
+		color: var(--brown-dark);
+	}
+
+	#mainNav .nav-link:hover,
+	#mainNav .nav-link:focus-visible {
+		background: var(--paper);
+		color: var(--brown-dark);
+	}
+
+	#mainNav .nav-link[aria-current="page"] {
+		background: var(--brown-dark);
+		color: var(--yellow);
+	}
+
+	#mainNav .lang-pills .lang-btn.active {
+		background: var(--brown-dark);
+		color: var(--yellow);
+	}
+}
+
 /* ------------------------------------------------------------------ */
 /* 5. Hero                                                            */
 /* ------------------------------------------------------------------ */
@@ -460,20 +496,78 @@ svg.icon {
 	z-index: 2;
 }
 
-/* Hero photo, per viewport (preloaded in <head> to avoid CLS) */
+/* Hero photo, per viewport and per DPR (preloaded in <head> to avoid
+   CLS). Width ladder, boundaries at the width of the variant they
+   switch away from: portrait 720x1280 (<768px), mid 1280x640
+   (768–1279.98px), wide 1920x960 (1280–1919.98px), full 2560x1280
+   (≥1920px). Without the wide step every laptop viewport from 1280 up
+   to 1919 stretched the 1280px mid file by up to 1.5x.
+   Retina (the 2560 master is the 2x rung): the mid and wide tiers
+   carry 1x/2x resolution descriptors, so a 2x screen at 768–1919 px
+   gets the 2560px full file instead of a 2x-upscaled mid/wide one.
+   DPR 1.25/1.5 Windows laptops also land on 2x — image-set picks the
+   smallest candidate ≥ the device resolution. ≥1920 keeps one file:
+   full is both its 1x and 2x (no 3840px source exists), and the
+   portrait crop is height-capped by the master's 1280px either way.
+   Phones get a dedicated portrait crop: a landscape banner covers a
+   ~390x750 portrait hero only by upscaling ~4x (the old -tiny was
+   640x320), which read as a pixelated mush.
+   AVIF first via image-set: browsers that support the AVIF variant
+   fetch it (~45% smaller), the rest fall back to the webp crop and to
+   the last plain webp declaration. Each preload carries a matching
+   type= hint and a matching min/max-resolution, so only the file the
+   browser actually paints is downloaded. */
 .hero {
-	background-image: url('/caving-banner-tiny.webp');
+	background-image: url('/caving-banner-portrait.webp');
 }
 
-@media (min-width: 768px) {
+.hero {
+	background-image: image-set(
+		url('/caving-banner-portrait.avif') type('image/avif'),
+		url('/caving-banner-portrait.webp') type('image/webp')
+	);
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
 	.hero {
 		background-image: url('/caving-banner-mid.webp');
+	}
+
+	.hero {
+		background-image: image-set(
+			url('/caving-banner-mid.avif') type('image/avif') 1x,
+			url('/caving-banner-mid.webp') type('image/webp') 1x,
+			url('/caving-banner.avif') type('image/avif') 2x,
+			url('/caving-banner.webp') type('image/webp') 2x
+		);
+	}
+}
+
+@media (min-width: 1280px) and (max-width: 1919.98px) {
+	.hero {
+		background-image: url('/caving-banner-wide.webp');
+	}
+
+	.hero {
+		background-image: image-set(
+			url('/caving-banner-wide.avif') type('image/avif') 1x,
+			url('/caving-banner-wide.webp') type('image/webp') 1x,
+			url('/caving-banner.avif') type('image/avif') 2x,
+			url('/caving-banner.webp') type('image/webp') 2x
+		);
 	}
 }
 
 @media (min-width: 1920px) {
 	.hero {
 		background-image: url('/caving-banner.webp');
+	}
+
+	.hero {
+		background-image: image-set(
+			url('/caving-banner.avif') type('image/avif'),
+			url('/caving-banner.webp') type('image/webp')
+		);
 	}
 }
 
@@ -616,14 +710,94 @@ svg.icon {
 	background: var(--cream);
 }
 
+/* Rallye page hero photo, per viewport and per DPR, same shape as the
+   home hero ladder above. Derived from the 5760x3840 master
+   (IMG_3708, the Basilica dome shot). Boundaries at the width of the
+   variant they switch away from: rallye-main-portrait 720x1280
+   (<768px), rallye-main
+   1200x800 (768–1199.98px), 1600x1067 (1200–1599.98px), 1920x1280
+   (1600–1919.98px), 2400x1600 (≥1920px). 2x rung for every tier is
+   rallye-main-3200 (3199x2133), which covers 2x exactly up to 1600px
+   and caps at 1.2x beyond; the preloads in rallye.twig split by
+   min/max-resolution the same way the index.twig ones do.
+   Phones get a portrait crop (like the home hero): the phone hero is
+   ~390x608 CSS px (min-height 38rem), so no landscape rung is sharp
+   there — the 3:2 source tops out at 800px of height for a 1216px
+   2x hero. The crop is full-height, centred on the dome (x≈1728 of
+   5760); one file covers 1x and 2x, so the phone tier carries no
+   resolution descriptors. */
 .page-hero-photo {
 	position: relative;
 	padding: 9rem 0 5.5rem;
 	color: var(--cream);
 	background-color: var(--brown-deep);
-	background-image: url('/rallye-main.webp');
+	background-image: url('/rallye-main-portrait.webp');
+	background-image: image-set(
+		url('/rallye-main-portrait.avif') type('image/avif'),
+		url('/rallye-main-portrait.webp') type('image/webp')
+	);
 	background-size: cover;
 	background-position: center;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+	.page-hero-photo {
+		background-image: url('/rallye-main.webp');
+	}
+
+	.page-hero-photo {
+		background-image: image-set(
+			url('/rallye-main.avif') type('image/avif') 1x,
+			url('/rallye-main.webp') type('image/webp') 1x,
+			url('/rallye-main-3200.avif') type('image/avif') 2x,
+			url('/rallye-main-3200.webp') type('image/webp') 2x
+		);
+	}
+}
+
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+	.page-hero-photo {
+		background-image: url('/rallye-main-1600.webp');
+	}
+
+	.page-hero-photo {
+		background-image: image-set(
+			url('/rallye-main-1600.avif') type('image/avif') 1x,
+			url('/rallye-main-1600.webp') type('image/webp') 1x,
+			url('/rallye-main-3200.avif') type('image/avif') 2x,
+			url('/rallye-main-3200.webp') type('image/webp') 2x
+		);
+	}
+}
+
+@media (min-width: 1600px) and (max-width: 1919.98px) {
+	.page-hero-photo {
+		background-image: url('/rallye-main-1920.webp');
+	}
+
+	.page-hero-photo {
+		background-image: image-set(
+			url('/rallye-main-1920.avif') type('image/avif') 1x,
+			url('/rallye-main-1920.webp') type('image/webp') 1x,
+			url('/rallye-main-3200.avif') type('image/avif') 2x,
+			url('/rallye-main-3200.webp') type('image/webp') 2x
+		);
+	}
+}
+
+@media (min-width: 1920px) {
+	.page-hero-photo {
+		background-image: url('/rallye-main-2400.webp');
+	}
+
+	.page-hero-photo {
+		background-image: image-set(
+			url('/rallye-main-2400.avif') type('image/avif') 1x,
+			url('/rallye-main-2400.webp') type('image/webp') 1x,
+			url('/rallye-main-3200.avif') type('image/avif') 2x,
+			url('/rallye-main-3200.webp') type('image/webp') 2x
+		);
+	}
 }
 
 .page-hero-photo > .container {
@@ -1303,7 +1477,16 @@ a.contact-card:hover {
 	min-height: 15rem;
 }
 
-/* Even photo strip (about page hero) */
+/* Even photo strip (about page hero).
+   On phones the strip stacks full width (col-12): height: auto lets the
+   4/3 aspect-ratio govern, giving a sensible landscape crop (without it
+   the height="534" HTML attributes act as presentational hints and the
+   images render as narrow slivers showing mostly sky).
+   From md up the original look is kept on purpose: three columns with
+   the attribute-fixed heights (534/488px) — the tall cover-cropped
+   photos the desktop design wants. aspect-ratio only applies when a
+   dimension is auto, and any author height beats the attribute hint,
+   so the auto must stay scoped to the phone breakpoint. */
 .photo-strip img {
 	width: 100%;
 	aspect-ratio: 4 / 3;
@@ -1314,9 +1497,15 @@ a.contact-card:hover {
 	box-shadow: var(--shadow-hard);
 }
 
+@media (max-width: 767.98px) {
+	.photo-strip img {
+		height: auto;
+	}
+}
+
 .camp-panel {
 	height: 100%;
-	padding: 1.8rem;
+	padding: 2.2rem;
 	background: var(--green-soft);
 	border: var(--border-ink);
 	border-radius: var(--radius);
@@ -1585,4 +1774,161 @@ a.contact-card:hover {
 	.rally-band-body {
 		padding: 1.4rem;
 	}
+}
+
+/* ------------------------------------------------------------------ */
+/* 15. Dark mode                                                      */
+/* ------------------------------------------------------------------ */
+/* The whole design reads its colours from the tokens above, so dark mode
+   is a token swap under [data-bs-theme="dark"] (the attribute Bootstrap
+   5.3 themes from, shared with the Tabler area). Only "on light
+   background" colours flip: the yellow accents, the brown text ON yellow
+   (chips, table headers, active pills) and the photo heroes stay as they
+   are — a dark yellow highlight needs its dark label text back via the
+   explicit overrides below.
+
+   Keep this section in sync with the minified copy appended to the inline
+   <style> in layout.public.twig: the regen pipeline (csso over this file,
+   pasted after bootstrap.min.css) has not been run for the dark block, so
+   both copies exist until the next regeneration. */
+[data-bs-theme="dark"] {
+	--cream: #1e1712;
+	--paper: #2a211a;
+	--ink: #f2e9dc;
+	--brown: #c9b8a6;
+	--border-ink: 2px solid rgba(242, 233, 220, .85);
+	--shadow-hard: .3rem .3rem 0 rgba(0, 0, 0, .55);
+	--shadow-hard-lg: .45rem .45rem 0 rgba(0, 0, 0, .6);
+
+	color-scheme: dark;
+
+	/* Bootstrap follows the tokens (it would otherwise paint its own
+	   dark grey #212529 over the warm brown of the design). */
+	--bs-body-color: var(--ink);
+	--bs-body-bg: var(--cream);
+	--bs-link-color: var(--brown);
+	--bs-link-color-rgb: 201, 184, 166;
+}
+
+/* Text that sits on the yellow highlight band of .mark/.stat-v must stay
+   dark: it inherits --ink (light in dark mode) and would vanish on
+   yellow. The band only covers the middle of the line box, so the dark
+   text needs the band to cover the glyphs: in dark mode the highlight
+   becomes a full yellow chip instead of a half-height band. */
+[data-bs-theme="dark"] .mark,
+[data-bs-theme="dark"] .stat-v {
+	background: var(--yellow);
+	color: var(--brown-dark);
+}
+
+/* Yellow surfaces keep their dark ink in dark mode: the dates card, the
+   yellow section and the rally status card would paint light ink on
+   yellow otherwise. Chips and warning boxes on those surfaces keep their
+   own dark paper background and go back to the light ink. */
+[data-bs-theme="dark"] .act-card.dates-card,
+[data-bs-theme="dark"] .act-card.dates-card h3,
+[data-bs-theme="dark"] .act-card.dates-card .dates-note,
+[data-bs-theme="dark"] .section-yellow,
+[data-bs-theme="dark"] .section-yellow h2,
+[data-bs-theme="dark"] .section-yellow h3,
+[data-bs-theme="dark"] .status-card,
+[data-bs-theme="dark"] .status-card h2,
+[data-bs-theme="dark"] .status-card h3 {
+	color: var(--brown-dark);
+}
+
+[data-bs-theme="dark"] .date-chip,
+[data-bs-theme="dark"] .open-warn,
+[data-bs-theme="dark"] .fact-chip {
+	color: var(--ink);
+}
+
+/* The camp panel stays light green, so its text stays dark green-brown. */
+[data-bs-theme="dark"] .camp-panel,
+[data-bs-theme="dark"] .camp-panel h2,
+[data-bs-theme="dark"] .camp-panel h3 {
+	color: var(--brown-dark);
+}
+
+/* sticker-cream sits on the dark cream of dark mode: light ink. */
+[data-bs-theme="dark"] .sticker-cream {
+	color: var(--ink);
+}
+
+/* The solid (scrolled / about / legal) navbar goes warm dark instead of
+   cream, and its links carry the light ink instead of brown. */
+[data-bs-theme="dark"] #mainNav.navbar-solid,
+[data-bs-theme="dark"] #mainNav.navbar-shrink {
+	background: rgba(24, 18, 14, .96);
+	box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .5);
+}
+
+[data-bs-theme="dark"] #mainNav.navbar-solid .navbar-brand,
+[data-bs-theme="dark"] #mainNav.navbar-shrink .navbar-brand,
+[data-bs-theme="dark"] #mainNav.navbar-solid .nav-link:not([aria-current="page"]):not(:hover):not(:focus-visible),
+[data-bs-theme="dark"] #mainNav.navbar-shrink .nav-link:not([aria-current="page"]):not(:hover):not(:focus-visible) {
+	color: var(--ink);
+}
+
+/* Form fields: the brown field borders read muddy on the dark surface,
+   and the mobile language pills would paint dark text on their dark
+   chip. */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+	border-color: rgba(242, 233, 220, .35);
+}
+
+[data-bs-theme="dark"] .form-check-input {
+	border-color: rgba(242, 233, 220, .45);
+}
+
+[data-bs-theme="dark"] .lang-pills .lang-btn:not(.active) {
+	color: var(--ink);
+}
+
+/* Countdown numbers are --brown-dark by design; on the dark card they
+   need the light ink. */
+[data-bs-theme="dark"] .countdown .cd-num {
+	color: var(--ink);
+}
+
+/* The schedule table's dotted row rules and the map pin icon follow the
+   ink for contrast. */
+[data-bs-theme="dark"] .table-redan tbody td,
+[data-bs-theme="dark"] .table-redan tbody th {
+	border-bottom-color: rgba(242, 233, 220, .25);
+}
+
+[data-bs-theme="dark"] .map-pin .ti {
+	color: var(--ink);
+}
+
+[data-bs-theme="dark"] .social-btn {
+	color: var(--ink);
+}
+
+/* --cream doubles as "page background" and as "light text on the dark
+   sections" (hero, footer, error page, ghost buttons). In dark mode the
+   background meaning flips, so every text usage gets the light ink
+   explicitly. */
+[data-bs-theme="dark"] .hero,
+[data-bs-theme="dark"] .hero h1,
+[data-bs-theme="dark"] .hero-scroll,
+[data-bs-theme="dark"] .page-hero-photo,
+[data-bs-theme="dark"] .error-hero,
+[data-bs-theme="dark"] .error-hero h1,
+[data-bs-theme="dark"] .section-brown,
+[data-bs-theme="dark"] .section-brown h2,
+[data-bs-theme="dark"] .section-brown h3,
+[data-bs-theme="dark"] .footer,
+[data-bs-theme="dark"] .footer a:not(:hover):not(.btn-yellow),
+[data-bs-theme="dark"] .footer-brandline,
+[data-bs-theme="dark"] #mainNav .navbar-toggler {
+	color: #f2e9dc;
+}
+
+[data-bs-theme="dark"] .btn-ghost-light:not(:hover),
+[data-bs-theme="dark"] .footer a.btn-ghost-light:not(:hover) {
+	color: #f2e9dc;
+	border-color: #f2e9dc;
 }

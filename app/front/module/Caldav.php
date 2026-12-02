@@ -25,7 +25,7 @@ declare(strict_types=1);
  *
  * URL layout: /caldav/<event-uuid>.ics
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;
@@ -122,6 +122,15 @@ class Caldav extends \Skeleton\Application\Web\Module {
 			case 'OPTIONS':
 				header('DAV: 1, 2, calendar-access');
 				header('MS-Author-Via: DAV');
+
+				// The editing paths also advertise their writable method set:
+				// some clients read Allow instead of probing with a PUT.
+				if ($this->is_edit_path === true) {
+					header('Allow: OPTIONS, GET, HEAD, PROPFIND, REPORT, PUT, DELETE');
+				} else {
+					header('Allow: OPTIONS, GET, HEAD, PROPFIND, REPORT');
+				}
+
 				echo 'ok';
 				break;
 			case 'GET':
@@ -197,6 +206,58 @@ class Caldav extends \Skeleton\Application\Web\Module {
 		$host = $_SERVER['HTTP_HOST'] ?? '';
 
 		return $scheme . '://' . $host . $this->collection_path();
+	}
+
+	/**
+	 * The calendar home advertised to the requesting client
+	 *
+	 * Anonymous discovery keeps the read-only collection; authenticated
+	 * requests are steered to the editable token collection instead.
+	 * Context (2026-12-02): one.com Webmail's "connect external calendar"
+	 * follows current-user-principal → calendar-home-set and attached the
+	 * read-only /caldav/GSRedan/ that the anonymous principal advertises,
+	 * so its event writes bounced off the public write-lock (405) as a
+	 * "server error". The token path is only handed to callers that
+	 * presented valid credentials: the secret must never leak to
+	 * anonymous discovery.
+	 *
+	 * @access private
+	 * @return string
+	 */
+	private function home_set_url(): string {
+		if ($this->is_token_path === true) {
+			return $this->calendar_base_url();
+		}
+
+		if ($this->authenticate() === true) {
+			$scheme = $_SERVER['REQUEST_SCHEME'] ?? 'https';
+			$host = $_SERVER['HTTP_HOST'] ?? '';
+			$secret = trim(trim(\Skeleton\Core\Config::get()->caldav_edit_secret ?? 'fD5D6A4Z'), '/');
+
+			return $scheme . '://' . $host . '/caldav-edit/' . $secret . '/GSRedan/';
+		}
+
+		return $this->calendar_base_url();
+	}
+
+	/**
+	 * Map an ICS UID onto the resource / row uuid
+	 *
+	 * The UID doubles as the resource name, so the mapping must be stable:
+	 * a client that edits an event re-sends the same UID and must land on
+	 * the same row. RFC 5545 UIDs are not necessarily UUIDs (one.com's
+	 * connector generates arbitrary local ids, Thunderbird mostly uses
+	 * real UUIDs), so a non-UUID UID is folded into a UUID-shaped hash of
+	 * itself: same UID → same uuid on every PUT, updates upsert on the
+	 * same row, no mapping table needed. Real UUIDs pass through
+	 * unchanged (the historical behaviour).
+	 *
+	 * @access private
+	 * @param string $uid
+	 * @return string
+	 */
+	private function uid_to_uuid(string $uid): string {
+		return \Calendar_Ics::uid_to_uuid($uid);
 	}
 
 	/**
@@ -429,13 +490,30 @@ class Caldav extends \Skeleton\Application\Web\Module {
 		$xml .= '<D:displayname>GSRedan</D:displayname>';
 		$xml .= '<D:getcontenttype>text/calendar</D:getcontenttype>';
 		$xml .= '<C:supported-calendar-component-set><C:comp name="VEVENT"/></C:supported-calendar-component-set>';
-		$xml .= '<C:calendar-home-set><D:href>' . $this->calendar_base_url() . '</D:href></C:calendar-home-set>';
+		$xml .= '<C:calendar-home-set><D:href>' . $this->home_set_url() . '</D:href></C:calendar-home-set>';
 
 		// Omit current-user-principal for anonymous requests: some clients
 		// choke on the <D:unauthenticated/> construct and mark the calendar
 		// read-only ("Modification failed").
 		if ($this->is_token_path === true || $this->authenticate() === true) {
 			$xml .= '<D:current-user-principal><D:href>' . self::PRINCIPAL_PATH . '</D:href></D:current-user-principal>';
+
+			// Advertise write privileges on the EDITING collection only: a
+			// client that decides writability from privileges (instead of
+			// just trying) treats their absence as read-only and refuses
+			// saves locally without ever sending a request — the suspected
+			// one.com "problem connecting to the server" behaviour. The
+			// public /caldav/ collection deliberately stays privilege-free.
+			if ($this->is_edit_path === true) {
+				$xml .= '<D:current-user-privilege-set>'
+					. '<D:privilege><D:all/></D:privilege>'
+					. '<D:privilege><D:read/></D:privilege>'
+					. '<D:privilege><D:write/></D:privilege>'
+					. '<D:privilege><D:write-content/></D:privilege>'
+					. '<D:privilege><D:bind/></D:privilege>'
+					. '<D:privilege><D:unbind/></D:privilege>'
+					. '</D:current-user-privilege-set>';
+			}
 		}
 
 		$xml .= '</D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>';
@@ -456,10 +534,15 @@ class Caldav extends \Skeleton\Application\Web\Module {
 		$xml .= '<D:resourcetype><D:collection/><D:principal/></D:resourcetype>';
 		$xml .= '<D:displayname>GSRedan</D:displayname>';
 		$xml .= '<D:principal-URL><D:href>' . self::PRINCIPAL_PATH . '</D:href></D:principal-URL>';
-		$xml .= '<C:calendar-home-set><D:href>' . $this->calendar_base_url() . '</D:href></C:calendar-home-set>';
+		$xml .= '<C:calendar-home-set><D:href>' . $this->home_set_url() . '</D:href></C:calendar-home-set>';
 
 		if ($authenticated === true) {
 			$xml .= '<D:current-user-principal><D:href>' . self::PRINCIPAL_PATH . '</D:href></D:current-user-principal>';
+			$xml .= '<D:current-user-privilege-set>'
+				. '<D:privilege><D:all/></D:privilege>'
+				. '<D:privilege><D:read/></D:privilege>'
+				. '<D:privilege><D:write/></D:privilege>'
+				. '</D:current-user-privilege-set>';
 		}
 
 		$xml .= '</D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>';
@@ -470,13 +553,24 @@ class Caldav extends \Skeleton\Application\Web\Module {
 	/**
 	 * REPORT (calendar-data of the requested scope)
 	 *
+	 * The collection scope covers the bare root ('' — the legacy Basic-auth
+	 * URL shape) AND the GSRedan-named collections (both '/caldav/GSRedan'
+	 * and '/caldav-edit/<secret>/GSRedan' arrive here with the name as the
+	 * resource, no trailing slash): one.com's connector pulls events with
+	 * a calendar-query REPORT against the named collection, and a strict
+	 * ''-only check used to answer an empty multistatus there, so no
+	 * events ever reached the client ("no events imported").
+	 *
 	 * @access private
 	 */
 	private function report(): void {
 		$resource = $this->requested_resource();
 		$events = [];
 
-		if ($resource === '') {
+		$is_collection = ($resource === '' || $resource === '/'
+			|| $resource === 'GSRedan' || str_starts_with($resource, 'GSRedan/'));
+
+		if ($is_collection === true) {
 			foreach (\Calendar_Event::get_all_ordered() as $event) {
 				if ((int)$event->visible === 1) {
 					$events[] = $event;
@@ -576,6 +670,10 @@ class Caldav extends \Skeleton\Application\Web\Module {
 
 		$event->delete();
 
+		// Immediate freshness kick (spec/09): mirror the Thunderbird
+		// deletion to the one.com calendar in the background.
+		\Onecom\Calendar\Sync\Trigger::background();
+
 		Status::code_204('caldav', false);
 	}
 
@@ -625,8 +723,8 @@ class Caldav extends \Skeleton\Application\Web\Module {
 			// resource name (the other blocks would be unrelated items).
 			$uuid = strtolower(preg_replace('/\.ics$/i', '', $resource_base));
 
-			$selected = array_values(array_filter($events, static function (array $event) use ($uuid): bool {
-				return strtolower((string)$event['uid']) === $uuid;
+			$selected = array_values(array_filter($events, function (array $event) use ($uuid): bool {
+				return $this->uid_to_uuid((string)$event['uid']) === $uuid;
 			}));
 
 			if (count($selected) === 0) {
@@ -638,13 +736,11 @@ class Caldav extends \Skeleton\Application\Web\Module {
 
 		$created_count = 0;
 		$updated_count = 0;
+		$last_event = null;
+		$last_created = false;
 
 		foreach ($events as $parsed) {
-			$uuid = strtolower((string)$parsed['uid']);
-
-			if (preg_match('/^[0-9a-fA-F-]{36}$/', $uuid) !== 1) {
-				continue;
-			}
+			$uuid = $this->uid_to_uuid((string)$parsed['uid']);
 
 			try {
 				$event = \Calendar_Event::get_by_uuid($uuid);
@@ -702,6 +798,9 @@ class Caldav extends \Skeleton\Application\Web\Module {
 			} else {
 				$updated_count++;
 			}
+
+			$last_event = $event;
+			$last_created = $created;
 		}
 
 		// Thunderbird deletion semantics: when the payload is the client's
@@ -712,7 +811,7 @@ class Caldav extends \Skeleton\Application\Web\Module {
 		if (count($events) > 1 && $this->is_edit_path === true) {
 			$payload_uuids = [];
 			foreach ($events as $parsed) {
-				$payload_uuids[] = strtolower((string)$parsed['uid']);
+				$payload_uuids[] = $this->uid_to_uuid((string)$parsed['uid']);
 			}
 
 			foreach (\Calendar_Event::get_all_ordered() as $known_event_item) {
@@ -730,11 +829,25 @@ class Caldav extends \Skeleton\Application\Web\Module {
 			}
 		}
 
-		if (count($events) === 1) {
-			header('ETag: ' . $this->event_etag($event));
-			header('Location: ' . $this->collection_path() . $event->uuid . '.ics');
+		// Immediate freshness kick (spec/09): mirror the Thunderbird
+		// write to the one.com calendar in the background. One kick per
+		// request — a full-cache collection PUT is one sync, not N.
+		\Onecom\Calendar\Sync\Trigger::background();
 
-			if ($created_count === 1) {
+		if (count($events) === 1) {
+			// The single-VEVENT payload was parsed but never applied
+			// (validation / date failure): answer an error instead of
+			// echoing a half state, and never touch an undefined $event.
+			if ($last_event === null) {
+				Status::code_400('caldav', false);
+				echo 'event could not be imported';
+				exit;
+			}
+
+			header('ETag: ' . $this->event_etag($last_event));
+			header('Location: ' . $this->collection_path() . $last_event->uuid . '.ics');
+
+			if ($last_created === true) {
 				Status::code_201('caldav', false);
 			} else {
 				Status::code_204('caldav', false);
@@ -748,55 +861,7 @@ class Caldav extends \Skeleton\Application\Web\Module {
 	}
 
 	private function parse_ics_events(string $body): array {
-		// Unfold (RFC 5545: continuation lines start with a space/tab).
-		$body = preg_replace('/\r\n[\t ]/', '', $body);
-
-		// Split into per-VEVENT blocks: a PUT can carry ONE event
-		// (per-resource put) or Thunderbird's whole local cache (collection
-		// root put with BEGIN:VEVENT blocks for every item).
-		$blocks = [];
-		preg_match_all('/BEGIN:VEVENT(.+?)END:VEVENT/s', $body, $matches);
-
-		foreach ($matches[1] as $block) {
-			$data = [];
-			$matchers = [
-				'uid' => '/UID:(.+?)[\r\n]/i',
-				'summary' => '/SUMMARY:(.+?)[\r\n]/i',
-				'description' => '/DESCRIPTION:(.+?)[\r\n]/i',
-				'location' => '/LOCATION:(.+?)[\r\n]/i',
-			];
-
-			foreach ($matchers as $key => $pattern) {
-				if (preg_match($pattern, $block, $matches) === 1) {
-					$data[$key] = trim($matches[1]);
-				}
-			}
-
-			if (isset($data['summary']) === true) {
-				$data['summary'] = str_replace('\,', ',', str_replace('\;', ';', $data['summary']));
-				$data['summary'] = str_replace('\n', "\n", $data['summary']);
-				$data['summary'] = str_replace('\\\\', '\\', $data['summary']);
-			}
-
-			$dtstart = $this->parse_ics_datetime($block, 'DTSTART');
-			if ($dtstart !== null) {
-				$data['dtstart'] = $dtstart['value'];
-				$data['dtstart_all_day'] = $dtstart['all_day'];
-			}
-
-			$dtend = $this->parse_ics_datetime($block, 'DTEND');
-			if ($dtend !== null) {
-				$data['dtend'] = $dtend['value'];
-			}
-
-			if (empty($data['uid']) === true) {
-				continue;
-			}
-
-			$blocks[] = $data;
-		}
-
-		return $blocks;
+		return \Calendar_Ics::parse_events($body);
 	}
 
 	/**
@@ -806,41 +871,7 @@ class Caldav extends \Skeleton\Application\Web\Module {
 	 * @return ?array {value, all_day}
 	 */
 	private function parse_ics_datetime(string $body, string $name): ?array {
-		if (preg_match('/' . $name . '(?:;VALUE=DATE|;TZID=[^:;]*)?:([0-9a-zA-Z]+)(?:\.[0-9]+)?[Z]?\r/i', $body, $matches) !== 1) {
-			return null;
-		}
-
-		$raw = $matches[1];
-		$all_day = (strpos($body, ';VALUE=DATE') !== false);
-
-		if (strlen($raw) === 16) {
-			// UTC: 20260917T164500Z style with Z
-			try {
-				$datetime = \DateTime::createFromFormat('Ymd\THis\Z', $raw, new \DateTimeZone('UTC'));
-
-				return [ 'value' => $datetime->format('Y-m-d H:i:s'), 'all_day' => 0 ];
-			} catch (\Exception $e) {
-				return null;
-			}
-		}
-
-		if (strlen($raw) === 15) {
-			// Floating local time: interpret it in Brussels time.
-			try {
-				$date = \DateTime::createFromFormat('Ymd\THis', $raw, new \DateTimeZone(\Calendar_Event::DISPLAY_TIMEZONE));
-				$date->setTimezone(new \DateTimeZone('UTC'));
-
-				return [ 'value' => $date->format('Y-m-d H:i:s'), 'all_day' => 0 ];
-			} catch (\Exception $e) {
-				return null;
-			}
-		}
-
-		if (strlen($raw) === 8) {
-			return [ 'value' => $raw, 'all_day' => 1 ];
-		}
-
-		return null;
+		return \Calendar_Ics::parse_datetime($body, $name);
 	}
 
 	/**
@@ -849,19 +880,7 @@ class Caldav extends \Skeleton\Application\Web\Module {
 	 * @access private
 	 */
 	private function migrate_parsed_datetime(array $entry): string {
-		$value = (string)$entry['value'];
-		$all_day = (int)($entry['all_day'] ?? 0);
-
-		if ($all_day === 1 && preg_match('/^[0-9]{8}$/', $value) === 1) {
-			// Date-only: interpreted as Brussels-local midnight.
-			$year = (int)substr($value, 0, 4);
-			$month = (int)substr($value, 4, 2);
-			$day = (int)substr($value, 6, 2);
-
-			return sprintf('%04d-%02d-%02d 00:00:00', $year, $month, $day);
-		}
-
-		return $value;
+		return \Calendar_Ics::date_to_storage($entry);
 	}
 
 	/**

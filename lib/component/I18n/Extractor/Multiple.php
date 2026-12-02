@@ -13,7 +13,7 @@ declare(strict_types=1);
  * have to be scanned too — otherwise `i18n:generate` considers their strings
  * stale and deletes them from the po files.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class I18n_Extractor_Multiple implements \Skeleton\I18n\Translator\Extractor {

@@ -5,7 +5,7 @@
  * reorderable tables, visibility toggles, and showing/hiding password fields.
  * No jQuery or other dependency is required.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 'use strict';
@@ -35,7 +35,18 @@ function report_script_error(message) {
 }
 
 window.addEventListener('error', function (event) {
-	report_script_error((event.message || 'unknown') + (event.filename ? ' (' + event.filename + ':' + event.lineno + ')' : ''));
+	// A resource that fails to load (a 404 or blocked <script>, <img> or
+	// <link>) also fires an error event, but with no message and no
+	// filename. Those used to surface here as "Script error: unknown" and
+	// read like a broken page — one blocked analytics script was enough to
+	// paint it. The browser console already reports failed resources with
+	// their URL, so only genuine script exceptions (which always carry a
+	// message) are reported next to the calendar.
+	if (event.message === undefined || event.message === '') {
+		return;
+	}
+
+	report_script_error(event.message + (event.filename ? ' (' + event.filename + ':' + event.lineno + ')' : ''));
 }, true);
 
 /**

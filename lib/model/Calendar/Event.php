@@ -9,7 +9,7 @@ declare(strict_types=1);
  * ICS / served over the read-only CalDAV endpoint (spec/07). All times
  * stored in UTC; rendering uses Europe/Brussels.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;
@@ -62,6 +62,29 @@ class Calendar_Event {
 	public static function get_all_ordered(): array {
 		$ids = Database::get()->get_column(
 			'SELECT id FROM calendar_event WHERE archived IS NULL ORDER BY starts_at DESC'
+		);
+
+		return self::get_by_ids($ids);
+	}
+
+	/**
+	 * Upcoming events (today onwards, Brussels), soonest first
+	 *
+	 * The admin calendar shows the planning, not the archive: the
+	 * one.com import (spec/09) brought ~200 historic rows that stay in
+	 * the database and in sync but are not rendered on the admin page.
+	 * Hidden upcoming events are included — the visibility toggle must
+	 * reach them.
+	 *
+	 * @access public
+	 * @return array Calendar_Event
+	 */
+	public static function get_upcoming_ordered(): array {
+		$today = (new \DateTime('today', new \DateTimeZone(self::DISPLAY_TIMEZONE)))->format('Y-m-d H:i:s');
+
+		$ids = Database::get()->get_column(
+			'SELECT id FROM calendar_event WHERE archived IS NULL AND starts_at >= ? ORDER BY starts_at ASC',
+			[ $today ]
 		);
 
 		return self::get_by_ids($ids);

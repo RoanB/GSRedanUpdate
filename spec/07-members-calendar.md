@@ -37,6 +37,24 @@ app's own `request.log` masks it (`Application::teardown()` rewrites
 `?access=<v>` to `?access=********`; `Util_Log::safe_url` also obfuscates
 the key); the residual exposure is outside the app (browser history, web
 server access logs, HTTP referrers).
+**2026-10-20: `&`-separated token links.** The magic link also circulates
+mangled as `/fr/members&access=<password>` (plus the `/`, `/en/` and `/nl/`
+variants): the `&` should start the query string, but PHP only parses what
+follows a `?`, so `$_GET` stayed empty and the router saw the path segment
+`members&access=...` — no route, 404. `handler.php` now repairs the request
+before the framework reads it (same layer and technique as the
+trailing-slash normalisation it sits under): everything from the first
+`&access=` in the path moves back behind a `?`, `QUERY_STRING` is set and
+`$_GET` is repopulated with `parse_str` (PHP had built it from the empty
+original query string). Doing it that early also keeps the log path safe:
+`Util_Log::safe_url` truncates at `?` and rebuilds from the masked `$_GET`,
+so the token never reaches `request.log` — the raw mangled URI would have
+landed there unmasked. The rule is deliberately narrow (`&access=` only, no
+generic "first & wins"): the front site has no legitimate raw `&` inside a
+route path, but a general rewrite would silently turn any future one into a
+query string. The canonical share URLs stay `?`-shaped — admin screens and
+`Admin\Download` keep building `/members?access=...`; the repair exists so
+the mangled shape that ended up in print still works.
 **2026-09-23: shared file link.** The admin file list (`Admin\Download`,
 `admin/download.twig`) renders a copyable, absolute URL under every file name:
 `https://<host>/members?action=get&id=<id>&access=<shared password>`.
@@ -436,3 +454,92 @@ Also cleaned up meanwhile: `tretze` (23/09 12:00 Brussels) and `fqzfzf`
 `/.well-known/caldav` + `/.well-known/caldavs` to the CalDAV module. They
 redirect (HTTP 301) to `https://<host>/caldav/` so DAVx5 / Thunderbird's
 provider auto-discovery against the club host finds the members calendar.
+
+**2026-12-02 — one.com Webmail as an external CalDAV client.** The board's
+mail/calendar lives at one.com; Webmail's *+ New calendar → Connect to
+external calendar → Other* accepts Server URL + Email + Password, so the
+existing editing collection becomes the two-way endpoint. Decisions made
+wiring it up:
+
+- **Email-shaped service account.** one.com's dialog validates the username
+  as an email address, so the plain `redan` default cannot be entered.
+  `calendar_caldav_user` / `calendar_caldav_password` in the gitignored
+  `config/environment.php` are now `caldav@gsredan.be` / a fresh random
+  value (the account is not a real mailbox; `Caldav::authenticate()`'s
+  strict `===` needs the strings to match, nothing else). Thunderbird is
+  unaffected: it authenticates via the token path, not these credentials.
+  Rotating them later breaks only the one.com link. The admin
+  *Calendar in clients* card reads the same config, so it shows the new
+  pair automatically.
+- **Deployment topology discovered while testing:** this tree serves
+  `newgsredan.buysse.io` (staging, ethera.be hosting); `www.gsredan.be`
+  is a SEPARATE production deployment with its own gitignored
+  `environment.php` (zero requests with that host in the staging
+  `request.log`). The config change above is on staging. Production
+  still answers 401 to BOTH the old `redan/fD5D6A4Z` Basic pair and the
+  new one — either its credentials are already different or Basic auth
+  is broken there; unresolved until production is wired up.
+- **Discovery steering (`home_set_url()`).** one.com ignores the typed
+  Server URL: it walks `/.well-known/caldav` → `current-user-principal`
+  → `calendar-home-set` and attached the calendar found there. The
+  principal used to advertise `calendar_base_url()` of the request path,
+  i.e. the READ-ONLY `/caldav/GSRedan/` even for credentialed requests,
+  so one.com's event write hit the public write-lock (405) and surfaced
+  as "server error". The principal and collection entries now advertise
+  `home_set_url()`: authenticated requests are pointed at the editable
+  token collection `/caldav-edit/<secret>/GSRedan/`, anonymous requests
+  keep `/caldav/GSRedan/` (the secret must never leak to anonymous
+  discovery). one.com therefore has to REMOVE and RE-ADD the calendar to
+  re-run discovery; the already-attached readonly subscription never
+  becomes writable.
+- **Non-UUID UIDs (`uid_to_uuid()`).** RFC 5545 UIDs are not necessarily
+  UUIDs, and `put_resource()` silently skipped (`continue`) any VEVENT
+  whose UID was not 36 hex/underscores — then crashed on
+  `Undefined variable $event` in the single-event tail, which the
+  skeleton error handler served as **HTTP 200 with an HTML error page**.
+  Non-UUID UIDs now fold deterministically into a UUID-shaped md5 of the
+  UID (same UID → same row on every PUT; no map table), real UUIDs pass
+  through unchanged (Thunderbird contract). The collection-push
+  deletion comparison uses the mapped uuids too. Verified end-to-end
+  with an arbitrary UID: PUT 201 → GET 200 → update PUT 204 → DELETE
+  204 → 404; UUID-UID Location unchanged; readonly PUT still 405;
+  anonymous home-set still leak-free. A single-VEVENT payload that fails
+  validation now answers 400 instead of the fake-200 crash.
+- **REPORT collection scope.** Same session, found while chasing "no
+  events imported" after the re-add: `report()` treated only the bare
+  root (`resource === ''`) as the whole collection, but the named
+  collections (`/caldav/GSRedan` and the token path) arrive with
+  resource `'GSRedan'` (handler.php strips the trailing slash), fell
+  into the single-event branch and answered an **empty multistatus**.
+  one.com pulls via `REPORT calendar-query` against the named
+  collection, so the import showed zero events. The collection scope
+  now matches `propfind()` / `serve_resource()` ('', '/', 'GSRedan',
+  'GSRedan/…'); verified 9 event responses on both the token and the
+  public path. The earlier first attach (14:28) had shown events
+  because its pull used a path that worked (PROPFIND/GET), which is
+  why this only surfaced after the steering change.
+- **Verdict (2026-12-02, staging): one.com's "connect external calendar"
+  is read-only by design.** With discovery steering, the REPORT fix and
+  write-privilege advertisement (`current-user-privilege-set` +
+  `Allow: … PUT` on the editing collection) all live and verified, the
+  connector pulls the event list repeatedly and never sends a single
+  write — `tmp/last_put.ics` stayed untouched across three remove/re-add
+  cycles, and the user's save shows one.com's generic "There was a
+  problem connecting to the server" toast with zero outbound requests.
+  Their help pages only ever promise viewing ("view your bookings…
+  all in one place"). No server-side change can make their client write;
+  the two-way option is the reverse direction (below). The
+  privilege/Allow advertisement stays in the code: it is correct CalDAV
+  behaviour and costs nothing. The external-calendar subscription keeps
+  working as a read-only mirror (point it at production when that tree
+  is rolled).
+- **Plan B for two-way (design, not built):** the app becomes the CalDAV
+  *client* of the club's one.com Webmail calendar (Webmail → Calendar →
+  gear → "Show CalDAV url", HTTP Basic with the mailbox login): pull
+  their changes via REPORT/etag compare, push admin/CalDAV edits via
+  PUT/DELETE, on the spec/08 engine skeleton (map table, LWW, echo
+  suppression, token-protected cron URL — the rolled-back Google engine
+  survives in /tmp/opencode/gcal-sync-backup/ on the dev machine).
+  Master-copy decision and recurrence scope as in spec/08.
+  **Built 2026-12-02 — the binding design + decisions now live in
+  [09](09-onecom-sync.md); this bullet stays as the historical pointer.**

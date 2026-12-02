@@ -9,7 +9,7 @@ declare(strict_types=1);
  * read-only CalDAV (spec/07). Times are edited in Europe/Brussels and
  * stored in UTC; `all_day` events carry no end time on the page.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Admin;
@@ -43,12 +43,20 @@ class Calendar extends Base {
 		$template->assign('caldav_password', $config->calendar_caldav_password ?? 'fD5D6A4Z');
 
 		$rows = [];
-		foreach (\Calendar_Event::get_all_ordered() as $event) {
+		foreach (\Calendar_Event::get_upcoming_ordered() as $event) {
+			// The badge in the events list carries the category's own
+			// colours, like the month-grid chips and the card-footer legend
+			// (a hardcoded bg-blue-lt badge was blue-on-blue in dark mode).
 			$category_name = '';
+			$category_color = \Calendar_Category::DEFAULT_COLOR;
+			$category_text_color = \Calendar_Category::best_text_color($category_color);
+
 			if ((int)$event->calendar_category_id > 0) {
 				try {
 					$rows_category = \Calendar_Category::get_by_id((int)$event->calendar_category_id);
 					$category_name = $rows_category->name;
+					$category_color = $rows_category->get_color();
+					$category_text_color = \Calendar_Category::best_text_color($category_color);
 				} catch (\Exception $e) {
 				}
 			}
@@ -61,6 +69,8 @@ class Calendar extends Base {
 				'all_day' => (int)$event->all_day,
 				'visible' => $event->visible,
 				'category' => $category_name,
+				'category_color' => $category_color,
+				'category_text_color' => $category_text_color,
 			];
 		}
 
@@ -84,6 +94,11 @@ class Calendar extends Base {
 
 		if (count($errors) === 0 && $event->validate($errors) === true) {
 			$event->save();
+
+			// Immediate freshness kick (spec/09): mirror the change to
+			// the one.com calendar in the background.
+			\Onecom\Calendar\Sync\Trigger::background();
+
 			$this->redirect_with_message('/admin/calendar', 'saved');
 		}
 
@@ -142,6 +157,11 @@ class Calendar extends Base {
 
 			if (count($errors) === 0 && $event->validate($errors) === true) {
 				$event->save();
+
+				// Immediate freshness kick (spec/09): mirror the change to
+				// the one.com calendar in the background.
+				\Onecom\Calendar\Sync\Trigger::background();
+
 				$this->redirect_with_message('/admin/calendar', 'saved');
 			}
 
@@ -164,6 +184,10 @@ class Calendar extends Base {
 		}
 
 		$event->delete();
+
+		// Immediate freshness kick (spec/09): mirror the deletion to
+		// the one.com calendar in the background.
+		\Onecom\Calendar\Sync\Trigger::background();
 
 		$this->redirect_with_message('/admin/calendar', 'saved');
 	}
@@ -199,7 +223,7 @@ class Calendar extends Base {
 		$timezone = new \DateTimeZone(\Calendar_Event::DISPLAY_TIMEZONE);
 
 		$events = [];
-		foreach (\Calendar_Event::get_all_ordered() as $event) {
+		foreach (\Calendar_Event::get_upcoming_ordered() as $event) {
 			$starts = $this->to_frontend_datetime((string)$event->starts_at, false, (int)$event->all_day === 1);
 			$ends = $this->to_frontend_datetime((string)$event->ends_at, true, (int)$event->all_day === 1);
 
@@ -297,6 +321,10 @@ class Calendar extends Base {
 
 		$event->visible = $event->visible ? 0 : 1;
 		$event->save();
+
+		// Immediate freshness kick (spec/09): hiding shows up on the
+		// one.com calendar as a deletion, showing as a create.
+		\Onecom\Calendar\Sync\Trigger::background();
 
 		echo json_encode(['visible' => (bool)$event->visible]);
 		exit;

@@ -15,7 +15,7 @@ declare(strict_types=1);
  * The JSON event feed and the ICS/CalDAV endpoints stay anonymous, because
  * calendar clients cannot share the PHP session.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Members;

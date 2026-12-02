@@ -9,7 +9,7 @@
  * (Esc / arrows) and swiping past the ends closes nothing — arrows wrap
  * around.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 'use strict';

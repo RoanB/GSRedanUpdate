@@ -58,6 +58,24 @@ application (tigron/skeleton + Twig + tabler) with:
   works where the deploy does not `.gitignore` `tmp/`; as long as it is
   ignored, an environment check for the directory is the safer fix.
 
+## Maintenance lockdown
+
+Installed 2026-10-21 (PHP advisory 2026-10-20-1: two 9.2-CVSS PHP
+vulnerabilities, fixes released 14:00 UTC that day). The `.htaccess` carries a
+marked `MAINTENANCE LOCKDOWN` block, gated on `maintenance.html` existing in
+the repo root (the webroot): when the file is present, everything except
+`/maintenance.html` gets a `403` via `RewriteRule ^ - [F,L]` during mod_rewrite,
+before `handler.php` runs, so no PHP executes; `ErrorDocument 403` serves the
+static page. The page (`maintenance.html`) is fully self-contained — inline
+CSS, zero scripts/links, noindex, FR first (default language) then NL/EN, no
+resumption promise, no CVE/CVSS details on a public page. Arm/lift is a rename,
+not an edit: `maintenance.html.off` ↔ `maintenance.html`. Verified live against
+`newgsredan.buysse.io`: root, `/handler.php` and `/en/members` all 403 with the
+page as body, POST included, no PHP activity. `[F]` was chosen over
+`Require all denied` because `.htaccess` demonstrably allows `FileInfo`
+(rewrite) while `AuthConfig` was unverified on the host. Remove the whole block
+once the patched PHP is deployed on all hosts (test + prod).
+
 ## Roles
 
 | Role | Access |

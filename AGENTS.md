@@ -224,7 +224,7 @@ with trailing commas, single quotes.
  *
  * Represents a single sales entry to be booked in Exact Online.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Exact\Client;

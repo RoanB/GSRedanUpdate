@@ -2,8 +2,8 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: front-en.1792424101\n"
-"PO-Revision-Date: 2026-10-19 15:35+0000\n"
+"Project-Id-Version: front-en.1796216665\n"
+"PO-Revision-Date: 2026-12-02 13:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -57,7 +57,7 @@ msgstr ""
 msgid "About us"
 msgstr ""
 
-msgid "About us — GS Redan, caving in Brussels"
+msgid "About us: GS Redan, caving in Brussels"
 msgstr ""
 
 msgid "Abseil into the page"
@@ -69,7 +69,7 @@ msgstr ""
 msgid "Abseiling down one of the Basilica’s towers."
 msgstr ""
 
-msgid "Access denied (403) — GS Redan"
+msgid "Access denied (403): GS Redan"
 msgstr ""
 
 msgid "Add download"
@@ -123,6 +123,9 @@ msgstr ""
 msgid "ATTENTION! You must present your UBS, VVS or CAB membership card, which guarantees insurance coverage for this activity."
 msgstr ""
 
+msgid "Auto"
+msgstr ""
+
 msgid "Autumn and Spring holidays (French-speaking)"
 msgstr ""
 
@@ -144,13 +147,10 @@ msgstr ""
 msgid "basilica to climb, right in Brussels"
 msgstr ""
 
-msgid "Basilique Nationale du Sacré-Cœur — the club’s training hall is right underneath, literally."
+msgid "Basilique Nationale du Sacré-Cœur: the club’s training hall is right underneath, literally."
 msgstr ""
 
 msgid "Bd de Smet de Naeyer 21, 1090 Jette, Belgium"
-msgstr ""
-
-msgid "Big ropes, a big basilica"
 msgstr ""
 
 msgid "breadcrumbs"
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Club camps"
 msgstr ""
 
-msgid "Club members can train every Tuesday evening from 8:00 PM in the training facility beneath the basilica. In addition, two camps are organised each year during the Autumn and Spring holidays (French-speaking school terms). For more information or to become a member, please use the contact form."
+msgid "Club members can train every Tuesday evening from 8:00 PM in the training facility beneath the basilica. We also organise two camps each year during the Autumn and Spring holidays (French-speaking school terms). For more information or to become a member, please use the contact form."
 msgstr ""
 
 msgid "Club members training on ropes in the hall beneath the Basilica"
@@ -250,6 +250,9 @@ msgid "Club training"
 msgstr ""
 
 msgid "Collapse"
+msgstr ""
+
+msgid "Colour theme"
 msgstr ""
 
 msgid "Colour-coded. Legend below."
@@ -270,7 +273,7 @@ msgstr ""
 msgid "Contact form"
 msgstr ""
 
-msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led — everyone progresses on their own, we don’t provide assistance."
+msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led: everyone progresses at their own pace, we don’t provide assistance."
 msgstr ""
 
 msgid "Contains the shared password. Only send to trusted people."
@@ -289,6 +292,9 @@ msgid "Countdown to the Rally"
 msgstr ""
 
 msgid "Current file:"
+msgstr ""
+
+msgid "Dark"
 msgstr ""
 
 msgid "Dashboard"
@@ -321,7 +327,7 @@ msgstr ""
 msgid "Do I need experience to join the club?"
 msgstr ""
 
-msgid "Door 7, then the blue door, down the stairs — follow the ropes."
+msgid "Door 7, then the blue door, down the stairs: just follow the ropes."
 msgstr ""
 
 msgid "Download .ics"
@@ -441,16 +447,13 @@ msgstr ""
 msgid "Forgot your password?"
 msgstr ""
 
-msgid "Four ways to end up upside down"
-msgstr ""
-
 msgid "Français"
 msgstr ""
 
 msgid "Frequently asked questions"
 msgstr ""
 
-msgid "From the hall under the Basilica to the walls of the Rally: something for every level — and every head (helmet included)."
+msgid "From the hall under the Basilica to the walls of the Rally: something for every level, and every head (helmet included)."
 msgstr ""
 
 msgid "Full access link (files + calendar)."
@@ -468,13 +471,13 @@ msgstr ""
 msgid "Groupe Spéléo du Redan ASBL"
 msgstr ""
 
-msgid "Groupe Spéléo du Redan is one of the largest caving clubs in Belgium. The club has a training facility located in the basement of the Koekelberg Basilica and also runs an active youth program. And sometimes, the entire basilica becomes our playground — see below."
+msgid "Groupe Spéléo du Redan is one of the largest caving clubs in Belgium. Our training hall sits in the basement of the Koekelberg Basilica, and our youth program runs every Wednesday. And sometimes, the whole Basilica becomes our playground: see below."
 msgstr ""
 
-msgid "Groupe Spéléo du Redan offers caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are invited to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar)."
+msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar)."
 msgstr ""
 
-msgid "Groupe Spéléo du Redan offers caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are invited to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar). For more information or to register for the youth program, please use the contact form."
+msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar). For more information or to register for the youth program, please use the contact form."
 msgstr ""
 
 msgid "GS Redan"
@@ -483,7 +486,7 @@ msgstr ""
 msgid "GS Redan admin"
 msgstr ""
 
-msgid "GS Redan is one of the largest caving clubs in Belgium, based in Brussels. Our training hall hides in the basement of the Koekelberg Basilica — yes, the big one with the green dome. During the week it’s a place of worship. On Tuesday nights, it’s our own personal cave."
+msgid "GS Redan is one of the largest caving clubs in Belgium, based in Brussels. Our training hall hides in the basement of the Koekelberg Basilica (yes, the big one with the green dome). During the week it’s a place of worship. On Tuesday nights, it’s our own personal cave."
 msgstr ""
 
 msgid "GS Redan on Facebook"
@@ -492,7 +495,7 @@ msgstr ""
 msgid "GS Redan on Instagram"
 msgstr ""
 
-msgid "GS Redan — Caving club in Brussels, training under the Basilica"
+msgid "GS Redan, caving club in Brussels, training under the Basilica"
 msgstr ""
 
 msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
@@ -543,7 +546,7 @@ msgstr ""
 msgid "in"
 msgstr ""
 
-msgid "In the meantime, send your questions through the contact form — and keep an eye on our socials."
+msgid "In the meantime, send your questions through the contact form and keep an eye on our socials."
 msgstr ""
 
 msgid "Information (times, openings, dates) is provided in good faith and may change. When in doubt, check our social media or write to us before travelling."
@@ -555,7 +558,7 @@ msgstr ""
 msgid "It carries the editing password."
 msgstr ""
 
-msgid "It’s happening — see you at the Basilica!"
+msgid "It’s happening! See you at the Basilica!"
 msgstr ""
 
 msgid "I’m not a member: how can I try caving?"
@@ -570,7 +573,7 @@ msgstr ""
 msgid "Key figures"
 msgstr ""
 
-msgid "Knots, SRT, rigging: we take technique seriously so the underground stays fun — and safe."
+msgid "Knots, SRT, rigging: we take technique seriously so the underground stays fun and safe."
 msgstr ""
 
 msgid "Language"
@@ -594,13 +597,16 @@ msgstr ""
 msgid "Legal & privacy"
 msgstr ""
 
-msgid "Legal & privacy — GS Redan"
+msgid "Legal & privacy: GS Redan"
 msgstr ""
 
 msgid "Legal entity"
 msgstr ""
 
 msgid "Legal notice, privacy, cookies and photo credits of the Groupe Spéléo du Redan website (non-profit 0474.156.883, Brussels)."
+msgstr ""
+
+msgid "Light"
 msgstr ""
 
 msgid "Link not valid"
@@ -657,7 +663,7 @@ msgstr ""
 msgid "Masthead title"
 msgstr ""
 
-msgid "Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps — and every practical answer."
+msgid "Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer."
 msgstr ""
 
 msgid "Members"
@@ -675,7 +681,7 @@ msgstr ""
 msgid "Members’ training"
 msgstr ""
 
-msgid "members’ training, under the Basilica"
+msgid "members’ training under the Basilica"
 msgstr ""
 
 msgid "Message"
@@ -723,7 +729,7 @@ msgstr ""
 msgid "No events yet."
 msgstr ""
 
-msgid "No experience needed to start: we’ll teach you everything, from your first knot to your first descent. Contact us and come try a session — Wednesdays for the youth, a Tuesday for your first evening with us. On odd Mondays, training is self-led."
+msgid "No experience needed to start: we’ll teach you everything, from your first knot to your first descent. Contact us and come try a session: Wednesdays for the youth, a Tuesday for your first evening with us. On odd Mondays, training is self-led."
 msgstr ""
 
 msgid "No files available."
@@ -738,7 +744,7 @@ msgstr ""
 msgid "No users yet."
 msgstr ""
 
-msgid "No — beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica."
+msgid "No, beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica."
 msgstr ""
 
 msgid "Non-profit organisation (ASBL)"
@@ -801,7 +807,7 @@ msgstr ""
 msgid "Optional; timed events only."
 msgstr ""
 
-msgid "Page not found (404) — GS Redan"
+msgid "Page not found (404): GS Redan"
 msgstr ""
 
 msgid "Participation fee: €5"
@@ -915,7 +921,7 @@ msgstr ""
 msgid "Save the date"
 msgstr ""
 
-msgid "Save the date — the details are still being finalised."
+msgid "Save the date! The details are still being finalised."
 msgstr ""
 
 msgid "Save user"
@@ -924,7 +930,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-msgid "Scroll zoom is off — drag the map to explore."
+msgid "Scroll zoom is off. Drag the map to explore."
 msgstr ""
 
 msgid "sec"
@@ -936,7 +942,7 @@ msgstr ""
 msgid "Send the message"
 msgstr ""
 
-msgid "Server error (500) — GS Redan"
+msgid "Server error (500): GS Redan"
 msgstr ""
 
 msgid "Settings"
@@ -957,7 +963,7 @@ msgstr ""
 msgid "Shown on members page and exported to calendars."
 msgstr ""
 
-msgid "Single Rope Technique: moving along a single rope with ascenders and a descender — the foundation of vertical caving. It’s the core of our trainings, especially for the youth."
+msgid "Single Rope Technique: moving along a single rope with ascenders and a descender. It’s the foundation of vertical caving and the core of our trainings, especially for the youth."
 msgstr ""
 
 msgid "Site"
@@ -987,7 +993,7 @@ msgstr ""
 msgid "Spectators"
 msgstr ""
 
-msgid "Spectators are welcome to come and watch — 2,000 metres of rope on a basilica isn’t something you see every day."
+msgid "Spectators are welcome to come and watch: 2,000 metres of rope on a basilica isn’t something you see every day."
 msgstr ""
 
 msgid "Start"
@@ -1020,7 +1026,7 @@ msgstr ""
 msgid "Tell us everything (who you are, what you’d like to learn…)"
 msgstr ""
 
-msgid "Thanks! Your message is on its way — we answer as soon as we surface."
+msgid "Thanks! Your message is on its way. We answer as soon as we surface."
 msgstr ""
 
 msgid "The account can no longer log in."
@@ -1041,9 +1047,6 @@ msgstr ""
 msgid "The countdown on the site counts to this date and time."
 msgstr ""
 
-msgid "The details are still being finalised — registration will open later."
-msgstr ""
-
 msgid "The emphasis is on SRT (Single Rope Technique): moving up and down a single rope, just like in real caves. Youngsters who master the basics then join us at camp."
 msgstr ""
 
@@ -1053,7 +1056,7 @@ msgstr ""
 msgid "The event is open to experienced cavers. Not rope-hardened yet? There’s still time: join the club and train with us. A test course on site will let you check your skills before heading up."
 msgstr ""
 
-msgid "The form below sends your message straight to the club — no spam, promise."
+msgid "The form below sends your message straight to the club. No spam, promise."
 msgstr ""
 
 msgid "The Koekelberg Basilica at sunset"
@@ -1086,7 +1089,7 @@ msgstr ""
 msgid "The venue"
 msgstr ""
 
-msgid "The view from the Basilica’s heights — all the way to the Atomium."
+msgid "The view from the Basilica’s heights."
 msgstr ""
 
 msgid "The weekly rhythm"
@@ -1116,6 +1119,9 @@ msgstr ""
 msgid "This site sets no tracking cookies. The only cookie is the anonymous session cookie that carries your language choice between pages. Nothing else is stored on your device. We measure anonymous, cookie-free usage statistics with Umami; no personal data is collected."
 msgstr ""
 
+msgid "Three ways to end up upside down"
+msgstr ""
+
 msgid "Through the contact form"
 msgstr ""
 
@@ -1135,6 +1141,9 @@ msgid "Training facility address"
 msgstr ""
 
 msgid "Training sessions on odd Mondays, from 7:30 pm to 10:30 pm."
+msgstr ""
+
+msgid "Training under the Basilica"
 msgstr ""
 
 msgid "Trouble with the form? Try again, or reach us on Instagram or Facebook."
@@ -1185,7 +1194,7 @@ msgstr ""
 msgid "Visible on members page, ICS export and CalDAV."
 msgstr ""
 
-msgid "We can’t reply without it — please tick the box."
+msgid "We can’t reply without it, so please tick the box."
 msgstr ""
 
 msgid "Website"
@@ -1218,7 +1227,7 @@ msgstr ""
 msgid "Who can take part?"
 msgstr ""
 
-msgid "Why still provisional? We are waiting for the permits and finishing the practical details. The dates are set — save the date, the rest follows."
+msgid "Why still provisional? We are waiting for the permits and finishing the practical details. The dates are set, so save the date: the rest follows."
 msgstr ""
 
 msgid "Write at least a few words."
@@ -1260,13 +1269,13 @@ msgstr ""
 msgid "Young cavers"
 msgstr ""
 
-msgid "Youngsters who master the basic techniques join in — the reward after all those Wednesday trainings."
+msgid "Youngsters who master the basic techniques join in. It’s the reward after all those Wednesday trainings."
 msgstr ""
 
-msgid "Your club can reserve the training area for a day. Everything stays rigged between sessions, so you lose no time setting up — just bring your boots and your gear. And it is not expensive."
+msgid "Your club can reserve the training area for a day. Everything stays rigged between sessions, so you lose no time setting up. Just bring your boots and your gear. And it is not expensive."
 msgstr ""
 
-msgid "Your message could not be sent — something went wrong on our side. Please try again later, or reach us on Instagram or Facebook."
+msgid "Your message could not be sent: something went wrong on our side. Please try again later, or reach us on Instagram or Facebook."
 msgstr ""
 
 msgid "Your message to GS Redan"

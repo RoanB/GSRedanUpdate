@@ -9,7 +9,7 @@ namespace App\Front\Module;
  * the session and redirects back. Redirect targets are restricted to
  * relative URLs to avoid open-redirect abuse.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use Skeleton\Core\Http\Session;

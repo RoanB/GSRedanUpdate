@@ -2,8 +2,8 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: front-fr.1792424101\n"
-"PO-Revision-Date: 2026-10-19 15:35+0000\n"
+"Project-Id-Version: front-fr.1796216665\n"
+"PO-Revision-Date: 2026-12-02 13:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -57,8 +57,8 @@ msgstr "Un visiteur a écrit via le formulaire de contact sur gsredan.be :"
 msgid "About us"
 msgstr "Le club"
 
-msgid "About us — GS Redan, caving in Brussels"
-msgstr "Le club — GS Redan, spéléologie à Bruxelles"
+msgid "About us: GS Redan, caving in Brussels"
+msgstr "Le club : GS Redan, spéléologie à Bruxelles"
 
 msgid "Abseil into the page"
 msgstr "Descendre en rappel dans la page"
@@ -69,8 +69,8 @@ msgstr "Descente en rappel le long d’une tour de la Basilique"
 msgid "Abseiling down one of the Basilica’s towers."
 msgstr "Descente en rappel le long d’une tour de la Basilique."
 
-msgid "Access denied (403) — GS Redan"
-msgstr "Accès refusé (403) — GS Redan"
+msgid "Access denied (403): GS Redan"
+msgstr "Accès refusé (403) : GS Redan"
 
 msgid "Add download"
 msgstr "Ajouter un téléchargement"
@@ -123,6 +123,9 @@ msgstr "Au moins 8 caractères."
 msgid "ATTENTION! You must present your UBS, VVS or CAB membership card, which guarantees insurance coverage for this activity."
 msgstr "ATTENTION ! Présentation obligatoire de votre carte de membre UBS, VVS ou CAB nous garantissant une assurance pour cette activité."
 
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Autumn and Spring holidays (French-speaking)"
 msgstr "Vacances d’automne et de printemps (francophones)"
 
@@ -144,14 +147,11 @@ msgstr "Rallye spéléo de la Basilique : 3 parcours, plus de 2 000 mètres de c
 msgid "basilica to climb, right in Brussels"
 msgstr "basilique à escalader, à Bruxelles"
 
-msgid "Basilique Nationale du Sacré-Cœur — the club’s training hall is right underneath, literally."
-msgstr "Basilique Nationale du Sacré-Cœur — le local du club est juste en dessous, littéralement."
+msgid "Basilique Nationale du Sacré-Cœur: the club’s training hall is right underneath, literally."
+msgstr "Basilique Nationale du Sacré-Cœur : le local du club est juste en dessous, littéralement."
 
 msgid "Bd de Smet de Naeyer 21, 1090 Jette, Belgium"
 msgstr "Bd de Smet de Naeyer 21, 1090 Jette, Belgique"
-
-msgid "Big ropes, a big basilica"
-msgstr "De grosses cordes, une grosse basilique"
 
 msgid "breadcrumbs"
 msgstr "Fil d'Ariane"
@@ -240,8 +240,8 @@ msgstr "Adresse du club"
 msgid "Club camps"
 msgstr "Camps du club"
 
-msgid "Club members can train every Tuesday evening from 8:00 PM in the training facility beneath the basilica. In addition, two camps are organised each year during the Autumn and Spring holidays (French-speaking school terms). For more information or to become a member, please use the contact form."
-msgstr "Les membres du club peuvent s’entraîner tous les mardis soirs à partir de 20h00 dans la salle située sous la basilique. Deux camps sont également organisés chaque année, pendant les vacances d’automne et de printemps francophones. Pour plus d’informations ou pour devenir membre du club, passez par le formulaire de contact."
+msgid "Club members can train every Tuesday evening from 8:00 PM in the training facility beneath the basilica. We also organise two camps each year during the Autumn and Spring holidays (French-speaking school terms). For more information or to become a member, please use the contact form."
+msgstr "Les membres du club peuvent s’entraîner tous les mardis soirs à partir de 20h00 dans la salle située sous la basilique. Nous organisons également deux camps chaque année, pendant les vacances d’automne et de printemps francophones. Pour plus d’informations ou pour devenir membre du club, passez par le formulaire de contact."
 
 msgid "Club members training on ropes in the hall beneath the Basilica"
 msgstr "Membres du club à l’entraînement sur corde dans la salle sous la Basilique"
@@ -251,6 +251,9 @@ msgstr "Entraînement du club"
 
 msgid "Collapse"
 msgstr "Replier"
+
+msgid "Colour theme"
+msgstr "Thème de couleur"
 
 msgid "Colour-coded. Legend below."
 msgstr "Codé par couleur. Légende ci-dessous."
@@ -270,8 +273,8 @@ msgstr "Contact & extras"
 msgid "Contact form"
 msgstr "Formulaire de contact"
 
-msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led — everyone progresses on their own, we don’t provide assistance."
-msgstr "Contactez-nous via le formulaire et venez un mardi soir : vous découvrirez la salle et les bases avec nous. Les lundis impairs, l’entraînement se fait en autonomie — chacun progresse par lui-même, nous n’encadrons pas."
+msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led: everyone progresses at their own pace, we don’t provide assistance."
+msgstr "Contactez-nous via le formulaire et venez un mardi soir : vous découvrirez la salle et les bases avec nous. Les lundis impairs, l’entraînement se fait en autonomie : chacun progresse à son rythme, nous n’encadrons pas."
 
 msgid "Contains the shared password. Only send to trusted people."
 msgstr "Contient le mot de passe partagé. Envoyez uniquement à des personnes de confiance."
@@ -290,6 +293,9 @@ msgstr "Compte à rebours jusqu’au Rallye"
 
 msgid "Current file:"
 msgstr "Fichier actuel :"
+
+msgid "Dark"
+msgstr "Sombre"
 
 msgid "Dashboard"
 msgstr "Tableau de bord"
@@ -321,8 +327,8 @@ msgstr "Nom affiché"
 msgid "Do I need experience to join the club?"
 msgstr "Faut-il de l’expérience pour rejoindre le club ?"
 
-msgid "Door 7, then the blue door, down the stairs — follow the ropes."
-msgstr "Porte 7, puis la porte bleue, en bas des escaliers — suivez les cordes."
+msgid "Door 7, then the blue door, down the stairs: just follow the ropes."
+msgstr "Porte 7, puis la porte bleue, en bas des escaliers : suivez les cordes."
 
 msgid "Download .ics"
 msgstr "Télécharger le .ics"
@@ -441,17 +447,14 @@ msgstr "Pied de page & masthead"
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
 
-msgid "Four ways to end up upside down"
-msgstr "Quatre façons de se retrouver la tête en bas"
-
 msgid "Français"
 msgstr "Français"
 
 msgid "Frequently asked questions"
 msgstr "Questions fréquentes"
 
-msgid "From the hall under the Basilica to the walls of the Rally: something for every level — and every head (helmet included)."
-msgstr "De la salle sous la Basilique aux parois du Rallye : il y en a pour tous les niveaux — et pour toutes les têtes (casque obligatoire)."
+msgid "From the hall under the Basilica to the walls of the Rally: something for every level, and every head (helmet included)."
+msgstr "De la salle sous la Basilique aux parois du Rallye : il y en a pour tous les niveaux, et pour toutes les têtes (casque obligatoire)."
 
 msgid "Full access link (files + calendar)."
 msgstr "Lien d'accès complet (fichiers + calendrier)."
@@ -468,13 +471,13 @@ msgstr "Aller grimper la Basilique"
 msgid "Groupe Spéléo du Redan ASBL"
 msgstr "Groupe Spéléo du Redan ASBL"
 
-msgid "Groupe Spéléo du Redan is one of the largest caving clubs in Belgium. The club has a training facility located in the basement of the Koekelberg Basilica and also runs an active youth program. And sometimes, the entire basilica becomes our playground — see below."
-msgstr "Le Groupe Spéléo du Redan est l’un des grands clubs de spéléologie de Belgique. Le club dispose d’une salle d’entraînement située dans les caves de la Basilique de Koekelberg et gère également un programme de formation destiné aux jeunes. Et parfois, la Basilique entière devient notre terrain de jeu — regardez plus bas."
+msgid "Groupe Spéléo du Redan is one of the largest caving clubs in Belgium. Our training hall sits in the basement of the Koekelberg Basilica, and our youth program runs every Wednesday. And sometimes, the whole Basilica becomes our playground: see below."
+msgstr "Le Groupe Spéléo du Redan est l’un des grands clubs de spéléologie de Belgique. Notre salle d’entraînement se trouve dans les caves de la Basilique de Koekelberg et notre programme pour les jeunes a lieu chaque mercredi. Et parfois, la Basilique entière devient notre terrain de jeu : regardez plus bas."
 
-msgid "Groupe Spéléo du Redan offers caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are invited to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar)."
+msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar)."
 msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie spécialement destinés aux jeunes. Les jeunes qui maîtrisent suffisamment les techniques peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones."
 
-msgid "Groupe Spéléo du Redan offers caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are invited to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar). For more information or to register for the youth program, please use the contact form."
+msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar). For more information or to register for the youth program, please use the contact form."
 msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie spécialement destinés aux jeunes. Les jeunes qui maîtrisent suffisamment les techniques peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones. Pour plus d’informations ou pour vous inscrire aux activités pour les jeunes, utilisez le formulaire de contact."
 
 msgid "GS Redan"
@@ -483,8 +486,8 @@ msgstr "GS Redan"
 msgid "GS Redan admin"
 msgstr "GS Redan admin"
 
-msgid "GS Redan is one of the largest caving clubs in Belgium, based in Brussels. Our training hall hides in the basement of the Koekelberg Basilica — yes, the big one with the green dome. During the week it’s a place of worship. On Tuesday nights, it’s our own personal cave."
-msgstr "Le GS Redan est l’un des grands clubs de spéléologie de Belgique, installé à Bruxelles. Notre local se cache dans les caves de la Basilique de Koekelberg — oui, la grande, celle au dôme vert. La semaine, c’est un lieu de prière. Le mardi soir, c’est notre grotte personnelle."
+msgid "GS Redan is one of the largest caving clubs in Belgium, based in Brussels. Our training hall hides in the basement of the Koekelberg Basilica (yes, the big one with the green dome). During the week it’s a place of worship. On Tuesday nights, it’s our own personal cave."
+msgstr "Le GS Redan est l’un des grands clubs de spéléologie de Belgique, installé à Bruxelles. Notre local se cache dans les caves de la Basilique de Koekelberg (oui, la grande, celle au dôme vert). La semaine, c’est un lieu de prière. Le mardi soir, c’est notre grotte personnelle."
 
 msgid "GS Redan on Facebook"
 msgstr "GS Redan sur Facebook"
@@ -492,8 +495,8 @@ msgstr "GS Redan sur Facebook"
 msgid "GS Redan on Instagram"
 msgstr "GS Redan sur Instagram"
 
-msgid "GS Redan — Caving club in Brussels, training under the Basilica"
-msgstr "GS Redan — Club de spéléologie à Bruxelles, entraînement sous la Basilique"
+msgid "GS Redan, caving club in Brussels, training under the Basilica"
+msgstr "GS Redan, club de spéléologie à Bruxelles, entraînement sous la Basilique"
 
 msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
 msgstr "GS Redan, l’un des grands clubs de spéléologie de Belgique : entraînement sous la Basilique de Koekelberg, activités pour les jeunes, camps et le célèbre Rallye."
@@ -543,8 +546,8 @@ msgstr "Si vous nous écrivez par e-mail, nous utilisons votre adresse uniquemen
 msgid "in"
 msgstr "dans"
 
-msgid "In the meantime, send your questions through the contact form — and keep an eye on our socials."
-msgstr "En attendant, posez vos questions via le formulaire de contact — et surveillez nos réseaux."
+msgid "In the meantime, send your questions through the contact form and keep an eye on our socials."
+msgstr "En attendant, posez vos questions via le formulaire de contact et surveillez nos réseaux."
 
 msgid "Information (times, openings, dates) is provided in good faith and may change. When in doubt, check our social media or write to us before travelling."
 msgstr "Les informations (horaires, ouvertures, dates) sont fournies de bonne foi et peuvent évoluer. En cas de doute, vérifiez nos réseaux sociaux ou écrivez-nous avant de vous déplacer."
@@ -555,8 +558,8 @@ msgstr "Identifiants invalides."
 msgid "It carries the editing password."
 msgstr "Elle contient le mot de passe d'édition."
 
-msgid "It’s happening — see you at the Basilica!"
-msgstr "C’est parti — rendez-vous à la Basilique !"
+msgid "It’s happening! See you at the Basilica!"
+msgstr "C’est parti ! Rendez-vous à la Basilique !"
 
 msgid "I’m not a member: how can I try caving?"
 msgstr "Je ne suis pas membre : comment essayer la spéléo ?"
@@ -570,7 +573,7 @@ msgstr "Gardez l'URL d'édition privée"
 msgid "Key figures"
 msgstr "Chiffres clés"
 
-msgid "Knots, SRT, rigging: we take technique seriously so the underground stays fun — and safe."
+msgid "Knots, SRT, rigging: we take technique seriously so the underground stays fun and safe."
 msgstr "Nœuds, SRT, installations : on prend la technique au sérieux pour que le souterrain reste un plaisir, en toute sécurité."
 
 msgid "Language"
@@ -594,14 +597,17 @@ msgstr "Laissez vide pour conserver le mot de passe actuel"
 msgid "Legal & privacy"
 msgstr "Mentions légales & vie privée"
 
-msgid "Legal & privacy — GS Redan"
-msgstr "Mentions légales & vie privée — GS Redan"
+msgid "Legal & privacy: GS Redan"
+msgstr "Mentions légales & vie privée : GS Redan"
 
 msgid "Legal entity"
 msgstr "Forme juridique"
 
 msgid "Legal notice, privacy, cookies and photo credits of the Groupe Spéléo du Redan website (non-profit 0474.156.883, Brussels)."
 msgstr "Mentions légales, vie privée, cookies et crédits photo du site du Groupe Spéléo du Redan (ASBL 0474.156.883, Bruxelles)."
+
+msgid "Light"
+msgstr "Clair"
 
 msgid "Link not valid"
 msgstr "Lien non valide"
@@ -657,7 +663,7 @@ msgstr "Lien Maps"
 msgid "Masthead title"
 msgstr "Titre du masthead"
 
-msgid "Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps — and every practical answer."
+msgid "Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer."
 msgstr "Découvrez le Groupe Spéléo du Redan : le club, la salle sous la Basilique, les entraînements du mardi, les activités pour les jeunes, les camps et toutes les réponses pratiques."
 
 msgid "Members"
@@ -675,8 +681,8 @@ msgstr "Fichiers membres"
 msgid "Members’ training"
 msgstr "Entraînement des membres"
 
-msgid "members’ training, under the Basilica"
-msgstr "entraînement des membres, sous la Basilique"
+msgid "members’ training under the Basilica"
+msgstr "entraînement des membres sous la Basilique"
 
 msgid "Message"
 msgstr "Message"
@@ -723,8 +729,8 @@ msgstr "aucune catégorie"
 msgid "No events yet."
 msgstr "Aucun événement pour le moment."
 
-msgid "No experience needed to start: we’ll teach you everything, from your first knot to your first descent. Contact us and come try a session — Wednesdays for the youth, a Tuesday for your first evening with us. On odd Mondays, training is self-led."
-msgstr "Pas besoin d’expérience pour commencer : on vous apprend tout, du premier nœud à la première descente. Contactez-nous et venez essayer — le mercredi pour les jeunes, le mardi pour une première soirée avec nous. Les lundis impairs, l’entraînement se fait en autonomie."
+msgid "No experience needed to start: we’ll teach you everything, from your first knot to your first descent. Contact us and come try a session: Wednesdays for the youth, a Tuesday for your first evening with us. On odd Mondays, training is self-led."
+msgstr "Pas besoin d’expérience pour commencer : on vous apprend tout, du premier nœud à la première descente. Contactez-nous et venez essayer : le mercredi pour les jeunes, le mardi pour une première soirée avec nous. Les lundis impairs, l’entraînement se fait en autonomie."
 
 msgid "No files available."
 msgstr "Aucun fichier disponible."
@@ -738,8 +744,8 @@ msgstr "Aucun événement à venir."
 msgid "No users yet."
 msgstr "Aucun utilisateur pour le moment."
 
-msgid "No — beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica."
-msgstr "Non — les débutants sont les bienvenus. L’entraînement du mardi sert exactement à ça : apprendre les nœuds, la technique et la prudence, dans la salle sous la Basilique."
+msgid "No, beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica."
+msgstr "Non, les débutants sont les bienvenus. L’entraînement du mardi sert exactement à ça : apprendre les nœuds, la technique et la prudence, dans la salle sous la Basilique."
 
 msgid "Non-profit organisation (ASBL)"
 msgstr "Association sans but lucratif (ASBL)"
@@ -801,8 +807,8 @@ msgstr "Optionnel."
 msgid "Optional; timed events only."
 msgstr "Optionnel ; événements avec horaires uniquement."
 
-msgid "Page not found (404) — GS Redan"
-msgstr "Page introuvable (404) — GS Redan"
+msgid "Page not found (404): GS Redan"
+msgstr "Page introuvable (404) : GS Redan"
 
 msgid "Participation fee: €5"
 msgstr "Participation : 5 €"
@@ -915,8 +921,8 @@ msgstr "Enregistrer le nouveau mot de passe"
 msgid "Save the date"
 msgstr "Save the date"
 
-msgid "Save the date — the details are still being finalised."
-msgstr "Save the date — les détails sont encore en cours de finalisation."
+msgid "Save the date! The details are still being finalised."
+msgstr "Save the date ! Les détails sont encore en cours de finalisation."
 
 msgid "Save user"
 msgstr "Enregistrer l'utilisateur"
@@ -924,8 +930,8 @@ msgstr "Enregistrer l'utilisateur"
 msgid "Saved"
 msgstr "Enregistré"
 
-msgid "Scroll zoom is off — drag the map to explore."
-msgstr "Le zoom molette est désactivé — faites glisser la carte pour explorer."
+msgid "Scroll zoom is off. Drag the map to explore."
+msgstr "Le zoom molette est désactivé. Faites glisser la carte pour explorer."
 
 msgid "sec"
 msgstr "sec"
@@ -936,8 +942,8 @@ msgstr "Envoyer le lien de réinitialisation"
 msgid "Send the message"
 msgstr "Envoyer le message"
 
-msgid "Server error (500) — GS Redan"
-msgstr "Erreur du serveur (500) — GS Redan"
+msgid "Server error (500): GS Redan"
+msgstr "Erreur du serveur (500) : GS Redan"
 
 msgid "Settings"
 msgstr "Paramètres"
@@ -957,8 +963,8 @@ msgstr "Affichée dans le pied de page et sur la page 404, avant le numéro d’
 msgid "Shown on members page and exported to calendars."
 msgstr "Affiché sur la page membres et exporté vers les calendriers."
 
-msgid "Single Rope Technique: moving along a single rope with ascenders and a descender — the foundation of vertical caving. It’s the core of our trainings, especially for the youth."
-msgstr "La Single Rope Technique : progresser sur une seule corde avec des bloqueurs et un descenseur — la base de la spéléo verticale. C’est le cœur de nos entraînements, surtout pour les jeunes."
+msgid "Single Rope Technique: moving along a single rope with ascenders and a descender. It’s the foundation of vertical caving and the core of our trainings, especially for the youth."
+msgstr "La Single Rope Technique : progresser sur une seule corde avec des bloqueurs et un descenseur. C’est la base de la spéléo verticale et le cœur de nos entraînements, surtout pour les jeunes."
 
 msgid "Site"
 msgstr "Site"
@@ -987,8 +993,8 @@ msgstr "Une erreur est survenue pendant l’envoi de votre message. Vérifiez le
 msgid "Spectators"
 msgstr "Spectateurs"
 
-msgid "Spectators are welcome to come and watch — 2,000 metres of rope on a basilica isn’t something you see every day."
-msgstr "Le public est le bienvenu pour admirer le spectacle — 2 000 mètres de corde sur une basilique, ça ne se voit pas tous les jours."
+msgid "Spectators are welcome to come and watch: 2,000 metres of rope on a basilica isn’t something you see every day."
+msgstr "Le public est le bienvenu pour admirer le spectacle : 2 000 mètres de corde sur une basilique, ça ne se voit pas tous les jours."
 
 msgid "Start"
 msgstr "Début"
@@ -1020,8 +1026,8 @@ msgstr "La technique d’abord"
 msgid "Tell us everything (who you are, what you’d like to learn…)"
 msgstr "Dites-nous tout (qui vous êtes, ce que vous voulez apprendre…)"
 
-msgid "Thanks! Your message is on its way — we answer as soon as we surface."
-msgstr "Merci ! Votre message est bien parti — on répond dès qu’on remonte."
+msgid "Thanks! Your message is on its way. We answer as soon as we surface."
+msgstr "Merci ! Votre message est bien parti. On répond dès qu’on remonte."
 
 msgid "The account can no longer log in."
 msgstr "Le compte ne peut plus se connecter."
@@ -1041,9 +1047,6 @@ msgstr "Le formulaire de contact fait passer votre message par notre serveur jus
 msgid "The countdown on the site counts to this date and time."
 msgstr "Le compte à rebours sur le site arrive à cette date et heure."
 
-msgid "The details are still being finalised — registration will open later."
-msgstr "Les détails sont encore en cours de finalisation — les inscriptions ouvriront plus tard."
-
 msgid "The emphasis is on SRT (Single Rope Technique): moving up and down a single rope, just like in real caves. Youngsters who master the basics then join us at camp."
 msgstr "L’accent est mis sur la SRT (Single Rope Technique) : monter et descendre sur une seule corde, comme dans les vraies grottes. Les jeunes qui maîtrisent les bases partent ensuite avec nous en camp."
 
@@ -1053,8 +1056,8 @@ msgstr "L’événement"
 msgid "The event is open to experienced cavers. Not rope-hardened yet? There’s still time: join the club and train with us. A test course on site will let you check your skills before heading up."
 msgstr "L’événement est réservé aux spéléologues confirmés. Pas encore assez rope pour vous ? Il reste du temps : rejoignez le club et entraînez-vous avec nous. Sur place, un parcours test vous permettra de vérifier vos compétences avant de vous élancer."
 
-msgid "The form below sends your message straight to the club — no spam, promise."
-msgstr "Le formulaire ci-dessous envoie votre message directement au club — pas de spam, promis."
+msgid "The form below sends your message straight to the club. No spam, promise."
+msgstr "Le formulaire ci-dessous envoie votre message directement au club. Pas de spam, promis."
 
 msgid "The Koekelberg Basilica at sunset"
 msgstr "La Basilique de Koekelberg au coucher du soleil"
@@ -1086,8 +1089,8 @@ msgstr "L'utilisateur choisit le nouveau mot de passe via le lien dans le mail."
 msgid "The venue"
 msgstr "Le lieu"
 
-msgid "The view from the Basilica’s heights — all the way to the Atomium."
-msgstr "La vue depuis les hauteurs de la Basilique — jusqu’à l’Atomium."
+msgid "The view from the Basilica’s heights."
+msgstr "La vue depuis les hauteurs de la Basilique."
 
 msgid "The weekly rhythm"
 msgstr "Le rythme de la semaine"
@@ -1116,6 +1119,9 @@ msgstr "Ce lien de réinitialisation n'est plus valable."
 msgid "This site sets no tracking cookies. The only cookie is the anonymous session cookie that carries your language choice between pages. Nothing else is stored on your device. We measure anonymous, cookie-free usage statistics with Umami; no personal data is collected."
 msgstr "Ce site ne dépose aucun cookie de suivi. Le seul cookie est le cookie de session anonyme qui garde votre choix de langue d’une page à l’autre. Rien d’autre n’est stocké sur votre appareil. Nous mesurons des statistiques d’utilisation anonymes et sans cookies avec Umami ; aucune donnée personnelle n’est collectée."
 
+msgid "Three ways to end up upside down"
+msgstr "Trois façons de se retrouver la tête en bas"
+
 msgid "Through the contact form"
 msgstr "Via le formulaire de contact"
 
@@ -1136,6 +1142,9 @@ msgstr "Adresse du local"
 
 msgid "Training sessions on odd Mondays, from 7:30 pm to 10:30 pm."
 msgstr "Séances d’entraînement les lundis impairs, de 19h30 à 22h30."
+
+msgid "Training under the Basilica"
+msgstr "L’entraînement sous la Basilique"
 
 msgid "Trouble with the form? Try again, or reach us on Instagram or Facebook."
 msgstr "Un souci avec le formulaire ? Réessayez, ou passez par Instagram ou Facebook."
@@ -1185,8 +1194,8 @@ msgstr "Visible"
 msgid "Visible on members page, ICS export and CalDAV."
 msgstr "Visible sur la page membres, l'export ICS et CalDAV."
 
-msgid "We can’t reply without it — please tick the box."
-msgstr "Sans cet accord, nous ne pouvons pas répondre — cochez la case."
+msgid "We can’t reply without it, so please tick the box."
+msgstr "Sans cet accord, nous ne pouvons pas répondre : cochez la case."
 
 msgid "Website"
 msgstr "Site"
@@ -1218,8 +1227,8 @@ msgstr "Où nous trouver"
 msgid "Who can take part?"
 msgstr "Qui peut participer ?"
 
-msgid "Why still provisional? We are waiting for the permits and finishing the practical details. The dates are set — save the date, the rest follows."
-msgstr "Pourquoi encore provisoire ? Nous attendons les autorisations et terminons les détails pratiques. Les dates sont fixées — save the date, le reste suivra."
+msgid "Why still provisional? We are waiting for the permits and finishing the practical details. The dates are set, so save the date: the rest follows."
+msgstr "Pourquoi encore provisoire ? Nous attendons les autorisations et terminons les détails pratiques. Les dates sont fixées, donc save the date : le reste suivra."
 
 msgid "Write at least a few words."
 msgstr "Écrivez au moins quelques mots."
@@ -1260,14 +1269,14 @@ msgstr "vous@exemple.be"
 msgid "Young cavers"
 msgstr "Jeunes"
 
-msgid "Youngsters who master the basic techniques join in — the reward after all those Wednesday trainings."
-msgstr "Les jeunes qui maîtrisent les techniques de base y participent — c’est la récompense après les mercredis d’entraînement."
+msgid "Youngsters who master the basic techniques join in. It’s the reward after all those Wednesday trainings."
+msgstr "Les jeunes qui maîtrisent les techniques de base y participent. C’est la récompense après les mercredis d’entraînement."
 
-msgid "Your club can reserve the training area for a day. Everything stays rigged between sessions, so you lose no time setting up — just bring your boots and your gear. And it is not expensive."
-msgstr "Votre club peut réserver l’espace d’entraînement pour une journée. Tout reste équipé entre les séances : aucune installation à faire — apportez juste vos bottines et votre matériel. Et ce n’est pas cher."
+msgid "Your club can reserve the training area for a day. Everything stays rigged between sessions, so you lose no time setting up. Just bring your boots and your gear. And it is not expensive."
+msgstr "Votre club peut réserver l’espace d’entraînement pour une journée. Tout reste équipé entre les séances : aucune installation à faire. Apportez juste vos bottines et votre matériel. Et ce n’est pas cher."
 
-msgid "Your message could not be sent — something went wrong on our side. Please try again later, or reach us on Instagram or Facebook."
-msgstr "Votre message n’a pas pu être envoyé — quelque chose a mal tourné de notre côté. Réessayez plus tard, ou passez par Instagram ou Facebook."
+msgid "Your message could not be sent: something went wrong on our side. Please try again later, or reach us on Instagram or Facebook."
+msgstr "Votre message n’a pas pu être envoyé : quelque chose a mal tourné de notre côté. Réessayez plus tard, ou passez par Instagram ou Facebook."
 
 msgid "Your message to GS Redan"
 msgstr "Votre message à GS Redan"

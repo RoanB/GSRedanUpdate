@@ -105,7 +105,7 @@
 /* Fullcalendar safety net: even when the runtime CSS injection is stripped
    (some browser extensions strip injected <style> tags), the month grid
    stays visible and structured with these minimal rules. */
-#admin-calendar .fc {
+#admin-calendar {
 	display: block;
 	min-height: 12rem;
 }
@@ -123,37 +123,57 @@
 /* --------------------------------------------------------------------------
    Fullcalendar polish (admin + members month views)
    ------------------------------------------------------------------------ */
-#admin-calendar .fc,
-#members-calendar .fc {
+#admin-calendar,
+#members-calendar {
 	--fc-border-color: rgba(0, 0, 0, .08);
-	--fc-page-bg-color: transparent;
+	--fc-page-bg-color: var(--tblr-bg-surface, #fff);
 	--fc-event-border-color: transparent;
 	--fc-today-bg-color: rgba(224, 163, 46, .10);
 	font-size: .82rem;
 }
 
+/* Fullcalendar v6 puts the .fc class ON the container element itself (the
+   rules above were written as "#admin-calendar .fc …" and never matched
+   anything: the sticky header row fell back to fc's white --fc-page-bg
+   default and every link inherited Tabler's green link colour). The
+   selectors here must not depend on a .fc child, so the vars land on an
+   ancestor of every consumer. */
+
 /* Compact toolbar */
-#admin-calendar .fc .fc-toolbar.fc-header-toolbar,
-#members-calendar .fc .fc-toolbar.fc-header-toolbar {
+#admin-calendar .fc-toolbar.fc-header-toolbar,
+#members-calendar .fc-toolbar.fc-header-toolbar {
 	margin: 0 0 .35rem 0;
 }
 
-#admin-calendar .fc .fc-toolbar-title,
-#members-calendar .fc .fc-toolbar-title {
+#admin-calendar .fc-toolbar-title,
+#members-calendar .fc-toolbar-title {
 	font-size: 1.05rem;
 	font-weight: 600;
 }
 
-#admin-calendar .fc .fc-button,
-#members-calendar .fc .fc-button {
+#admin-calendar .fc-button,
+#members-calendar .fc-button {
 	padding: .15rem .55rem !important;
 	font-size: .8rem;
 	box-shadow: none;
 	border-radius: .35rem;
+
+	/* Fullcalendar v6 paints its buttons navy from its own --fc-button-*
+	   defaults. Neutral outline buttons in the surface colour, amber for
+	   the active view, keep the toolbar on brand. */
+	--fc-button-text-color: var(--tblr-body-color, #232e3c);
+	--fc-button-bg-color: transparent;
+	--fc-button-border-color: rgba(15, 23, 42, .25);
+	--fc-button-hover-bg-color: rgba(15, 23, 42, .06);
+	--fc-button-hover-text-color: var(--tblr-body-color, #232e3c);
+	--fc-button-hover-border-color: rgba(15, 23, 42, .4);
+	--fc-button-active-bg-color: var(--redan-lamp-400, #f0b429);
+	--fc-button-active-text-color: var(--redan-cave-900, #16210f);
+	--fc-button-active-border-color: var(--redan-lamp-500, #e0a32e);
 }
 
-#admin-calendar .fc .fc-button:focus,
-#members-calendar .fc .fc-button:focus {
+#admin-calendar .fc-button:focus,
+#members-calendar .fc-button:focus {
 	box-shadow: none;
 }
 
@@ -164,21 +184,29 @@
 	height: 4.2rem;
 }
 
-#admin-calendar .fc .fc-daygrid-day-number,
-#members-calendar .fc .fc-daygrid-day-number {
+#admin-calendar .fc-daygrid-day-number,
+#members-calendar .fc-daygrid-day-number {
 	padding: .1rem .4rem;
 	font-size: .75em;
 	color: rgba(33, 37, 41, .75);
 }
 
-#admin-calendar .fc .fc-col-header-cell,
-#members-calendar .fc .fc-col-header-cell {
+#admin-calendar .fc-col-header-cell,
+#members-calendar .fc-col-header-cell {
 	padding: .2rem 0;
 	font-size: .78rem;
 	text-transform: uppercase;
 	letter-spacing: .03em;
 	color: rgba(33, 37, 41, .55);
 	background: rgba(0, 0, 0, .02);
+}
+
+/* The weekday label is an <a> (the cushion): a direct colour on it beats
+   the th's inherited colour, which Tabler's global link rule would
+   otherwise paint green. */
+#admin-calendar .fc-col-header-cell-cushion,
+#members-calendar .fc-col-header-cell-cushion {
+	color: rgba(33, 37, 41, .55);
 }
 
 /* Event chips: small, left colour bar, no border, truncate gracefully.
@@ -188,8 +216,8 @@
    base.js eventDidMount for browser extensions that strip injected CSS).
    The text is bold and inherits the feed's label colour — never the browser
    link colour, the chip is an <a>. */
-#admin-calendar .fc .fc-event,
-#members-calendar .fc .fc-event {
+#admin-calendar .fc-event,
+#members-calendar .fc-event {
 	border-radius: .3rem;
 	font-size: .8rem;
 	font-weight: 700;
@@ -210,16 +238,16 @@
 /* The custom chip content (base.js) and fullcalendar's default content both
    live inside .fc-event-main; clip at the chip boundary so a long title is
    cut off with an ellipsis instead of overflowing the cell. */
-#admin-calendar .fc .fc-event-main,
-#members-calendar .fc .fc-event-main {
+#admin-calendar .fc-event-main,
+#members-calendar .fc-event-main {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	min-width: 0;
 }
 
-#admin-calendar .fc .fc-event .calendar-event-time,
-#members-calendar .fc .fc-event .calendar-event-time {
+#admin-calendar .fc-event .calendar-event-time,
+#members-calendar .fc-event .calendar-event-time {
 	font-weight: 700;
 	margin-right: .25rem;
 	font-variant-numeric: tabular-nums;
@@ -228,8 +256,8 @@
 /* The custom chip title (base.js): bold, and clipped with an ellipsis on the
    element itself — text-overflow only works where the overflowing content
    lives, so nesting it one level deeper must carry its own rules. */
-#admin-calendar .fc .fc-event .calendar-event-title,
-#members-calendar .fc .fc-event .calendar-event-title {
+#admin-calendar .fc-event .calendar-event-title,
+#members-calendar .fc-event .calendar-event-title {
 	font-weight: 700;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -238,8 +266,8 @@
 }
 
 /* All-day badge styling */
-#admin-calendar .fc .fc-event.calendar-all-day::before,
-#members-calendar .fc .fc-event.calendar-all-day::before {
+#admin-calendar .fc-event.calendar-all-day::before,
+#members-calendar .fc-event.calendar-all-day::before {
 	content: "◈ ";
 	font-size: .7em;
 }
@@ -260,8 +288,8 @@
 }
 
 /* Hover: lift the chip, show full content via native tooltip + subtle bg */
-#admin-calendar .fc .fc-event:hover,
-#members-calendar .fc .fc-event:hover {
+#admin-calendar .fc-event:hover,
+#members-calendar .fc-event:hover {
 	filter: brightness(1.06);
 	box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18);
 }
@@ -344,4 +372,111 @@
 /* Members area specific: subtle background tint */
 .page-wrapper {
 	background: linear-gradient(180deg, rgba(63, 98, 18, .02) 0%, transparent 300px);
+}
+
+/* --------------------------------------------------------------------------
+   Dark mode ([data-bs-theme="dark"], applied by the head script of every
+   layout and switchable through /theme.js bottom right)
+
+   Tabler themes natively from the attribute, so only the colours painted
+   by this file need attention: everything hardcoded towards a light page.
+   ------------------------------------------------------------------------ */
+
+/* Members footer pill: was a translucent white, invisible on the dark
+   body and unreadable with its dark text. */
+[data-bs-theme="dark"] .footer-sticky {
+	background-color: rgba(22, 28, 18, .85);
+}
+
+/* Fullcalendar: the grid borders, day numbers and weekend tints are
+   hardcoded towards the light page; the today highlight (amber) and the
+   event chips (inline category colours) already work on dark. */
+[data-bs-theme="dark"] #admin-calendar .fc-daygrid-day,
+[data-bs-theme="dark"] #members-calendar .fc-daygrid-day {
+	border-color: rgba(255, 255, 255, .14);
+}
+
+[data-bs-theme="dark"] #admin-calendar,
+[data-bs-theme="dark"] #members-calendar {
+	--fc-border-color: rgba(255, 255, 255, .14);
+}
+
+[data-bs-theme="dark"] #admin-calendar .fc-daygrid-day-number,
+[data-bs-theme="dark"] #members-calendar .fc-daygrid-day-number,
+[data-bs-theme="dark"] #admin-calendar .fc-col-header-cell-cushion,
+[data-bs-theme="dark"] #members-calendar .fc-col-header-cell-cushion {
+	color: #f2e9dc;
+}
+
+[data-bs-theme="dark"] #admin-calendar .fc-col-header-cell,
+[data-bs-theme="dark"] #members-calendar .fc-col-header-cell {
+	color: #f2e9dc;
+	background: rgba(255, 255, 255, .05);
+}
+
+/* Fullcalendar's own buttons read navy-blue defaults (--fc-button-*); on
+   the dark surface they get neutral outline styling instead. */
+[data-bs-theme="dark"] #admin-calendar .fc-button,
+[data-bs-theme="dark"] #members-calendar .fc-button {
+	--fc-button-bg-color: transparent;
+	--fc-button-text-color: rgba(242, 233, 220, .85);
+	--fc-button-border-color: rgba(255, 255, 255, .25);
+	--fc-button-hover-bg-color: rgba(255, 255, 255, .08);
+	--fc-button-hover-text-color: #f2e9dc;
+	--fc-button-hover-border-color: rgba(255, 255, 255, .45);
+	--fc-button-active-bg-color: var(--redan-lamp-400, #f0b429);
+	--fc-button-active-text-color: var(--redan-cave-900, #16210f);
+	--fc-button-active-border-color: var(--redan-lamp-500, #e0a32e);
+}
+
+/* The sticky header row paints --fc-page-bg-color (= the card surface);
+   the vars above resolve through the container, but a dark rule here
+   keeps the header solid over the scroller when it would otherwise show
+   through as transparent. */
+[data-bs-theme="dark"] #admin-calendar .fc-scrollgrid-section-sticky > *,
+[data-bs-theme="dark"] #members-calendar .fc-scrollgrid-section-sticky > * {
+	background-color: var(--tblr-bg-surface, #1d2226);
+}
+
+[data-bs-theme="dark"] #admin-calendar .fc-day-sat .fc-daygrid-day-frame,
+[data-bs-theme="dark"] #admin-calendar .fc-day-sun .fc-daygrid-day-frame,
+[data-bs-theme="dark"] #members-calendar .fc-day-sat .fc-daygrid-day-frame,
+[data-bs-theme="dark"] #members-calendar .fc-day-sun .fc-daygrid-day-frame {
+	background-color: rgba(255, 255, 255, .03);
+}
+
+/* The event chip's left colour bar is dark-on-light by design. */
+[data-bs-theme="dark"] #admin-calendar .fc-event,
+[data-bs-theme="dark"] #members-calendar .fc-event {
+	border-left-color: rgba(0, 0, 0, .55);
+}
+
+/* The page title is the dark brand green (base.css paints it against a
+   light page); on the dark body it needs the bright moss accent. */
+[data-bs-theme="dark"] .page-header .page-title {
+	color: var(--redan-moss-400);
+}
+
+/* Brand green: cave-700 is the filled-button colour of the light theme,
+   but as text on the dark surface (outline buttons, links, focus rings)
+   it reads ~2:1. Dark mode swaps the brand to the bright moss accent and
+   gives filled buttons dark text — moss with white would be unreadable. */
+[data-bs-theme="dark"] {
+	--tblr-primary: var(--redan-moss-400, #9ab03e);
+	--tblr-primary-rgb: 154, 176, 62;
+	--tblr-primary-fg: var(--redan-cave-900, #16210f);
+	--tblr-primary-lt-rgb: 154, 176, 62;
+
+	/* The muted grey is the light theme's mid-grey (#6b7280, ~3:1 on
+	   dark): card subtitles, table headers and form hints all use it. */
+	--tblr-secondary: #9aa7b4;
+	--tblr-secondary-rgb: 154, 167, 180;
+}
+
+/* Tabler's navbar-brand-autodark whitens the logo in dark mode
+   (brightness(0) invert(1)) — on this emblem it erases the whole crest to
+   a blank white shield. The tan emblem already reads on the dark navbar;
+   keep it unfiltered. */
+[data-bs-theme="dark"] .navbar-brand-autodark .navbar-brand-image {
+	filter: none;
 }

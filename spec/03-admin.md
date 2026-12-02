@@ -432,6 +432,103 @@ editable** (image, title, body text, anchor, visibility).
 - The card can be placed anywhere by drag & drop and hidden via the
   visibility toggle like every other card.
 
+**2026-12-02 — the "Script error: unknown" probe line explained and fixed.**
+`base.js` installs a capture-phase `window.onerror` probe (`report_script_error`)
+that paints any uncaught error next to `#admin-calendar` / `#members-calendar`
+(visible without the console, aimed at browser-extension interference). The
+listener used to report *every* `error` event it saw, but a resource that fails
+to load — a 404'd or ad-blocked `<script>`/`<img>`/`<link>`, e.g. the umami
+analytics script blocked by an extension — fires the same event with no message
+and no filename. Those printed as the misleading "Script error: unknown", and
+because the note is only *rendered* beside the calendar containers, it looked
+like `/admin/calendar` alone was broken while the same event fired on every
+admin page. The listener now reports only errors that carry a message (genuine
+script exceptions, which always have one) and silently skips resource errors —
+the browser console already lists failed resources with their URL.
+`base.js` cache-buster bumped `20261001b` → `20261202a` in
+`layout.base.twig` and `layout.members.twig` (the two layouts that render a
+calendar; `layout.login.twig` has no calendar and keeps its older buster).
+
+**2026-12-02 — the calendar selectors never matched (root cause of the dark
+calendar).** Fullcalendar v6 puts its root classes (`fc fc-theme-standard …`)
+**on the container element itself** (`#admin-calendar`), not on a child. Every
+`base.css` rule written as `#admin-calendar .fc …` therefore matched nothing —
+probably true since a composer update of `npm-asset/fullcalendar`; the grid
+had silently drifted back to fullcalendar's own defaults: white sticky header
+row (`--fc-page-bg-color: #fff` on
+`.fc .fc-scrollgrid-section-sticky > *`), green weekday links (Tabler's
+global `a` colour on the cushion), navy toolbar buttons and full-size
+padding. Fixes, all shape-agnostic (they match whether the root is the
+container or a child):
+
+- the `--fc-*` variable override now sits directly on `#admin-calendar` /
+  `#members-calendar`, and `--fc-page-bg-color` points at
+  `var(--tblr-bg-surface)` — the card surface in both themes (sticky header
+  and popovers follow it);
+- the dead `.fc` middle segment is dropped from every other calendar rule;
+- the weekday cushion (`<a>`) gets an explicit colour in light and dark — a
+  direct rule on the anchor is needed because Tabler's global link colour
+  would otherwise beat the inherited one;
+- the toolbar buttons get `--fc-button-*` brand styling in light (neutral
+  outline, amber active view — they had been navy) and dark (outline in
+  cream, amber active view);
+- dark: day-number and cushion cream, header row tint, grid borders.
+
+Verified in the local replica with the real fullcalendar bundle: dark grid
+(readable day numbers, dark header row, amber active button, outline
+buttons) and light grid (no regression; compact on-brand toolbar).
+`base.css` cache-buster bumped `20261202b` → `20261202c`.
+
+**2026-12-02 — third pass: brand colour + muted grey + the blank logo.**
+The calendar fix exposed what Tabler keeps at light-theme values in dark
+mode, and one dark-only vendor rule that only now fired:
+
+- Tabler's `[data-bs-theme=dark] .navbar-brand-autodark
+  .navbar-brand-image { filter: brightness(0) invert(1) }` whitens the
+  logo in dark mode — it never fired while the site ran light, and now
+  erased the whole crest to a blank white shield. Overridden with
+  `filter: none`: the tan emblem reads on the dark navbar as it always
+  has.
+- Tabler keeps `--tblr-primary` (cave green) and `--tblr-secondary`
+  (#6b7280) at their light values in dark: the primary as *text* (outline
+  buttons, links, focus rings) reads ~2:1 on the dark surface, the
+  secondary ~3:1 (card subtitles, table headers, form hints). Dark mode
+  swaps the brand to the bright moss accent with dark text on filled
+  buttons (`--tblr-primary-fg: cave-900` — moss with white would be
+  unreadable) and lifts the secondary to #9aa7b4.
+- Calendar day numbers and weekday labels bumped from .75/.55 alpha to
+  full cream (fc's own `.fc-day-other` opacity still dims the
+  neighbouring-month cells).
+
+Verified in the dark admin replica (emblem visible, moss outline/filled
+buttons, brighter muted text) and the dark calendar grid (crisp numbers).
+`base.css` cache-buster bumped `20261202c` → `20261202d`.
+
+**2026-12-02 — dark mode reaches the admin.** The colour theme switch
+(documented in `02-public-site.md`, "Dark mode + theme toggle") also covers
+the admin/members/login chrome: the same head script sets `data-bs-theme` on
+`<html>` and `/theme.js` injects the bottom-right toggle. Tabler 1.4 themes
+from the attribute natively; `base.css` only needed dark overrides for what
+it paints towards a light page (sticky members footer, fullcalendar
+borders/labels/weekend tint, chip colour bar). Cache-busters bumped to
+`20261202a` for `base.css` and `theme.js` in all three Tabler layouts. A
+second pass the same day (live-page CDP contrast probe, see
+`02-public-site.md`) added the moss page title in dark and bumped all
+busters to `20261202b`.
+
+**2026-12-02 — category badge colour (the blue-on-blue).** The events list
+under the calendar hardcoded `badge bg-blue-lt` for every category:
+Tabler's translucent blue chip with raw blue text — blue on blue in dark
+mode, and it ignored the category colours entirely (the month-grid chips
+and the card-footer legend use them). `Admin\Calendar::display()` now
+ships `category_color` / `category_text_color` with each row (same
+`get_color()` / `best_text_color()` pair as the feed and legend) and
+`admin/calendar.twig` renders the badge with those inline colours —
+black text on every current category colour (their luminance is above
+the 0.179 threshold), readable in both themes and visibly consistent
+with the chips. Verified in the dark admin replica with the real
+computed values.
+
 ## Admin calendar (fullcalendar)
 
 **2026-09-17:** the calendar admin gained a full month/schedule view

@@ -26,7 +26,7 @@
 						<label class="form-label{% if is_edit == false %} required{% endif %}">{% trans "File" %}</label>
 						<input type="file" name="file" class="form-control"{% if is_edit == false %} required{% endif %}>
 						{% if is_edit %}
-							<small class="form-hint">{% trans "Current file:" %} {{ download_file.get_file().name }} — {% trans "leave empty to keep it." %}</small>
+							<small class="form-hint">{% trans "Current file:" %} {{ download_file.get_file().name }} · {% trans "leave empty to keep it." %}</small>
 						{% endif %}
 					</div>
 					<div class="mb-3">

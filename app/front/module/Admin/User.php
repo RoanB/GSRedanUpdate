@@ -14,7 +14,7 @@ declare(strict_types=1);
  * Every account created here is an admin, because the project has no other
  * kind of user: the members area is password protected, not account based.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Admin;

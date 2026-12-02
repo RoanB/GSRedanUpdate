@@ -9,7 +9,7 @@ declare(strict_types=1);
  * admin session check lives in Admin\Base, which every admin module
  * extends.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

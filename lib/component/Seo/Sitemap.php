@@ -20,7 +20,7 @@ declare(strict_types=1);
  * set of alternates (including itself and x-default), which is the shape
  * Google documents for a language-prefixed site.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Seo_Sitemap {
@@ -39,10 +39,14 @@ class Seo_Sitemap {
 	 * only while the `rally_enabled` setting is on (an off page redirects
 	 * home — publishing it would put a redirect in the sitemap).
 	 *
-	 * @access private
+	 * Seo_Llm reads the same list to decide which pages /llms.txt links:
+	 * one source of truth for "which public pages exist right now", so the
+	 * Rally page appears and disappears in both documents together.
+	 *
+	 * @access public
 	 * @return array
 	 */
-	private static function get_pages(): array {
+	public static function get_pages(): array {
 		$pages = [ '' ];
 
 		if (\Setting::get_by_name('rally_enabled') === '1') {

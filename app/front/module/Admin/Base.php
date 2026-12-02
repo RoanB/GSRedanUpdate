@@ -10,7 +10,7 @@ declare(strict_types=1);
  * bootstrap event calls secure() on every module that defines it, so the
  * check lives here once instead of being copied into each admin module.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Admin;

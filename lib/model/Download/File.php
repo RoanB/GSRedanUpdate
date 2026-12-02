@@ -7,7 +7,7 @@
  * uploads a File (skeleton-file model), then creates a Download_File row
  * pointing to it with a display name.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

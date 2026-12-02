@@ -7,7 +7,7 @@ declare(strict_types=1);
  *
  * Colour-coded calendar label.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

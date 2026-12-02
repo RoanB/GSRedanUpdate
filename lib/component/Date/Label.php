@@ -9,7 +9,7 @@ declare(strict_types=1);
  * PHP's IntlDateFormatter is not loaded on every host this project runs
  * on, and month names are a closed list anyway.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Date_Label {

@@ -15,7 +15,7 @@ declare(strict_types=1);
  * - A real downsize re-encodes once with quality 85 in image/webp (jpeg for
  *   non-webp sources) and the copy is cached in tmp/picture/<size>/<id>-<md5>.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

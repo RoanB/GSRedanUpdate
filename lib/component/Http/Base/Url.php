@@ -13,7 +13,7 @@ declare(strict_types=1);
  * self-service reset mail) and a second copy of the Host-header decision is
  * exactly the kind of thing that drifts apart.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Http_Base_Url {

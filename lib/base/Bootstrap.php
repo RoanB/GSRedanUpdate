@@ -78,11 +78,20 @@ class Bootstrap {
 		/**
 		 * Initialize the template
 		 */
-		// The compiled-template cache is skipped in debug mode: auto_reload
-		// compares file mtimes, and on a network mount (gvfs/sftp) source
-		// mtimes can read older than the compiled copy — edits then never
-		// reach the page. Production (debug false) keeps the cache.
-		if ($config->debug === false) {
+		// The skeleton Twig package always builds its Environment with a
+		// filesystem cache and falls back to sys_get_temp_dir() when no
+		// directory is configured. On the server that default is
+		// /tigron/var/tmp/, which the web user cannot write to: every page
+		// died with "Unable to write in the cache directory
+		// (/tigron/var/tmp/72)". So the fallback can never be relied on:
+		// debug mode disables the cache outright (auto_reload compares
+		// mtimes, and on the gvfs/sftp mount source edits can read older
+		// than the compiled copy — serving fresh here matters more), and
+		// production (debug false) caches compiled templates in the
+		// application's own tmp/twig/.
+		if ($config->debug === true) {
+			\Skeleton\Template\Twig\Config::$cache_path = false;
+		} else {
 			\Skeleton\Template\Twig\Config::$cache_directory = $config->tmp_path . 'twig/';
 		}
 		\Skeleton\Template\Twig\Config::$debug = $config->debug;
