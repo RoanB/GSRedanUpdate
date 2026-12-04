@@ -495,7 +495,12 @@ The mailto form became a server flow:
   transport one says the failure is on the site's side and points at
   the socials. Both belong to that submission only and are forgotten on
   the next navigation. A transport failure is logged via
-  `Util::log_request` before the redirect.
+  `Util::log_request` before the redirect. The redirect target and the
+  page's contact links are language-prefixed (`contact_url`,
+  `Contact::redirect_url()` — see spec/05, "Contact links and redirects
+  keep the language", 2026-12-03); a previously regressed bare
+  `sticky_session.` read hid these alerts entirely (see the 2026-10-19
+  sticky-read decision above).
 - **Found while testing this (2026-10-19): the sticky reads were broken
   project-wide.** `add_environment('sticky_session', …)` lands the
   object inside the template's **`env`** global (`Twig::render()`
@@ -504,6 +509,13 @@ The mailto form became a server flow:
   `$context['sticky_session']` — always null, `is defined` always
   false. The admin "Saved" flashes never showed either. All reads are
   `env.sticky_session.<key>` now (17 fixes across 8 templates).
+  **Regression found 2026-12-03:** the contact alerts in
+  `index.twig` had been (re)written with the bare
+  `sticky_session.contact_*` reads again, plus a leftover
+  `<!-- DS: … -->` debug comment — with the effect that the
+  "message sent" alert never rendered. Restored to
+  `env.sticky_session.*` and the debug comment removed; this
+  re-check belongs in any review of new sticky reads.
 - **Anti-bot hardening after a false negative**: the honeypot field was
   named `website` — a browser-autofill token — and an autofilled
   honeypot silently swallowed a real submission with no message at
@@ -514,6 +526,41 @@ The mailto form became a server flow:
 - **Client JS** — `main.js` keeps the validation + the data-topic
   preselect; a valid form is simply allowed to post (no mailto, no
   mail-app hop).
+- **Always land on the contact section (2026-12-03).** The
+  POST/redirect cycle lands on `/#contact`, but the browser's own
+  fragment scroll fires before the layout is final (fonts, hero media
+  and the map below the form shift the page afterwards), so after a
+  submission the viewport could end up anywhere and the freshly
+  rendered alert was invisible. `main.js` now forces the scroll on
+  every load that carries `#contact` **and** whenever a contact alert
+  is rendered (that alert only exists right after a submission), in
+  three passes (immediately, +400 ms, on `window load`) so late layout
+  shifts are corrected too. A manual wheel/touch/key scroll cancels
+  the later passes so the correction never fights the visitor, and
+  `prefers-reduced-motion` gets instant jumps instead of smooth ones.
+  The alert also receives focus (`tabindex="-1"`,
+  `focus({ preventScroll: true })`) so assistive technology announces
+  the result. Re-clicking the navbar's Contact link while already at
+  `#contact` now re-scrolls via `scrollIntoView()` — with the hash
+  unchanged the browser performs no scroll of its own. The change
+  rides the `main.js` cache-buster bump `?v=20261019c` →
+  `?v=20261203a` in `layout.public.twig`.
+- **Same-document Contact clicks are intercepted (2026-12-03, bump
+  `?v=20261203b`).** Follow-up finding: from `/en` (no trailing slash)
+  the click reloaded the page (path `/en` → `/en/`), and a load-time
+  fragment scroll is always an instant jump — the
+  `scroll-behavior: smooth` on `html` only animates same-document
+  fragment navigation, so `/en/` scrolled smoothly while `/en`
+  "jumped". The unified click handler now intercepts the click when
+  the link targets the same homepage document — paths equal after
+  stripping trailing slashes, or the unprefixed homepage when the
+  document language (`<html lang>`) matches the link's prefix — and
+  answers it with `scrollIntoView()` plus `history.pushState()` of the
+  link's href: no reload, smooth scroll, language-keeping URL, back
+  button intact. Cross-page links (about → home, other pages) still
+  navigate normally; modified clicks (Ctrl/Cmd/middle-click) are never
+  intercepted. Verified in headless Firefox: both `/en/` and `/en`
+  produce the same eased scroll ramp to the form with no reload.
 
 The privacy and cookies copies on `/legal/` were rewritten at the same
 time (the old text claimed the form "opens your mail app" and that
@@ -521,6 +568,25 @@ nothing leaves the browser): the mail goes through the club's server
 and nothing is stored; the only cookie is the anonymous session one.
 
 ## Assets
+
+**2026-12-03 — photo re-encode (about/index/rallye images).** The about page's
+photos read as low-resolution; the cause was compression, not pixels:
+`rally.webp` (650×488) was 10.8 KB and `rallye-3.webp` (800×534) 22 KB —
+heavily over-compressed webp, mushy at 1:1. `salle.webp` and `tower.webp` had
+their original JPGs (`salle.jpg` 92 KB, `tower.jpg` 75 KB) still in the tree,
+so all six files (salle, tower, rally — webp + avif each) were re-encoded
+**from the JPG sources** with ImageMagick (`-quality 85 -define
+webp:method=6`) and `avifenc -q 60`: rally 10.8→17 KB, tower 32.8→50.8 KB,
+salle 59.2→86 KB webp (avif follows the same ratio). Dimensions unchanged —
+**no upscaling**: the club's source photos max out at 800 px
+(`rallye-1/2/3.webp` have no JPG anywhere, their webp is the only source, so
+they were left untouched). Pixel ceiling caveat: on a 2× display the media-row
+image (~510 px column) needs ~1020 px, so `tower` stays somewhat soft on
+retina — the real cure is higher-res source photos from the club. Because
+media is cached 30 days (`Front_Media_Http` default lifetime), the replaced
+images' URLs are bumped `?v=20261203` in every reference, og:image and
+twitter:image included; `rallye-1/2/3` URLs stay unbumped since their bytes
+did not change.
 
 Flat media URLs (unchanged decision, see below): the static site's
 `/assets/img/x.webp` paths are rewritten to `/x.webp` in both the templates

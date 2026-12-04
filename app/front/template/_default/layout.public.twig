@@ -221,7 +221,7 @@
 {% if settings.rally_enabled %}
 						<li class="nav-item"><a class="nav-link" href="/rallye/"{% if current_page == 'rallye' %} aria-current="page"{% endif %}>{% trans 'Rally' %} {{ rally_year }}</a></li>
 {% endif %}
-						<li class="nav-item"><a class="nav-link" href="/#contact">{% trans 'Contact' %}</a></li>
+						<li class="nav-item"><a class="nav-link" href="{{ contact_url }}">{% trans 'Contact' %}</a></li>
 						<li class="nav-item dropdown d-none d-lg-block">
 							<button type="button" class="nav-link lang-toggle dropdown-toggle"
 								id="language-selector" data-bs-toggle="dropdown" aria-expanded="false"
@@ -282,8 +282,8 @@
 {% if settings.rally_enabled %}
 						<li><a href="/rallye/">{% trans 'Rally' %} {{ rally_year }}</a></li>
 {% endif %}
-						<li><a href="/#contact">{% trans 'Contact' %}</a></li>
-						<li><a href="/#contact" data-topic="other">{% trans 'Contact form' %}</a></li>
+						<li><a href="{{ contact_url }}">{% trans 'Contact' %}</a></li>
+						<li><a href="{{ contact_url }}" data-topic="other">{% trans 'Contact form' %}</a></li>
 						<li><a href="/legal/">{{ 'Legal & privacy'|trans }}</a></li>
 					</ul>
 				</div>
@@ -311,7 +311,7 @@
 {% block scripts %}
 	<script defer src="/bootstrap.bundle.min.js?v=20261021a"></script>
 	<script defer src="/theme.js?v=20261202b"></script>
-	<script defer src="/main.js?v=20261019c"></script>
+	<script defer src="/main.js?v=20261203b"></script>
 	{% include '_default/analytics.twig' %}
 {% endblock scripts %}
 </body>

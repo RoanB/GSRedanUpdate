@@ -56,7 +56,7 @@
 							<dt>{% trans 'Club address' %}</dt>
 							<dd>{% trans 'Bd de Smet de Naeyer 21, 1090 Jette, Belgium' %}</dd>
 							<dt>{% trans 'Contact' %}</dt>
-							<dd><a href="/#contact" data-topic="other">{% trans 'Through the contact form' %}</a></dd>
+							<dd><a href="{{ contact_url }}" data-topic="other">{% trans 'Through the contact form' %}</a></dd>
 							<dt>{% trans 'Website' %}</dt>
 							<dd>www.gsredan.be</dd>
 						</dl>
@@ -137,7 +137,7 @@
 						<p>{% trans 'Information (times, openings, dates) is provided in good faith and may change. When in doubt, check our social media or write to us before travelling.' %}</p>
 						<p class="d-flex flex-wrap gap-3 align-items-center mt-4 mb-0">
 							<span class="fw-bold">{% trans 'A question about this page?' %}</span>
-							<a class="btn-redan" href="/#contact" data-topic="other"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Write to us' %}</span></a>
+							<a class="btn-redan" href="{{ contact_url }}" data-topic="other"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Write to us' %}</span></a>
 						</p>
 					</div>
 				</div>

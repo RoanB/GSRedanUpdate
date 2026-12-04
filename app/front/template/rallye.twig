@@ -47,7 +47,7 @@
 		},
 		"image": [
 			"https://www.gsredan.be/rallye-main.webp",
-			"https://www.gsredan.be/rally.webp"
+			"https://www.gsredan.be/rally.webp?v=20261203"
 		],
 		"description": "Every three or four years, GS Redan rigs rope courses on and inside the Basilica: three routes of increasing difficulty, more than 2,000 metres of rope and a spectacular view all the way to the Atomium. Around 250 participants from across Europe took part in the last edition.",
 		"organizer": {
@@ -133,7 +133,7 @@
 {% endif %}
 				<p class="hero-tagline">{% trans 'Every three or four years, GS Redan turns the Koekelberg Basilica into Belgium’s biggest caving site. Hold on tight: the next edition is coming.' %}</p>
 				<div class="hero-ctas">
-					<a class="btn-yellow" href="/#contact" data-topic="rally"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Questions? Write to us' %}</span></a>
+					<a class="btn-yellow" href="{{ contact_url }}" data-topic="rally"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Questions? Write to us' %}</span></a>
 				</div>
 {% if settings.rally_enabled %}
 				<div class="countdown" data-countdown data-target="{{ settings.rally_start_date|replace({' ': 'T'}) }}" role="timer" aria-label="{% trans 'Countdown to the Rally' %}">
@@ -241,7 +241,7 @@
 							<p class="fw-bold mt-3 mb-2">{% trans 'Registration will open as soon as everything has been finalised.' %}</p>
 							<p class="mb-3">{% trans 'In the meantime, send your questions through the contact form and keep an eye on our socials.' %}</p>
 							<div class="d-flex flex-wrap gap-3 align-items-center">
-								<a class="btn-redan" href="/#contact" data-topic="rally"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Ask a question' %}</span></a>
+								<a class="btn-redan" href="{{ contact_url }}" data-topic="rally"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Ask a question' %}</span></a>
 								<a class="social-btn instagram" href="{{ settings.social_instagram }}"
 									target="_blank" rel="noopener" aria-label="{% trans 'GS Redan on Instagram' %}"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 4m0 4a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /> <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M16.5 7.5l0 .01" /></svg></a>
 								<a class="social-btn facebook" href="{{ settings.social_facebook }}"

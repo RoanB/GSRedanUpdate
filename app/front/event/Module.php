@@ -83,6 +83,16 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 			$rally_year = '';
 		}
 		$template->assign('rally_year', $rally_year);
+
+		// The link to the contact section: language-prefixed on purpose. A
+		// bare "/#contact" drops the prefix — the URI rewriter cannot resolve
+		// a fragment as a module path, so it adds no language — and a visitor
+		// who browsed /fr/ without ever switching language in the session
+		// then lands on the default-language homepage. Assigned here (not in
+		// the templates) so the navbar, the footer and the CTA buttons on
+		// every public page — error pages included — share one value that
+		// always carries the visitor's language.
+		$template->assign('contact_url', '/' . \Language::get()->name_short . '/#contact');
 	}
 
 	/**
@@ -119,6 +129,12 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 		}
 
 		\Language::set($_SESSION['language']);
+
+		// The contact link needs the same language-prefixed URL the bootstrap
+		// event assigns on normal pages: this handler runs outside that
+		// event, so without it the 404's contact button would render an
+		// empty href. Placed after Language::set(): get() throws before that.
+		$template->assign('contact_url', '/' . \Language::get()->name_short . '/#contact');
 
 		// The error page carries no navbar and no photo (it is the e404 page
 		// of the static design). The flag skips both in layout.public.twig.

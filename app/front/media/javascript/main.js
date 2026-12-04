@@ -236,6 +236,98 @@
 		}
 
 		/* ------------------------------------------------------------------
+		 * Always land on the contact section
+		 *
+		 * POST /contact redirects back to /#contact and the navbar and
+		 * footer links point there too, but the browser's own fragment
+		 * scroll fires before the page has its final layout (fonts, hero
+		 * media and the map below the form all shift it afterwards), so
+		 * the viewport can end up anywhere. Force the scroll once the
+		 * layout has settled: on every load that carries #contact, and
+		 * whenever a contact alert is rendered — that alert only exists
+		 * right after a submission, and the visitor must see it.
+		 * Re-clicking the navbar's Contact link while already at
+		 * #contact re-scrolls too: with the hash unchanged the browser
+		 * does nothing on its own.
+		 * ------------------------------------------------------------------ */
+		var contactSection = document.getElementById('contact');
+		var contactAlert = document.querySelector('#contact .alert-redan, #contact .alert-redan-error');
+		var contactScrollCancelled = false;
+
+		function cancelContactScroll() {
+			contactScrollCancelled = true;
+			window.removeEventListener('wheel', cancelContactScroll);
+			window.removeEventListener('touchstart', cancelContactScroll);
+			window.removeEventListener('keydown', cancelContactScroll);
+		}
+
+		function scrollContact() {
+			if (!contactSection) { return; }
+			contactSection.scrollIntoView({
+				behavior: reduceMotion === true ? 'auto' : 'smooth',
+				block: 'start'
+			});
+		}
+
+		function scrollContactUnlessCancelled() {
+			if (contactScrollCancelled === true) { return; }
+			scrollContact();
+		}
+
+		if (contactSection && (window.location.hash === '#contact' || contactAlert)) {
+			/* Focus the alert (if there is one) so assistive technology
+			 * announces the result; preventScroll keeps the forced scroll
+			 * in charge of where the viewport ends up. */
+			if (contactAlert) {
+				contactAlert.setAttribute('tabindex', '-1');
+				contactAlert.focus({ preventScroll: true });
+			}
+
+			scrollContact();
+			window.setTimeout(scrollContactUnlessCancelled, 400);
+			window.addEventListener('load', scrollContactUnlessCancelled);
+			window.addEventListener('wheel', cancelContactScroll, { passive: true });
+			window.addEventListener('touchstart', cancelContactScroll, { passive: true });
+			window.addEventListener('keydown', cancelContactScroll);
+		}
+
+		document.addEventListener('click', function (event) {
+			/* Plain left clicks only; modified clicks and everything
+			 * already handled belong to the browser. */
+			if (event.defaultPrevented || event.button !== 0) { return; }
+			if (event.metaKey === true || event.ctrlKey === true
+				|| event.shiftKey === true || event.altKey === true) { return; }
+
+			var contactLink = event.target.closest('a[href$="#contact"]');
+			if (!contactLink || !contactSection) { return; }
+
+			var linkUrl = new URL(contactLink.href);
+			if (linkUrl.origin !== window.location.origin) { return; }
+
+			/* The link stays on this document when both paths are the
+			 * homepage: identical, differing only in the trailing slash
+			 * (/en vs /en/ — a full reload that the browser answers with
+			 * an instant fragment jump instead of the CSS smooth scroll),
+			 * or the unprefixed homepage while the document language
+			 * matches the link's prefix (an unprefixed page renders the
+			 * session language, which <html lang> carries). */
+			var linkPath = linkUrl.pathname.replace(/\/+$/, '');
+			var herePath = window.location.pathname.replace(/\/+$/, '');
+			var docLang = document.documentElement.lang || '';
+			var sameDocument = linkPath === herePath
+				|| (linkPath === '/' + docLang && herePath === '')
+				|| (herePath === '/' + docLang && linkPath === '');
+
+			if (sameDocument === false) { return; }
+
+			event.preventDefault();
+			scrollContact();
+			try {
+				window.history.pushState({}, '', linkUrl.href);
+			} catch (e) { /* history unavailable; the scroll happened */ }
+		});
+
+		/* ------------------------------------------------------------------
 		 * Leaflet map — two markers, translated popups, scroll zoom off.
 		 * The popup strings (titles, address lines, Maps link) are rendered
 		 * into the map container as data-i18n-* attributes.

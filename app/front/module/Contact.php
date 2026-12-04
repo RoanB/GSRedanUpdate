@@ -51,7 +51,7 @@ class Contact extends \Skeleton\Application\Web\Module {
 		// The endpoint exists for the form only: a stray GET (opened
 		// directly, crawler probe) goes back to the form with nothing sent.
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-			Session::redirect('/#contact');
+			Session::redirect(self::redirect_url());
 		}
 
 		$sticky_session = \Skeleton\Core\Http\Session\Sticky::get();
@@ -59,7 +59,7 @@ class Contact extends \Skeleton\Application\Web\Module {
 		// Honeypot: a filled trap field is bot traffic. Reply with the
 		// plain redirect and compose nothing.
 		if (($_POST['cf_website'] ?? '') !== '') {
-			Session::redirect('/#contact');
+			Session::redirect(self::redirect_url());
 		}
 
 		// Time trap: the form renders its render timestamp; a submission
@@ -68,7 +68,7 @@ class Contact extends \Skeleton\Application\Web\Module {
 		$form_ts = (int)($_POST['form_ts'] ?? 0);
 
 		if ($form_ts === 0 || (time() - $form_ts) < 3 || $form_ts > time() + 60) {
-			Session::redirect('/#contact');
+			Session::redirect(self::redirect_url());
 		}
 
 		$name = trim((string)($_POST['name'] ?? ''));
@@ -106,11 +106,27 @@ class Contact extends \Skeleton\Application\Web\Module {
 			// not go out instead of silently dropping the message.
 			$sticky_session->contact_failed = true;
 			\Util::log_request('Contact mail failed: ' . $e->getMessage());
-			Session::redirect('/#contact');
+			Session::redirect(self::redirect_url());
 		}
 
 		$sticky_session->contact_sent = true;
-		Session::redirect('/#contact');
+		Session::redirect(self::redirect_url());
+	}
+
+	/**
+	 * The redirect target after a form action
+	 *
+	 * The homepage of the contact section, carrying the visitor's language
+	 * prefix explicitly. The redirect target drives where the sticky alert
+	 * renders, so it must keep both the fragment (the browser scroll) and
+	 * the language (a /fr/ visitor must not land on the default-language
+	 * homepage).
+	 *
+	 * @access private
+	 * @return string $url
+	 */
+	private static function redirect_url(): string {
+		return '/' . \Language::get()->name_short . '/#contact';
 	}
 
 	/**
@@ -122,6 +138,6 @@ class Contact extends \Skeleton\Application\Web\Module {
 		$sticky_session = \Skeleton\Core\Http\Session\Sticky::get();
 		$sticky_session->contact_error = true;
 
-		Session::redirect('/#contact');
+		Session::redirect(self::redirect_url());
 	}
 }

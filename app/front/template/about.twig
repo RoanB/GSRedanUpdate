@@ -10,7 +10,7 @@
 	<meta property="og:title" content="{% trans 'About us: GS Redan, caving in Brussels' %}">
 	<meta property="og:description"
 		content="{% trans 'Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer.' %}">
-	<meta property="og:image" content="https://www.gsredan.be/salle.webp">
+	<meta property="og:image" content="https://www.gsredan.be/salle.webp?v=20261203">
 	<meta property="og:url" content="https://www.gsredan.be/about/">
 	<meta property="og:locale" content="fr_BE">
 	<meta property="og:locale:alternate" content="nl_BE">
@@ -19,7 +19,7 @@
 	<meta name="twitter:title" content="{% trans 'About us: GS Redan, caving in Brussels' %}">
 	<meta name="twitter:description"
 		content="{% trans 'Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer.' %}">
-	<meta name="twitter:image" content="https://www.gsredan.be/salle.webp">
+	<meta name="twitter:image" content="https://www.gsredan.be/salle.webp?v=20261203">
 {% endblock page_head %}
 
 {% block body_page %}about{% endblock body_page %}
@@ -39,16 +39,16 @@
 				<div class="row g-3 g-md-4 mt-4 photo-strip">
 					<div class="col-12 col-md-4 reveal">
 						<picture>
-							<source type="image/avif" srcset="/salle.avif">
-							<img class="rounded-3" src="/salle.webp" width="800" height="534" loading="lazy"
+							<source type="image/avif" srcset="/salle.avif?v=20261203">
+							<img class="rounded-3" src="/salle.webp?v=20261203" width="800" height="534" loading="lazy"
 								decoding="async" alt="{% trans 'Club members training on ropes in the hall beneath the Basilica' %}"
 								onerror="this.onerror=null;this.src='/img-fallback.svg';">
 						</picture>
 					</div>
 					<div class="col-12 col-md-4 reveal reveal-d1">
 						<picture>
-							<source type="image/avif" srcset="/rally.avif">
-							<img class="rounded-3" src="/rally.webp" width="650" height="488" loading="lazy"
+							<source type="image/avif" srcset="/rally.avif?v=20261203">
+							<img class="rounded-3" src="/rally.webp?v=20261203" width="650" height="488" loading="lazy"
 								decoding="async" alt="{% trans 'Rope courses rigged between the Basilica’s towers' %}"
 								onerror="this.onerror=null;this.src='/img-fallback.svg';">
 						</picture>
@@ -152,8 +152,8 @@
 				<div class="row g-4 g-lg-5 align-items-center">
 					<div class="col-lg-5 media-row reveal">
 						<picture>
-							<source type="image/avif" srcset="/tower.avif">
-							<img src="/tower.webp" width="800" height="613" loading="lazy" decoding="async"
+							<source type="image/avif" srcset="/tower.avif?v=20261203">
+							<img src="/tower.webp?v=20261203" width="800" height="613" loading="lazy" decoding="async"
 							alt="{% trans 'A caver seen from the bottom of a brick shaft, silhouetted against the light' %}"
 							onerror="this.onerror=null;this.src='/img-fallback.svg';">
 						</picture>
@@ -164,7 +164,7 @@
 						<p>{% trans 'Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar).' %}</p>
 						<p>{% trans 'The emphasis is on SRT (Single Rope Technique): moving up and down a single rope, just like in real caves. Youngsters who master the basics then join us at camp.' %}</p>
 						<a class="btn-redan mt-2"
-							href="/#contact" data-topic="youth"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Get extra information' %}</span></a>
+							href="{{ contact_url }}" data-topic="youth"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg> <span>{% trans 'Get extra information' %}</span></a>
 					</div>
 				</div>
 			</div>
@@ -203,7 +203,7 @@
 						<h2 class="sec-title mx-auto" id="join-title">{% trans 'Ready to join us?' %}</h2>
 						<p class="sec-lead mx-auto">{% trans 'No experience needed to start: we’ll teach you everything, from your first knot to your first descent. Contact us and come try a session: Wednesdays for the youth, a Tuesday for your first evening with us. On odd Mondays, training is self-led.' %}</p>
 						<div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-							<a class="btn-yellow" href="/#contact" data-topic="club"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg><span>{% trans 'Open the contact form' %}</span></a>
+							<a class="btn-yellow" href="{{ contact_url }}" data-topic="club"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg><span>{% trans 'Open the contact form' %}</span></a>
 							<a class="btn-ghost-light" href="#faq"><svg class="icon ti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 17l0 .01" /> <path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4" /></svg><span>{% trans 'Read the FAQ' %}</span></a>
 						</div>
 					</div>
