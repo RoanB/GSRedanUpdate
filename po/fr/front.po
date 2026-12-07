@@ -43,7 +43,7 @@ msgid "A question about this page?"
 msgstr "Une question sur cette page ?"
 
 msgid "A stone fell on our heads: the server ran into an error. Our crews are restoring the passage."
-msgstr "Une pierre nous est tombée sur la tête : le serveur a rencontré une erreur. Nos équipes rétablissent le passage."
+msgstr "Une pierre nous est tombée sur la tête : le serveur a eu un pépin. Nos équipes rétablissent le passage."
 
 msgid "A unique event, on and inside the Basilica. All details, the programme and registration live on the Rally page."
 msgstr "Un événement unique, sur et dans la Basilique. Tous les détails, le programme et les inscriptions se trouvent sur la page du Rallye."
@@ -57,8 +57,8 @@ msgstr "Un visiteur a écrit via le formulaire de contact sur gsredan.be :"
 msgid "About us"
 msgstr "Le club"
 
-msgid "About us: GS Redan, caving in Brussels"
-msgstr "Le club : GS Redan, spéléologie à Bruxelles"
+msgid "About us: GS Redan, caving in Brussels, Belgium"
+msgstr "Le club : GS Redan, spéléo à Bruxelles, Belgique"
 
 msgid "Abseil into the page"
 msgstr "Descendre en rappel dans la page"
@@ -109,7 +109,7 @@ msgid "Allows editing. Some tools also need the credentials below."
 msgstr "Permet l'édition. Certains outils demandent aussi les identifiants ci-dessous."
 
 msgid "Also the login and reset mail address."
-msgstr "Aussi le login et l'adresse de réinitialisation."
+msgstr "Sert aussi de login et d’adresse pour les mails de réinitialisation."
 
 msgid "Archive"
 msgstr "Archiver"
@@ -121,7 +121,7 @@ msgid "At least 8 characters."
 msgstr "Au moins 8 caractères."
 
 msgid "ATTENTION! You must present your UBS, VVS or CAB membership card, which guarantees insurance coverage for this activity."
-msgstr "ATTENTION ! Présentation obligatoire de votre carte de membre UBS, VVS ou CAB nous garantissant une assurance pour cette activité."
+msgstr "ATTENTION ! Présentez obligatoirement votre carte de membre UBS, VVS ou CAB : c’est elle qui garantit votre assurance pour cette activité."
 
 msgid "Auto"
 msgstr "Auto"
@@ -199,10 +199,10 @@ msgid "Cavers on the Basilica’s facade, Belgian flag in the foreground"
 msgstr "Spéléologues sur la façade de la Basilique, drapeau belge en avant-plan"
 
 msgid "Caving club located in Brussels, with a training facility underneath the Basilica."
-msgstr "Club de spéléologie situé à Bruxelles, disposant d’un local d’entraînement situé sous la Basilique."
+msgstr "Club de spéléologie à Bruxelles, avec un local d’entraînement sous la Basilique."
 
-msgid "Caving club · Brussels"
-msgstr "Club de spéléo · Bruxelles"
+msgid "Caving club · Brussels, Belgium"
+msgstr "Club de spéléo · Bruxelles, Belgique"
 
 msgid "caving lessons for youth, during the school year"
 msgstr "spéléo pour les jeunes, pendant l’année scolaire"
@@ -273,8 +273,8 @@ msgstr "Contact & extras"
 msgid "Contact form"
 msgstr "Formulaire de contact"
 
-msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led: everyone progresses at their own pace, we don’t provide assistance."
-msgstr "Contactez-nous via le formulaire et venez un mardi soir : vous découvrirez la salle et les bases avec nous. Les lundis impairs, l’entraînement se fait en autonomie : chacun progresse à son rythme, nous n’encadrons pas."
+msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays the hall is open too, but training is self-led: everyone progresses at their own pace, and we don’t provide assistance."
+msgstr "Contactez-nous via le formulaire et venez un mardi soir : vous découvrirez la salle et les bases avec nous. Les lundis impairs, la salle est ouverte aussi, mais l’entraînement y est autonome : chacun progresse à son rythme, nous n’encadrons pas."
 
 msgid "Contains the shared password. Only send to trusted people."
 msgstr "Contient le mot de passe partagé. Envoyez uniquement à des personnes de confiance."
@@ -472,13 +472,13 @@ msgid "Groupe Spéléo du Redan ASBL"
 msgstr "Groupe Spéléo du Redan ASBL"
 
 msgid "Groupe Spéléo du Redan is one of the largest caving clubs in Belgium. Our training hall sits in the basement of the Koekelberg Basilica, and our youth program runs every Wednesday. And sometimes, the whole Basilica becomes our playground: see below."
-msgstr "Le Groupe Spéléo du Redan est l’un des grands clubs de spéléologie de Belgique. Notre salle d’entraînement se trouve dans les caves de la Basilique de Koekelberg et notre programme pour les jeunes a lieu chaque mercredi. Et parfois, la Basilique entière devient notre terrain de jeu : regardez plus bas."
+msgstr "Le Groupe Spéléo du Redan est l’un des plus grands clubs de spéléologie de Belgique. Notre salle d’entraînement se trouve dans les caves de la Basilique de Koekelberg et notre programme pour les jeunes a lieu chaque mercredi. Et parfois, la Basilique entière devient notre terrain de jeu : regardez plus bas."
 
 msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar)."
-msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie spécialement destinés aux jeunes. Les jeunes qui maîtrisent suffisamment les techniques peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones."
+msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie pour les jeunes. Ceux qui maîtrisent les techniques de base peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones."
 
 msgid "Groupe Spéléo du Redan teaches caving lessons for youth every Wednesday afternoon during the school year. Young participants who have mastered the basic techniques are welcome to join the club’s camps during the Autumn and Spring holidays (according to the French-speaking school calendar). For more information or to register for the youth program, please use the contact form."
-msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie spécialement destinés aux jeunes. Les jeunes qui maîtrisent suffisamment les techniques peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones. Pour plus d’informations ou pour vous inscrire aux activités pour les jeunes, utilisez le formulaire de contact."
+msgstr "Chaque mercredi après-midi pendant l’année scolaire, le Groupe Spéléo du Redan organise des cours de spéléologie pour les jeunes. Ceux qui maîtrisent les techniques de base peuvent participer aux camps organisés pendant les vacances d’automne et de printemps francophones. Pour plus d’informations ou pour vous inscrire aux activités pour les jeunes, utilisez le formulaire de contact."
 
 msgid "GS Redan"
 msgstr "GS Redan"
@@ -487,7 +487,7 @@ msgid "GS Redan admin"
 msgstr "GS Redan admin"
 
 msgid "GS Redan is one of the largest caving clubs in Belgium, based in Brussels. Our training hall hides in the basement of the Koekelberg Basilica (yes, the big one with the green dome). During the week it’s a place of worship. On Tuesday nights, it’s our own personal cave."
-msgstr "Le GS Redan est l’un des grands clubs de spéléologie de Belgique, installé à Bruxelles. Notre local se cache dans les caves de la Basilique de Koekelberg (oui, la grande, celle au dôme vert). La semaine, c’est un lieu de prière. Le mardi soir, c’est notre grotte personnelle."
+msgstr "Le GS Redan est l’un des plus grands clubs de spéléologie de Belgique, installé à Bruxelles. Notre local se cache dans les caves de la Basilique de Koekelberg (oui, la grande, celle au dôme vert). La semaine, c’est un lieu de prière. Le mardi soir, c’est notre grotte personnelle."
 
 msgid "GS Redan on Facebook"
 msgstr "GS Redan sur Facebook"
@@ -495,14 +495,14 @@ msgstr "GS Redan sur Facebook"
 msgid "GS Redan on Instagram"
 msgstr "GS Redan sur Instagram"
 
-msgid "GS Redan, caving club in Brussels, training under the Basilica"
-msgstr "GS Redan, club de spéléologie à Bruxelles, entraînement sous la Basilique"
+msgid "GS Redan, caving club in Brussels, Belgium"
+msgstr "GS Redan, club de spéléo à Bruxelles, Belgique"
 
-msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
-msgstr "GS Redan, l’un des grands clubs de spéléologie de Belgique : entraînement sous la Basilique de Koekelberg, activités pour les jeunes, camps et le célèbre Rallye."
+msgid "GS Redan, one of Belgium’s largest caving (spéléo) clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
+msgstr "GS Redan, l’un des plus grands clubs de spéléo de Belgique : entraînement sous la Basilique de Koekelberg, activités pour les jeunes, camps et le célèbre Rallye."
 
-msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally. Join us!"
-msgstr "Le GS Redan, l’un des grands clubs de spéléologie de Belgique : entraînement sous la Basilique de Koekelberg, activités pour les jeunes, camps et le célèbre Rallye. Rejoignez-nous !"
+msgid "GS Redan, one of Belgium’s largest caving (spéléo) clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally. Join us!"
+msgstr "Le GS Redan, l’un des plus grands clubs de spéléo de Belgique : entraînement sous la Basilique de Koekelberg, activités pour les jeunes, camps et le célèbre Rallye. Rejoignez-nous !"
 
 msgid "GS Redan: reset your password"
 msgstr "GS Redan : réinitialisation de votre mot de passe"
@@ -963,8 +963,8 @@ msgstr "Affichée dans le pied de page et sur la page 404, avant le numéro d’
 msgid "Shown on members page and exported to calendars."
 msgstr "Affiché sur la page membres et exporté vers les calendriers."
 
-msgid "Single Rope Technique: moving along a single rope with ascenders and a descender. It’s the foundation of vertical caving and the core of our trainings, especially for the youth."
-msgstr "La Single Rope Technique : progresser sur une seule corde avec des bloqueurs et un descenseur. C’est la base de la spéléo verticale et le cœur de nos entraînements, surtout pour les jeunes."
+msgid "Single Rope Technique: moving up and down a single rope with ascenders and a descender. It is the foundation of vertical caving and the core of our training, especially for young cavers."
+msgstr "La Single Rope Technique : monter et descendre le long d’une seule corde avec des bloqueurs et un descenseur. C’est la base de la spéléo verticale et le cœur de notre entraînement, surtout pour les jeunes spéléos."
 
 msgid "Site"
 msgstr "Site"
@@ -1045,7 +1045,7 @@ msgid "The contact form sends your message through our server to the club mailbo
 msgstr "Le formulaire de contact fait passer votre message par notre serveur jusqu’à la boîte mail du club. Rien n’est stocké : le message est simplement transféré par e-mail et votre adresse ne sert qu’à vous répondre."
 
 msgid "The countdown on the site counts to this date and time."
-msgstr "Le compte à rebours sur le site arrive à cette date et heure."
+msgstr "Le compte à rebours sur le site décompte jusqu’à cette date et cette heure."
 
 msgid "The emphasis is on SRT (Single Rope Technique): moving up and down a single rope, just like in real caves. Youngsters who master the basics then join us at camp."
 msgstr "L’accent est mis sur la SRT (Single Rope Technique) : monter et descendre sur une seule corde, comme dans les vraies grottes. Les jeunes qui maîtrisent les bases partent ensuite avec nous en camp."
@@ -1054,7 +1054,7 @@ msgid "The event"
 msgstr "L’événement"
 
 msgid "The event is open to experienced cavers. Not rope-hardened yet? There’s still time: join the club and train with us. A test course on site will let you check your skills before heading up."
-msgstr "L’événement est réservé aux spéléologues confirmés. Pas encore assez rope pour vous ? Il reste du temps : rejoignez le club et entraînez-vous avec nous. Sur place, un parcours test vous permettra de vérifier vos compétences avant de vous élancer."
+msgstr "L’événement est réservé aux spéléologues confirmés. Pas encore assez rope pour vous ? Rejoignez le club et venez vous entraîner avec nous : il reste du temps. Sur place, un parcours test vous permet de vérifier votre niveau avant de monter."
 
 msgid "The form below sends your message straight to the club. No spam, promise."
 msgstr "Le formulaire ci-dessous envoie votre message directement au club. Pas de spam, promis."
@@ -1132,7 +1132,7 @@ msgid "To work, the site loads resources from third parties: styles and scripts 
 msgstr "Pour fonctionner, le site charge des ressources auprès de tiers : styles et scripts (jsDelivr), polices (Google Fonts), icônes (Tabler), carte et tuiles (Leaflet, OpenStreetMap). Ces services voient votre adresse IP lorsqu’ils sont chargés ; leurs propres politiques de confidentialité s’appliquent. Les liens vers Google Maps et Instagram/Facebook vous font également quitter ce site."
 
 msgid "Toggle navigation"
-msgstr "Basculer la navigation"
+msgstr "Ouvrir ou fermer la navigation"
 
 msgid "Topic"
 msgstr "Sujet"
@@ -1165,7 +1165,7 @@ msgid "Upcoming openings:"
 msgstr "Ouvertures à venir :"
 
 msgid "Use Reset password on the Users screen to mail a link."
-msgstr "Utilisez Réinitialiser le mot de passe sur l'écran Utilisateurs."
+msgstr "Utilisez « Réinitialiser le mot de passe » sur l’écran Utilisateurs pour envoyer un lien par mail."
 
 msgid "User"
 msgstr "Utilisateur"
@@ -1242,8 +1242,8 @@ msgstr "Écrivez-nous"
 msgid "Wrong password, try again."
 msgstr "Mot de passe incorrect, réessayez."
 
-msgid "Yes! The Rally is for experienced cavers, but spectators are very welcome. Honestly: 2,000 metres of rope on a basilica is worth the trip."
-msgstr "Oui ! Le Rallye est réservé aux spéléologues confirmés, mais les spectateurs sont les bienvenus. Franchement : 2 000 mètres de corde sur une basilique, ça vaut le déplacement."
+msgid "Yes! The Rally is for experienced cavers, but spectators are always welcome. 2,000 metres of rope on a basilica is not something you see every day."
+msgstr "Oui ! Le Rallye s’adresse aux spéléologues confirmés, mais les spectateurs sont toujours les bienvenus. 2 000 mètres de corde sur une basilique, ça ne se voit pas tous les jours."
 
 msgid "you"
 msgstr "vous"
@@ -1261,7 +1261,7 @@ msgid "You receive this copy because you filled in the contact form on gsredan.b
 msgstr "Vous recevez cette copie parce que vous avez rempli le formulaire de contact sur gsredan.be."
 
 msgid "You would lock yourself out of the admin."
-msgstr "Vous vous excluriez de l'administration."
+msgstr "Vous vous bloqueriez vous-même l’accès à l’admin."
 
 msgid "you@example.com"
 msgstr "vous@exemple.be"
@@ -1302,3 +1302,15 @@ msgstr "Code postal"
 msgid "≈ 250 participants from across Europe"
 msgstr "≈ 250 participants venus de toute l’Europe"
 
+
+msgid "What is caving (spéléologie)?"
+msgstr "Qu’est-ce que la spéléologie ?"
+
+msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
+msgstr "La spéléologie, telle que nous la pratiquons, est avant tout un sport : cordes, technique et travail d’équipe pour progresser dans les grottes et les gouffres, avec un peu de science et de géologie en chemin. Nous l’enseignons dans notre local sous la Basilique, puis nous allons la pratiquer dans les vraies grottes des Ardennes."
+
+msgid "Where can you go caving in Belgium?"
+msgstr "Où fait-on de la spéléo en Belgique ?"
+
+msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
+msgstr "La plupart des grottes naturelles de Belgique se trouvent dans les Ardennes, le long de la bande calcaire qui va de Couvin à Liège. Chawresse, Trou d’Haquin et Trou de l’Église sont nos classiques. À Bruxelles, notre local sous la Basilique permet de s’entraîner sur corde toute l’année, et d’autres clubs équipent carrières et vieux forts (Barchon, Farciennes)."

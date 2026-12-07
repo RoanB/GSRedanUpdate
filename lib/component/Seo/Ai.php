@@ -53,9 +53,9 @@ class Seo_Ai {
 		$lines[] = 'Site-Name: GS Redan';
 		$lines[] = 'Site-URL: ' . $base_url;
 		$lines[] = 'Description: Groupe Spéléo du Redan (GS Redan), one of the largest'
-			. ' caving clubs in Belgium: rope training beneath the Koekelberg'
-			. ' Basilica in Brussels, a youth programme, camps, public openings'
-			. ' of the hall and the international Rally.';
+			. ' caving (spéléo) clubs in Belgium: rope training beneath the'
+			. ' Koekelberg Basilica in Brussels, a youth programme, camps,'
+			. ' public openings of the hall and the international Rally.';
 		$lines[] = 'Policy-URL: ' . $base_url . '/legal';
 		$lines[] = 'Sitemap: ' . $base_url . '/sitemap.xml';
 

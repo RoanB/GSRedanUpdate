@@ -959,6 +959,242 @@ The three builders are pure string builders over `Setting::get_by_name()`,
 checked with a stub harness (both rally variants) since the repo has no test
 path yet (spec 06) and no runnable DB in the work environment.
 
+## Keyword pass: spéléo + Belgium (2026-12-04)
+
+**Goal (owner request):** searches and AI questions around *speleo / spéléo*
+must land on GS Redan more easily, and "Belgium" had to appear in the
+high-signal places. The club's French name already carries the word
+(*Groupe Spéléo du Redan*) but the machine-read head elements did not use
+the *searched* forms, and no title carried the country.
+
+What changed, by surface:
+
+- **Titles** (msgids renamed, so EN base + og/twitter follow): home
+  `GS Redan, caving club in Brussels, training under the Basilica` →
+  `GS Redan, caving club in Brussels, Belgium`; about
+  `About us: GS Redan, caving in Brussels` → `… caving in Brussels,
+  Belgium`. Per-language msgstr carry the native search token: FR
+  `club de spéléo à Bruxelles, Belgique` (the exact short form *spéléo*,
+  not *spéléologie*), NL `speleoclub in Brussel, België`. The dropped
+  "training under the Basilica" phrase survives in the meta description,
+  the hero tagline and the body copy, so no brand meaning is lost from
+  the page.
+- **Hero sticker**: `Caving club · Brussels` → `Caving club · Brussels,
+  Belgium` (FR `Club de spéléo · Bruxelles, Belgique`, NL `Speleoclub ·
+  Brussel, België`) — the one keyword-bearing element in the H1's
+  neighbourhood, now with the country visible above the fold.
+- **Meta descriptions** (msgids + FR msgstr): EN msgid became `… largest
+  caving (spéléo) clubs: …` (both the og/`Join us!` variant and the
+  JSON-LD one), so the EN page itself carries the token Belgian EN
+  searchers actually type; FR msgstr `spéléologie` → `spéléo` and
+  `grands` → `plus grands` (matching the English claim "largest").
+  NL msgstr already said `speleoclubs van België` — untouched.
+- **JSON-LD (index.twig)**: `alternateName` became an array (`GS Redan`,
+  `club de spéléo à Bruxelles`, `speleoclub in Brussel`,
+  `caving club in Brussels`) and a `keywords` property was added with
+  every variant: `spéléo, spéléologie, speleo, speleology, caving,
+  speleologie, speleoclub, club de spéléo, spéléo Bruxelles, spéléo
+  Belgique, speleoclub België, caving Belgium, spéléo Brussel` — the
+  ASCII `speleo` form is included on purpose (accent-insensitive
+  matching is not guaranteed for every engine). The `name`
+  (`Groupe Spéléo du Redan`) and `sport: Speleology` were already there.
+- **ai.txt** (`Seo_Ai`): `Description:` gained the parenthetical
+  `caving (spéléo) clubs` — the one line an AI indexer reads as the
+  site's identity.
+- **llms.txt** (`Seo_Llm`): a terminology sentence after the intro
+  quote: *Caving is also known as spéléo or spéléologie (French),
+  speleologie (Dutch) and speleology (English): GS Redan is a club de
+  spéléo / speleoclub in Brussels, Belgium.* This is what lets an
+  assistant match a "spéléo België / spéléo Belgique" question to the
+  club without guessing synonyms.
+
+Deliberately **not** done: no keyword stuffing into visible prose (the
+body paragraphs keep *spéléologie* / *speleoclub* — natural variety is
+stronger than repetition), no `<meta name="keywords">` (ignored by
+Google since 2009), no change to the sitemap/robots (already correct),
+and no new msgid than the five renamed. Procedure identical to the
+2026-10-20/21 passes: rename the msgid line in place in all three
+`.po` files so the msgstr stays attached, `msgfmt --check` passes
+(431/431 translated in fr/nl, 0 in en, no duplicates), and
+`tmp/twig/` + `tmp/languages/` were cleared (network-mount mtime caveat).
+
+Off-site follow-ups the club still owns (not code): keep the Google
+Business Profile listing in sync, and get club-directory / federation
+(UBS, VVS, CAB) pages to link to gsredan.be with *club de spéléo* /
+*speleoclub* anchor text — for a niche term like *spéléo Bruxelles*,
+those links move ranking more than any on-page tweak.
+
+## SERP study and the spéléologie pass (2026-12-04)
+
+**Owner request:** be findable for *speleologie* as well; check Google
+and Bing results for the term and copy what the outranking sites do.
+
+**Findings (live SERPs for "spéléologie Belgique club", "spéléo
+Bruxelles club", "speleoclub België Brussel", "gsredan.be"):**
+
+- gsredan.be does **not appear** for any of the keyword queries. The
+  only third-party presence found is the UBS news post about the
+  Koekelberg openings (speleoubs.be) and the UBS directory itself:
+  the club profile exists (*Groupe Spéléo du Redan (124), Parvis de la
+  basilique, 1083 Bruxelles*) and the **Lieux de pratique** page lists
+  *Basilique de Koekelberg — Contact : Groupe Spéléo du Redan*, so the
+  venue→club entity link is already in place.
+- What outranks us and why:
+  1. **Federation/directory hubs** — speleoubs.be (club profiles with
+     disciplines, history, addresses), sport.brussels (the Brussels
+     sports directory: a *Caving* discipline page + per-club pages),
+     speleovvs.be (NL), cwepss.org's partner list. These are the pages
+     Google prefers for the city/country terms — **GS Redan is missing
+     from sport.brussels entirely** (its Basilica facility IS listed;
+     Equipe Spéléo de Bruxelles and three other clubs are listed as
+     clubs) and from cwepss's club links (that page explicitly invites
+     clubs to mail their URL).
+  2. **Topical prose depth** — gsc-asbl.be ranks with a dedicated
+     *Connaître la spéléologie* explainer (what it is, sport vs
+     science, cave geography of Belgium); stalacs.be and spekul.be
+     carry decade-spanning history/activity pages. The word
+     *spéléologie* sits in their headings and body copy by the
+     paragraph; on gsredan.be it appeared almost only inside the club's
+     name.
+  3. **The definitional long tail** — "qu'est-ce que la spéléologie",
+     "où faire de la spéléo en Belgique" are answered by the
+     outranking pages, not by us.
+- Google's index still carries the pre-2026-12-04 strings (homepage
+  cache dated 2012), so the keyword pass above will not show in SERPs
+  until reindexed (Search Console: request indexing of `/`, `/fr`,
+  `/nl`, `/en` and `/about` after deploy).
+
+**What was done in code in response:**
+
+- **Two new FAQ items** on `/about` (reordered: definitional first, ids
+  renumbered faq1…faq6 — nothing links to the old #faq3/#faq5 anchors,
+  grep-verified): *What is caving (spéléologie)?* — definition with the
+  full term family (spéléologie / speleologie / speleology), sport +
+  science framing, the hall as where it is taught — and *Where can you
+  go caving in Belgium?* — the Ardennes' limestone band from Couvin to
+  Liège, the classics named (Han-sur-Lesse, Hotton, Remouchamps), the
+  Basilica hall for year-round rope training, other clubs' quarries
+  and forts (Barchon, Farciennes). Facts cross-checked against
+  gsc-asbl.be's explainer and the UBS lieux-de-pratique list. The four
+  existing questions kept their copy; only faq4/faq6 got renumbered.
+
+- **FAQPage JSON-LD** added to `about.twig`'s `page_head`, mirroring
+  every visible Q&A through the same `{% trans %}` strings (one catalog
+  entry per text, language follows the page render — the same pattern
+  as the homepage JSON-LD). No straight quotes inside the strings, so
+  Twig's html escaping cannot break the JSON (the ’ it leaves alone).
+- **po**: four new msgids appended to all three catalogs by hand
+  (fr/nl written, en empty); `msgfmt --check` passes 435/435/0. No
+  `i18n:generate` run, so no blanking risk; `tmp/twig` +
+  `tmp/languages` cleared.
+- **Owner feedback, same day (2026-12-04):** the two new answers were
+  reworded. The definition now leads with the sport ("above all a
+  sport: moving through caves and potholes with ropes, technique and
+  teamwork, helmet on… then take it to the real caves of the
+  Ardennes")
+  instead of the sport-science duality, and the Belgium answer names
+  the club's actual sportive classics — **Chawresse, Trou d’Haquin,
+  Trou de l’Église** (plus Han-sur-Lesse, Remouchamps kept) instead of
+  the former Hotton-led list. Both msgids renamed by hand in the three
+  catalogs (msgstr attached, fr/nl re-voiced); `msgfmt --check` still
+  435/435/0; caches cleared again.
+- **Owner refinement, same day:** the definition now mirrors the
+  owner's own phrasing: "Caving … the way we practice it, is above all
+  a sport, with a bit of science and geology on the side". Same rename
+  procedure (msgid in place, all three catalogs), checks unchanged.
+- **Same day, follow-up:** "Wallonia" replaced by "the Ardennes" in
+  both FAQ answers (EN msgid renamed in the three catalogs, fr
+  "dans les Ardennes" / "des Ardennes", nl "de Ardennen"), and the
+  spec quotes above amended to the final wording. No Wallonia
+  reference is left in the two answers (grep-verified).
+- **Same day, fluency pass (owner: "reformat the FAQ with more fluent
+  text"):** four answers re-voiced — the definition now opens with
+  "The way we practice it, caving … is above all a sport: ropes,
+  technique and teamwork … with a bit of science and geology along
+  the way" (the term-family parenthetical stays for the keyword
+  value); "try caving" adds that odd Mondays are open too but
+  self-led; SRT says "moving up and down" instead of "moving along";
+  and the Belgium answer dropped Han-sur-Lesse and Remouchamps
+  (owner call) and folds the classics into a sentence ("Chawresse,
+  Trou d'Haquin and Trou de l'Église are our classics") instead of a
+  colon list. The beginners and Rally answers were already fluent and
+  stayed. Same rename procedure, checks unchanged (435/435/0),
+  caches cleared.
+- **Same day, tone pass (owner: "make the FAQ more Flemish, and less
+  cringe in all languages"):** three msgids reworded — the definition
+  lost the dictionary-style gloss ("in French … in Dutch … in
+  English") for a bare "(spéléologie, speleologie, speleology)" and
+  the helmet clause; SRT's "the core of our trainings" became "the
+  core of our training, especially for young cavers"; the Rally
+  answer dropped the "Honestly:" tic for "…is not something you see
+  every day". The NL answers were re-voiced Flemish: "om door grotten
+  en schachten te geraken", "en daarna gaan we samen de echte
+  grotten van de Ardennen in", "kom gerust eens langs op een
+  dinsdagavond", "dan train je op eigen houtje", "2.000 meter touw op
+  een basiliek maak je niet vaak mee". FR kept its existing voice
+  (only the three reworded answers changed). One script bug during
+  the rename wrote three bare fr msgstr lines without the
+  `msgstr "` wrapper (caught by `msgfmt --check`, repaired the same
+  session; final state passes 435/435/0).
+
+**2026-12-04, whole-site fluency pass (owner: "improve fluency, make
+the Dutch fluent Flemish, only touch the po files").** 35 msgstr
+re-voiced by hand (13 fr, 22 nl), **no msgid changed** — the EN
+source strings and every template stay untouched, so the next
+`i18n:generate` run cannot blank anything. Both catalogs still pass
+`msgfmt --check` 435/435/0; `tmp/twig` + `tmp/languages` cleared.
+
+- **FR (13):** grammar and calques fixed — the openings warning lost
+  its dangling "nous garantissant une assurance" ("c'est elle qui
+  garantit votre assurance"); the footer tagline lost its double
+  "situé" ("Club de spéléologie à Bruxelles, avec un local
+  d'entraînement sous la Basilique"); "l'un des grands clubs" →
+  "l'un des plus grands" (both body paragraphs, matching the meta
+  descriptions and the EN claim); the youth paragraphs drop their
+  "jeunes… Les jeunes" echo ("Ceux qui maîtrisent…"); the 500 page
+  reads "le serveur a eu un pépin"; "Toggle navigation" (aria) is
+  "Ouvrir ou fermer la navigation", not the calque "Basculer";
+  "décompte jusqu'à cette date et heure"; the admin hints lost their
+  telegraphic style ("Sert aussi de login…", "…pour envoyer un lien
+  par mail", "Vous vous bloqueriez vous-même l'accès à l'admin").
+  The deliberate *rope* borrowing in the rally text stays (2026-10-20
+  decision) — only the sentence around it was smoothed.
+- **NL (22):** Netherlands forms → Flemish ("Je kunt" → "Je kan",
+  "Alleen raadplegen" → "Enkel raadplegen", "staat uit" → "staat af",
+  "Ga met je muis over" → "Houd je muis boven"); calques re-voiced
+  ("op de loop gegaan" → "er vandoor gegaan", "te goeder trouw
+  gegeven" → "zo goed mogelijk meegegeven", "Hou je vast" → "Hou je
+  maar vast", "we beloven het" → "echt waar", "Er is nog tijd" →
+  "Geen nood"); natural collocations restored ("een kijkje komen
+  nemen" twice, "kom gerust een keertje meedoen", "voor je omhoog
+  gaat", "op eigen houtje" — making the odd-Monday wording
+  consistent with the FAQ). Deliberately left: the established
+  borrowings (save the date, login, mail, footer, masthead, ICS,
+  CalDAV — the 2026-10-20 rule), the "Home" nav label (consistent
+  with the navbar's own design), proper-noun strings, and
+  button/label strings that were already idiomatic.
+
+**Deliberately not done:** no new page clone of gsc's explainer (the
+FAQ covers the definitional queries without a thin page), no keyword
+insertion into the creative H2s (brand voice stays), no H1 change (the
+hero h1 "GS Redan" + sticker + tagline already read as a keyword unit;
+breaking the design's typographic h1 for SEO copy was declined).
+
+**The off-site to-do list that follows from the SERP study (owner, in
+order of expected impact):**
+
+1. **sport.brussels club listing** — the highest-value gap: the
+   directory ranks for the exact Brussels queries, lists caving as a
+   discipline, and already lists our venue. Register via the
+   "Management tool" on sport.brussels.
+2. **UBS profile completeness** — verify the club-124 profile on
+   speleoubs.be carries the gsredan.be URL and the rally/training info
+   (some club profiles link Site web + Facebook).
+3. **CWEPSS partner list** — mail them the URL (their page invites it).
+4. **Search Console re-indexing** after deploy (see above).
+5. Optional: a Wikidata item for the club (ASBL number 0474.156.883)
+   feeds knowledge panels and AI grounding.
+
 ## Rendering flow
 
 **Superseded 2026-10-19:** the public pages render straight from templates —

@@ -87,6 +87,9 @@ class Seo_Llm {
 			. ' clubs in Belgium, based in Brussels. Its training hall lies in'
 			. ' the basement of the Koekelberg Basilica.';
 		$lines[] = '';
+		$lines[] = 'Caving is also known as spéléo or spéléologie (French), speleologie'
+			. ' (Dutch) and speleology (English): GS Redan is a club de spéléo'
+			. ' / speleoclub in Brussels, Belgium.';
 
 		// prose follows the rally_enabled setting: with the rally off the
 		// site carries no rally traces at all (spec/02), and neither may

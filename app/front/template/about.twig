@@ -1,13 +1,13 @@
 {% extends "_default/layout.public.twig" %}
 
-{% block page_title %}{% trans 'About us: GS Redan, caving in Brussels' %}{% endblock page_title %}
+{% block page_title %}{% trans 'About us: GS Redan, caving in Brussels, Belgium' %}{% endblock page_title %}
 {% block page_description %}{% trans 'Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer.' %}{% endblock page_description %}
 
 {% block page_head %}
 	<link rel="canonical" href="https://www.gsredan.be/about/">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="GS Redan">
-	<meta property="og:title" content="{% trans 'About us: GS Redan, caving in Brussels' %}">
+	<meta property="og:title" content="{% trans 'About us: GS Redan, caving in Brussels, Belgium' %}">
 	<meta property="og:description"
 		content="{% trans 'Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer.' %}">
 	<meta property="og:image" content="https://www.gsredan.be/salle.webp?v=20261203">
@@ -16,10 +16,69 @@
 	<meta property="og:locale:alternate" content="nl_BE">
 	<meta property="og:locale:alternate" content="en_GB">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="{% trans 'About us: GS Redan, caving in Brussels' %}">
+	<meta name="twitter:title" content="{% trans 'About us: GS Redan, caving in Brussels, Belgium' %}">
 	<meta name="twitter:description"
 		content="{% trans 'Meet Groupe Spéléo du Redan: the club, the hall beneath the Basilica, Tuesday trainings, the youth programme, camps, and every practical answer.' %}">
 	<meta name="twitter:image" content="https://www.gsredan.be/salle.webp?v=20261203">
+	{# FAQPage structured data: every question/answer pair is the exact trans
+	   string the visible accordion renders, so the JSON matches the page in
+	   every language. #}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "{% trans 'What is caving (spéléologie)?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes.' %}"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "{% trans 'Do I need experience to join the club?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'No, beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica.' %}"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "{% trans 'I’m not a member: how can I try caving?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays the hall is open too, but training is self-led: everyone progresses at their own pace, and we don’t provide assistance.' %}"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "{% trans 'What is SRT?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'Single Rope Technique: moving up and down a single rope with ascenders and a descender. It is the foundation of vertical caving and the core of our training, especially for young cavers.' %}"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "{% trans 'Where can you go caving in Belgium?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes).' %}"
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "{% trans 'Can I watch the Rally without descending?' %}",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "{% trans 'Yes! The Rally is for experienced cavers, but spectators are always welcome. 2,000 metres of rope on a basilica is not something you see every day.' %}"
+				}
+			}
+		]
+	}
+	</script>
 {% endblock page_head %}
 
 {% block body_page %}about{% endblock body_page %}
@@ -223,37 +282,55 @@
 							<div class="accordion-item reveal">
 								<h3 class="accordion-header">
 									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-										data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">{% trans 'Do I need experience to join the club?' %}</button>
+										data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">{% trans 'What is caving (spéléologie)?' %}</button>
 								</h3>
 								<div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+									<div class="accordion-body">{% trans 'As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes.' %}</div>
+								</div>
+							</div>
+							<div class="accordion-item reveal">
+								<h3 class="accordion-header">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">{% trans 'Do I need experience to join the club?' %}</button>
+								</h3>
+								<div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
 									<div class="accordion-body">{% trans 'No, beginners are welcome. Tuesday training exists exactly for that: learning knots, technique and caution, in the hall under the Basilica.' %}</div>
 								</div>
 							</div>
 							<div class="accordion-item reveal">
 								<h3 class="accordion-header">
 									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-										data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">{% trans 'I’m not a member: how can I try caving?' %}</button>
-								</h3>
-								<div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-									<div class="accordion-body">{% trans 'Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led: everyone progresses at their own pace, we don’t provide assistance.' %}</div>
-								</div>
-							</div>
-							<div class="accordion-item reveal">
-								<h3 class="accordion-header">
-									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-										data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">{% trans 'What is SRT?' %}</button>
+										data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">{% trans 'I’m not a member: how can I try caving?' %}</button>
 								</h3>
 								<div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-									<div class="accordion-body">{% trans 'Single Rope Technique: moving along a single rope with ascenders and a descender. It’s the foundation of vertical caving and the core of our trainings, especially for the youth.' %}</div>
+									<div class="accordion-body">{% trans 'Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays the hall is open too, but training is self-led: everyone progresses at their own pace, and we don’t provide assistance.' %}</div>
 								</div>
 							</div>
 							<div class="accordion-item reveal">
 								<h3 class="accordion-header">
 									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-										data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">{% trans 'Can I watch the Rally without descending?' %}</button>
+										data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">{% trans 'What is SRT?' %}</button>
+								</h3>
+								<div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+									<div class="accordion-body">{% trans 'Single Rope Technique: moving up and down a single rope with ascenders and a descender. It is the foundation of vertical caving and the core of our training, especially for young cavers.' %}</div>
+								</div>
+							</div>
+							<div class="accordion-item reveal">
+								<h3 class="accordion-header">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">{% trans 'Where can you go caving in Belgium?' %}</button>
 								</h3>
 								<div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-									<div class="accordion-body">{% trans 'Yes! The Rally is for experienced cavers, but spectators are very welcome. Honestly: 2,000 metres of rope on a basilica is worth the trip.' %}</div>
+									<div class="accordion-body">{% trans 'Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes).' %}</div>
+								</div>
+							</div>
+							<div class="accordion-item reveal">
+								<h3 class="accordion-header">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+										data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">{% trans 'Can I watch the Rally without descending?' %}</button>
+								</h3>
+								<div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+									<div class="accordion-body">{% trans 'Yes! The Rally is for experienced cavers, but spectators are always welcome. 2,000 metres of rope on a basilica is not something you see every day.' %}</div>
 								</div>
 							</div>
 						</div>

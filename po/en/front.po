@@ -57,7 +57,7 @@ msgstr ""
 msgid "About us"
 msgstr ""
 
-msgid "About us: GS Redan, caving in Brussels"
+msgid "About us: GS Redan, caving in Brussels, Belgium"
 msgstr ""
 
 msgid "Abseil into the page"
@@ -201,7 +201,7 @@ msgstr ""
 msgid "Caving club located in Brussels, with a training facility underneath the Basilica."
 msgstr ""
 
-msgid "Caving club · Brussels"
+msgid "Caving club · Brussels, Belgium"
 msgstr ""
 
 msgid "caving lessons for youth, during the school year"
@@ -273,7 +273,7 @@ msgstr ""
 msgid "Contact form"
 msgstr ""
 
-msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays, training is self-led: everyone progresses at their own pace, we don’t provide assistance."
+msgid "Contact us through the form and come over on a Tuesday evening: you’ll discover the hall and the basics with us. On odd Mondays the hall is open too, but training is self-led: everyone progresses at their own pace, and we don’t provide assistance."
 msgstr ""
 
 msgid "Contains the shared password. Only send to trusted people."
@@ -495,13 +495,13 @@ msgstr ""
 msgid "GS Redan on Instagram"
 msgstr ""
 
-msgid "GS Redan, caving club in Brussels, training under the Basilica"
+msgid "GS Redan, caving club in Brussels, Belgium"
 msgstr ""
 
-msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
+msgid "GS Redan, one of Belgium’s largest caving (spéléo) clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally."
 msgstr ""
 
-msgid "GS Redan, one of Belgium’s largest caving clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally. Join us!"
+msgid "GS Redan, one of Belgium’s largest caving (spéléo) clubs: training beneath the Koekelberg Basilica, a youth programme, camps and the famous Rally. Join us!"
 msgstr ""
 
 msgid "GS Redan: reset your password"
@@ -963,7 +963,7 @@ msgstr ""
 msgid "Shown on members page and exported to calendars."
 msgstr ""
 
-msgid "Single Rope Technique: moving along a single rope with ascenders and a descender. It’s the foundation of vertical caving and the core of our trainings, especially for the youth."
+msgid "Single Rope Technique: moving up and down a single rope with ascenders and a descender. It is the foundation of vertical caving and the core of our training, especially for young cavers."
 msgstr ""
 
 msgid "Site"
@@ -1242,7 +1242,7 @@ msgstr ""
 msgid "Wrong password, try again."
 msgstr ""
 
-msgid "Yes! The Rally is for experienced cavers, but spectators are very welcome. Honestly: 2,000 metres of rope on a basilica is worth the trip."
+msgid "Yes! The Rally is for experienced cavers, but spectators are always welcome. 2,000 metres of rope on a basilica is not something you see every day."
 msgstr ""
 
 msgid "you"
@@ -1302,3 +1302,15 @@ msgstr ""
 msgid "≈ 250 participants from across Europe"
 msgstr ""
 
+
+msgid "What is caving (spéléologie)?"
+msgstr ""
+
+msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
+msgstr ""
+
+msgid "Where can you go caving in Belgium?"
+msgstr ""
+
+msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
+msgstr ""
