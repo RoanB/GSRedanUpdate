@@ -5,8 +5,9 @@ declare(strict_types=1);
 /**
  * Admin Settings
  *
- * Edits the key/value settings (contact info, socials, masthead title,
- * download password). `blank` is a convenience flag so the template only
+ * Edits the key/value settings (contact info, socials, masthead title).
+ * The shared members password moved to the calendar settings screen
+ * (/admin/calendar/settings), next to the access link it feeds. `blank` is a convenience flag so the template only
  * renders a password field when one was submitted (the stored hash must
  * never leak back into the form).
  *
@@ -50,15 +51,6 @@ class Settings extends Base {
 			\Setting::set_value('rally_enabled', isset($_POST['rally_enabled']) ? '1' : '0');
 			\Setting::set_value('rally_start_date', self::normalize_rally_datetime($_POST['rally_start_date']));
 			\Setting::set_value('rally_end_date', self::normalize_rally_datetime($_POST['rally_end_date']));
-
-			if (isset($_POST['download_password']) && $_POST['download_password'] !== '') {
-				$download_password = (string)$_POST['download_password'];
-				\Setting::set_value('download_password_hash', password_hash($download_password, PASSWORD_DEFAULT));
-				// Plaintext mirror for the admin share links (spec/07):
-				// the bcrypt hash cannot be read back, but the share URL
-				// embeds the password to skip the gate.
-				\Setting::set_value('download_password', $download_password);
-			}
 
 			$this->redirect_with_message('/admin/settings', 'saved');
 		}

@@ -1,28 +1,34 @@
 /**
  * theme.js
  *
- * Colour theme switch for every area of the site (public, admin, members,
- * login). Shared by all four layouts because the choice must follow the
- * visitor across them: it is stored once in localStorage under
- * "gsredan-theme" as one of "auto", "light" or "dark" (default "auto"),
- * and "auto" follows the operating system's prefers-color-scheme live.
+ * Colour theme switch for every area of the site (public, admin, members).
+ * Shared by the layouts because the choice must follow the visitor across
+ * them: it is stored once in localStorage under "gsredan-theme" as one of
+ * "auto", "light" or "dark" (default "auto"), and "auto" follows the
+ * operating system's prefers-color-scheme live.
  *
  * The theme itself is applied before first paint by a small inline script
  * in every layout <head>: it sets data-bs-theme on <html> (the attribute
  * Bootstrap 5.3 and Tabler 1.4 both theme from). This file only adds the
- * bottom-right toggle that changes the stored choice.
+ * small footer control that changes the stored choice.
  *
- * The toggle markup and its styles are injected here rather than living in
- * the layouts and stylesheets: the widget is useless without JavaScript
- * anyway (no-JS visitors keep the default auto theme from the head script),
- * and one copy here serves the two design systems at once — the custom
- * public design (styles.css, inlined) and the Tabler chrome (base.css) —
- * without a second stylesheet to keep in sync.
+ * The control mounts into a placeholder each layout renders inside its
+ * footer ("<span data-theme-mount>"): the layout decides where the switcher
+ * sits, theme.js only fills it. Without the placeholder (error pages, a
+ * hidden footer) no control is rendered and the theme stays on
+ * auto, which is the default anyway. The markup and its styles are injected
+ * here rather than living in the layouts and stylesheets: the control is
+ * useless without JavaScript anyway (no-JS visitors keep the default auto
+ * theme from the head script), and one copy here serves the two design
+ * systems at once — the custom public design (styles.css, inlined) and the
+ * Tabler chrome (base.css) — without a second stylesheet to keep in sync.
  *
- * The visible labels cannot be hardcoded: the i18n extractor does not scan
- * JS files, so every layout renders them onto <html> as data-theme-*
- * attributes ({% trans %} in the twig) and they are read back here, English
- * fallbacks included for a missing attribute.
+ * The control is icon-only and deliberately quiet: three small muted icons
+ * in the page footer, the active one at full opacity. Its labels cannot be
+ * hardcoded: the i18n extractor does not scan JS files, so every layout
+ * renders them onto <html> as data-theme-* attributes ({% trans %} in the
+ * twig) and they are read back here for the tooltips and the group label,
+ * English fallbacks included for a missing attribute.
  *
  * @author Roan Buysse <roan@buysse.io>
  */
@@ -138,7 +144,7 @@
 	/**
 	 * Inline SVG icon for a toggle option
 	 *
-	 * Tabler-style 24x24 stroke icons, drawn inline so the widget stays
+	 * Tabler-style 24x24 stroke icons, drawn inline so the control stays
 	 * self-contained (no icon font, no sprite).
 	 *
 	 * @param string name
@@ -147,40 +153,48 @@
 	function icon(name) {
 		if (name === 'light') {
 			// Sun: disc plus eight rays.
-			return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M12 3l0 2"/><path d="M12 19l0 2"/><path d="M3 12l2 0"/><path d="M19 12l2 0"/><path d="M5.6 5.6l1.4 1.4"/><path d="M17 17l1.4 1.4"/><path d="M5.6 18.4l1.4 -1.4"/><path d="M17 7l1.4 -1.4"/></svg>';
+			return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M12 3l0 2"/><path d="M12 19l0 2"/><path d="M3 12l2 0"/><path d="M19 12l2 0"/><path d="M5.6 5.6l1.4 1.4"/><path d="M17 17l1.4 1.4"/><path d="M5.6 18.4l1.4 -1.4"/><path d="M17 7l1.4 -1.4"/></svg>';
 		}
 
 		if (name === 'dark') {
 			// Moon.
-			return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>';
+			return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>';
 		}
 
 		// Auto: contrast circle, one half filled.
-		return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke-width="0"/></svg>';
+		return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke-width="0"/></svg>';
 	}
 
 	/**
-	 * Widget stylesheet
+	 * Control stylesheet
 	 *
-	 * Self-contained palette (brown pill, yellow active) that reads as part
-	 * of both design systems without importing either one's tokens.
+	 * Inherits the footer's colour and size and only varies opacity, so it
+	 * reads as part of whatever design system renders the footer instead of
+	 * importing either one's tokens.
 	 *
 	 * @return string
 	 */
 	function css() {
-		return '.theme-toggle{position:fixed;right:1rem;bottom:1rem;z-index:1080;display:inline-flex;gap:.15rem;padding:.25rem;background:rgba(46,32,25,.92);border-radius:999px;box-shadow:0 .25rem .75rem rgba(0,0,0,.35);backdrop-filter:blur(4px)}'
-			+ '.theme-toggle button{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .65rem;border:0;background:transparent;color:rgba(255,249,239,.75);border-radius:999px;cursor:pointer;font:inherit;font-size:.78rem;font-weight:800;line-height:1}'
-			+ '.theme-toggle button:hover{color:#fff}'
-			+ '.theme-toggle button[aria-pressed="true"]{background:#FFC233;color:#3E2B21}'
-			+ '.theme-toggle button:focus-visible{outline:2px solid #FFC233;outline-offset:1px}'
-			+ '@media (max-width:420px){.theme-toggle button span{display:none}.theme-toggle button{padding:.45rem .55rem}}'
+		return '.theme-toggle{display:inline-flex;align-items:center;gap:.1rem}'
+			+ '.theme-toggle button{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;padding:0;border:0;background:transparent;color:inherit;opacity:.4;border-radius:.25rem;cursor:pointer}'
+			+ '.theme-toggle button:hover{opacity:.7}'
+			+ '.theme-toggle button[aria-pressed="true"]{opacity:1}'
+			+ '.theme-toggle button:focus-visible{outline:2px solid currentColor;outline-offset:1px}'
 			+ '@media (prefers-reduced-motion: reduce){.theme-toggle *{transition:none}}';
 	}
 
 	/**
-	 * Build and wire the toggle
+	 * Build and wire the control into the layout's footer placeholder
 	 */
 	function build_toggle() {
+		var mount = document.querySelector('[data-theme-mount]');
+
+		// No placeholder, no control: the theme stays on auto, which the
+		// head script applied before first paint anyway.
+		if (mount === null) {
+			return;
+		}
+
 		var style = document.createElement('style');
 		style.textContent = css();
 		document.head.appendChild(style);
@@ -207,8 +221,9 @@
 			button.setAttribute('role', 'radio');
 			button.setAttribute('aria-pressed', active ? 'true' : 'false');
 			button.setAttribute('aria-checked', active ? 'true' : 'false');
+			button.setAttribute('aria-label', option_label);
 			button.setAttribute('title', option_label);
-			button.innerHTML = icon(option.name) + '<span>' + option_label + '</span>';
+			button.innerHTML = icon(option.name);
 
 			button.addEventListener('click', function () {
 				choice = option.choice;
@@ -225,7 +240,7 @@
 			group.appendChild(button);
 		});
 
-		document.body.appendChild(group);
+		mount.appendChild(group);
 
 		// Auto follows the OS theme live: a flip while the choice is auto
 		// re-applies without a click.

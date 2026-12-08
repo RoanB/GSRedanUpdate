@@ -117,6 +117,30 @@ normalised by `handler.php` and the router strips trailing slashes, so both
 work. `Module\Legal` deliberately shadows nothing: there is no `/legal` media
 or admin path.
 
+**2026-12-07 — why `/en` 301s to `/en/` in production.** The application
+never redirects: `/en`, `/fr` and `/nl` all answer 200 directly under
+`php -S`. The redirect on www.gsredan.be is **Apache `mod_dir`
+(`DirectorySlash On`, the default)**: a request mapping to a *physical
+directory* without a trailing slash gets a stock 301 before the
+`.htaccess` rewrite can hand the URL to `handler.php`. Proof: every
+physical docroot directory 301s the same way (`/app`, `/lib`, `/config`,
+`/po`, `/store`, `/tmp`, and `/en`, `/nl`), while `/fr` answers 200 —
+so the production FTP copy contains stray `en/` and `nl/` **directories
+that are not in this repository** (stale leftovers of an earlier
+deployment or a manual upload; nothing in git history). `DirectorySlash`
+preserves the query string, so the redirect even survived cache-busting
+probes. Impact is cosmetic (one extra cached 301 hop; `/en/` then serves
+the app, and the home canonical points at `https://www.gsredan.be/`
+regardless) plus the fr/en/nl inconsistency. Fix: delete the two stray
+directories on the server (FTP/file manager — they are unreachable over
+HTTP because everything rewrites to `handler.php`, but check their
+content first). Deliberately **not** fixed with `DirectorySlash Off` in
+`.htaccess`: that would change behaviour for every physical directory
+and interacts badly with the static `/documentation/` passthrough rule.
+**Resolved the same day:** the stray directories were deleted on the
+production server (user action, FTP); verified afterwards — `/en`,
+`/nl` and `/fr` all answer 200 directly on www.gsredan.be.
+
 `event/Module.php` no longer builds `nav_items` from the blocks (the navbar
 is part of `layout.public.twig`); it keeps assigning `settings` and the
 masthead image, because the admin block preview still renders the `_block`
@@ -315,6 +339,26 @@ right-hand value-card, as the paragraph under "The routes start on
 Friday and end on Sunday." — the left column keeps only the short
 "Still provisional" info line, so the card's empty space carries the
 why instead of duplicating it next to the title.
+
+**2026-12-07 — JSON-LD offers + performer.** The Event schema on rallye.twig
+grew the two fields the validators flagged as missing:
+
+- `performer`: the club as `SportsOrganization` (same entity as
+  `organizer` — the routes are rigged and guided by the club itself, so
+  naming anything else would be wrong).
+- `offers`: an `Offer` with only the page `url`. **No `price` yet** — the
+  price is not decided and the registration is not open (the page copy
+  says so), and inventing `price: 0` would present a free event that is
+  not (yet) one. Google keeps the page eligible for Event rich results
+  with a warning about the missing recommended price; when the price is
+  known, add `price` + `priceCurrency` (and `availability`) to the Offer
+  in the same spot — a Twig comment in the JSON-LD marks the place.
+  The Offer deliberately carries **no** `availability`: there is no
+  schema.org value for "not yet on sale" and `InStock` would contradict
+  the registration-not-open copy.
+- Verified by rendering `/rallye` and `json.loads`-ing the emitted
+  block: `performer` and `offers` are in, the document parses (a Twig
+  comment inside JSON-LD is server-side and leaves only whitespace).
 
 ## Rally teaser + Reserve: two cards side by side (2026-10-19)
 
@@ -1174,6 +1218,72 @@ source strings and every template stay untouched, so the next
   with the navbar's own design), proper-noun strings, and
   button/label strings that were already idiomatic.
 
+## Self-referencing canonicals and og:url (2026-12-07)
+
+**Found while answering "is the trailing slash in the canonical an
+issue?" — three findings, one real bug.** The four public templates
+hardcoded one unprefixed canonical/og:url each (`/`, `/about/`,
+`/rallye/`, `/legal/`). Consequences:
+
+1. The root slash on the homepage canonical is correct and stays
+   (the root's canonical form is conventionally `…/`).
+2. Subpage slash: the canonicals said `/about/` while the sitemap
+   publishes `/about` (`Seo_Sitemap::get_page_url()` rtrims it) and
+   handler.php normalizes both in place, so both serve 200. Minor
+   inconsistency, now aligned (subpages canonicalize without the
+   slash, the root keeps its — exactly Seo_Sitemap's URL shapes).
+3. The real bug: the hardcoded unprefixed canonical was emitted by
+   **every language variant** — `/fr/about`, `/nl/about`, `/en/about`
+   and `/about` all claimed to be duplicates of the unprefixed page.
+   That contradicts the sitemap, which publishes those URLs as
+   distinct language variants tied together with hreflang (Google:
+   a conflicting canonical usually wins over hreflang and the
+   alternates get dropped). Net risk: the NL/EN pages never get
+   indexed as separate documents, silently nullifying the NL/EN
+   title/keyword work of 2026-12-04.
+
+**Decision — canonical (and og:url) are now self-referencing per
+request:**
+
+- Every page template sets `canonical_page` at its top level (its
+  path with no slashes; `''` on the homepage): index `''`, about
+  `about`, rallye `rallye`, legal `legal`. Twig executes top-level
+  `set` in an extending template before the parent's blocks run, so
+  the value reaches `page_head`.
+- The layout computes `canonical_url` right before
+  `{% block page_head %}` from `REQUEST_URI` (query string split
+  off, like the existing `request_segments` code): the first segment
+  is a language prefix iff it is in the `languages` list, and the
+  result is `https://www.gsredan.be/` + [`prefix/`] + [page] — with
+  the two root forms special-cased by construction (unprefixed home
+  → `https://www.gsredan.be/`, prefixed home → `…/fr` etc.).
+  `og:url` prints the same value; `canonical_url` is also what keeps
+  og:url and canonical from ever drifting apart.
+- The unprefixed page canonicalizes to itself (crawler sees the
+  default session language, French — the sitemap's x-default target),
+  prefixed pages canonicalize to themselves: every sitemap URL now
+  has its own canonical, so hreflang is no longer contradicted.
+- `languages` is guarded with `is defined` (the error pages render
+  this head and their handler assigns no language list — without the
+  guard every 404 would fatal), and `canonical_page` is checked with
+  `is defined` (error templates set none) — consistent with the
+  codebase's defensive reads.
+- Verified with a standalone Twig harness (`/tmp/opencode/
+  twig_canonical_test.php` — ArrayLoader + stub trans tag/filter,
+  no database): eight URL shapes (`/`, `/fr`, `/nl/`, `/about/`,
+  `/nl/about`, `/en/about?page=2` — query correctly ignored —
+  `/fr/rallye/`, `/legal`) all produce the intended canonical and
+  og:url, and error404.twig renders with zero canonical tags and no
+  exception. The harness stubs `{% trans %}` and `|trans`, which is
+  why it can run without the skeleton i18n extension.
+
+Deliberately unchanged: the hardcoded absolute base
+(`https://www.gsredan.be`) in the head bits (the templates' existing
+pattern, and production is the only host crawlers see), the JSON-LD
+`url` (it identifies the organisation's homepage, not the page), and
+the sitemap (it was already correct — the tags moved to it, not the
+reverse). tmp caches cleared after deploy.
+
 **Deliberately not done:** no new page clone of gsc's explainer (the
 FAQ covers the definitional queries without a thin page), no keyword
 insertion into the creative H2s (brand voice stays), no H1 change (the
@@ -1980,7 +2090,8 @@ site, inlined) and Tabler 1.4 (admin chrome) both theme from natively.
   not scan JS, so each layout renders them onto `<html>` as
   `data-theme-auto/-light/-dark/-title` attributes; theme.js reads them back
   (English fallbacks). The control is a `role="radiogroup"` of three
-  buttons with `aria-pressed`/`aria-checked`.
+  buttons with `aria-pressed`/`aria-checked`. *Amended 2026-12-07: the
+  always-visible bottom-right widget is gone — see the entry below.*
 - **Public dark palette.** The design is token-driven, so dark is a token
   swap under `[data-bs-theme="dark"]` (section 15 of `media/css/styles.css`):
   `--cream` → warm dark `#1e1712`, `--paper` → `#2a211a`, `--ink` →
@@ -2036,6 +2147,41 @@ site, inlined) and Tabler 1.4 (admin chrome) both theme from natively.
   the bright moss accent in dark (`base.css`). Cache-busters bumped again
   to `20261202b` (the `20261202a` assets had already been served as
   immutable).
+
+**Theme switch relocated into the footers (2026-12-07).** The floating
+segmented control fixed to the bottom-right of every page was too present:
+the user asked for auto-only or a discreet changer, and chose the footer.
+What changed:
+
+- The dark theme itself, the storage, the no-FOUC head script, the live
+  `prefers-color-scheme` following and the meta theme-color sync are all
+  untouched; only the widget moved and shrank.
+- theme.js no longer appends to `<body>` at a fixed position. It looks for
+  a `<span data-theme-mount>` placeholder the layout renders inside its
+  footer, and fills that. No placeholder (error pages, the pages that hide
+  the public footer) means no control at all — the theme
+  then simply stays on auto, which is the default anyway. Layouts decide
+  where the switcher sits; theme.js only fills it.
+  Amended the same day: the login layout got a footer too (see 03-admin.md),
+  so its placeholder is filled as well — every Tabler area now shows the
+  switcher in the footer.
+- The control is icon-only and deliberately quiet: three small muted
+  icons (sun / contrast circle / moon) that inherit the footer's colour
+  and only vary opacity (0.4 idle → 1.0 active, 0.7 hover). The old
+  self-contained brown-pill palette is gone; `color: inherit` makes it
+  read as part of whichever design system renders the footer (Tabler
+  chrome on admin/members, the dark public footer). The translated labels
+  moved from visible text to `title`/`aria-label` tooltips, so the
+  `data-theme-*` attributes and the four msgids stay in use.
+- Placement per layout: admin (`layout.base`) and members
+  (`layout.members`) get the placeholder as a `list-inline` item next to
+  the copyright/language line of the footer bar; the public site gets it
+  inline after "Dug, knotted and coded in Brussels." in the
+  `.footer-legal` row. `d-print-none` on the Tabler footers keeps it out
+  of print; nothing to do for the public footer (the legal row is already
+  print-free).
+- Cache-busters bumped to `20261207a` in all four layouts (the previous
+  assets were already served as immutable).
 
 Two notes for whoever re-tunes this next:
 

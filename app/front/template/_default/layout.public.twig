@@ -163,6 +163,38 @@
 	{# Page-specific head: canonical, Open Graph/Twitter, JSON-LD and the LCP
 	   hero preloads live on the page templates: they are the only things
 	   that differ between the pages, everything above is shared chrome. #}
+	{# Self-referencing canonical support. Every page template sets
+	   canonical_page (its path with no slashes, '' on the homepage), and the
+	   language prefix of the current request decides the rest: a prefixed
+	   request (/fr/about) canonicalizes to its own prefixed form, an
+	   unprefixed one to the bare form. Every URL the sitemap publishes as a
+	   language variant therefore carries its own canonical, and the
+	   sitemap's hreflang set stays consistent instead of being contradicted
+	   by one hardcoded unprefixed canonical. Subpages carry no trailing
+	   slash and the root keeps its, matching Seo_Sitemap's URL forms.
+	   languages is guarded: the error pages render this head too and their
+	   handler assigns no language list. #}
+{% set language_shorts = [] %}
+{% if languages is defined %}
+{% for language in languages %}
+	{% set language_shorts = language_shorts|merge([ language.name_short ]) %}
+{% endfor %}
+{% endif %}
+{% set canonical_segments = (env.server.REQUEST_URI|split('?')|first)|split('/') %}
+{% if canonical_segments[1] in language_shorts %}
+	{% set canonical_prefix = canonical_segments[1] %}
+{% else %}
+	{% set canonical_prefix = '' %}
+{% endif %}
+{% if canonical_prefix is not empty and canonical_page is defined and canonical_page is not empty %}
+	{% set canonical_url = 'https://www.gsredan.be/' ~ canonical_prefix ~ '/' ~ canonical_page %}
+{% elseif canonical_prefix is not empty %}
+	{% set canonical_url = 'https://www.gsredan.be/' ~ canonical_prefix %}
+{% elseif canonical_page is defined and canonical_page is not empty %}
+	{% set canonical_url = 'https://www.gsredan.be/' ~ canonical_page %}
+{% else %}
+	{% set canonical_url = 'https://www.gsredan.be/' %}
+{% endif %}
 	{% block page_head %}{% endblock page_head %}
 </head>
 
@@ -302,7 +334,7 @@
 			<div class="footer-legal d-md-flex justify-content-between gap-3">
 				<p class="mb-1 mb-md-0">© <span class="current-year">{{ "now"|date("Y") }}</span> GS Redan. <span>{% trans 'All rights reserved.' %}</span></p>
 				<p class="mb-1 mb-md-0">{{ settings.footer_legal_entity|trans }} · {{ 'Company number:'|trans }} {{ settings.footer_company_number }}</p>
-				<p class="mb-0">{% trans 'Dug, knotted and coded in Brussels.' %}</p>
+				<p class="mb-0">{% trans 'Dug, knotted and coded in Brussels.' %} <span data-theme-mount class="ms-2"></span></p>
 			</div>
 		</div>
 	</footer>
@@ -310,7 +342,7 @@
 
 {% block scripts %}
 	<script defer src="/bootstrap.bundle.min.js?v=20261021a"></script>
-	<script defer src="/theme.js?v=20261202b"></script>
+	<script defer src="/theme.js?v=20261207a"></script>
 	<script defer src="/main.js?v=20261203b"></script>
 	{% include '_default/analytics.twig' %}
 {% endblock scripts %}

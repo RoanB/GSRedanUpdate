@@ -771,7 +771,9 @@ function build_calendar_chip(arg) {
  * Fullcalendar month view on the admin calendar page (#admin-calendar).
  *
  * Events come from the /admin/calendar?action=events JSON endpoint; clicks
- * follow the event URL (the edit screen). Reload keeps the current date.
+ * follow the event URL (the edit screen), clicks on an empty day start a
+ * new event prefilled with that date (?action=edit&date=). Reload keeps
+ * the current date.
  */
 function init_admin_calendar() {
 	var element = document.getElementById('admin-calendar');
@@ -813,6 +815,13 @@ function init_admin_calendar() {
 				}
 
 				window.location = url;
+			},
+			// Clicking an empty day starts a new event on that date: the
+			// edit screen prefills the start (a bare date becomes 09:00).
+			// The month view sends YYYY-MM-DD, the week view a full slot
+			// with its own time.
+			dateClick: function (info) {
+				window.location = '/admin/calendar?action=edit&date=' + encodeURIComponent(info.dateStr);
 			},
 			// Force the category colour on the chip as an inline style. The
 			// colour is also applied by Fullcalendar itself from the event's

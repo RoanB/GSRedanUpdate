@@ -13,7 +13,7 @@
 #}
 {% set module_path = env.module.get_module_path() %}
 {% set content_modules = ['/admin/calendar', '/admin/download'] %}
-{% set administration_modules = ['/admin/user', '/admin/settings'] %}
+{% set administration_modules = ['/admin/user', '/admin/settings', '/admin/calendar/settings'] %}
 
 <ul class="navbar-nav">
 	<li class="nav-item">
@@ -43,6 +43,9 @@
 		<div class="dropdown-menu">
 			<a class="dropdown-item{% if module_path == '/admin/user' %} active{% endif %}" href="/admin/user">
 				{{ tabler.icon('user') }} {% trans "Users" %}
+			</a>
+			<a class="dropdown-item{% if module_path == '/admin/calendar/settings' %} active{% endif %}" href="/admin/calendar/settings">
+				{{ tabler.icon('calendar') }} {% trans "Calendar" %}
 			</a>
 			<a class="dropdown-item{% if module_path == '/admin/settings' %} active{% endif %}" href="/admin/settings">
 				{{ tabler.icon('settings') }} {% trans "Settings" %}

@@ -25,23 +25,6 @@ class Calendar extends Base {
 
 		$template = \Skeleton\Application\Web\Template::get();
 
-		$template->assign('server_scheme', $_SERVER['REQUEST_SCHEME'] ?? 'https');
-		$template->assign('server_host', $_SERVER['HTTP_HOST'] ?? '');
-
-		// General members-area link (files + calendar): the shared password
-		// in the query unlocks the whole area, no typing required. Same plain
-		// mirror as the admin file list share links (spec/07).
-		$members_access_token = (string)\Setting::get_by_name('download_password');
-		$template->assign('members_url', $members_access_token === '' ? '' : ($_SERVER['REQUEST_SCHEME'] ?? 'https') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . '/members?access=' . rawurlencode($members_access_token));
-
-		// The editing credentials some calendar clients require next to the
-		// URL: HTTP Basic user/password, matching the CalDAV backend
-		// (app/front/module/Caldav.php); defaults match the secret token in
-		// the edit URL.
-		$config = \Skeleton\Core\Config::get();
-		$template->assign('caldav_user', $config->calendar_caldav_user ?? 'redan');
-		$template->assign('caldav_password', $config->calendar_caldav_password ?? 'fD5D6A4Z');
-
 		$rows = [];
 		foreach (\Calendar_Event::get_upcoming_ordered() as $event) {
 			// The badge in the events list carries the category's own
@@ -149,6 +132,18 @@ class Calendar extends Base {
 			}
 
 			$template->assign($key, $value);
+		}
+
+		// Clicking an empty day in the month view lands here with ?date=:
+		// prefill the start with that day (a bare date becomes 09:00, a
+		// timed slot from the week view carries its own time). A value that
+		// does not parse is ignored, leaving the form blank.
+		if ($event_id === 0) {
+			$prefill = $this->prefill_start((string)($_GET['date'] ?? ''));
+
+			if ($prefill !== '') {
+				$template->assign('starts_at_display', $prefill);
+			}
 		}
 
 		if (isset($_POST['title'])) {
@@ -437,6 +432,43 @@ class Calendar extends Base {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Validate a ?date= prefill into a datetime-local start value
+	 *
+	 * The month view sends a bare date (the day cell), the week view a full
+	 * slot (Y-m-d\TH:i(:s)). A bare date becomes 09:00 so the field carries
+	 * a valid, editable time; a slot keeps its time. Anything else (empty,
+	 * malformed) yields an empty string: the form stays blank.
+	 *
+	 * @access private
+	 * @param string $date
+	 * @return string
+	 */
+	private function prefill_start(string $date): string {
+		$date = str_replace(' ', 'T', trim($date));
+
+		if ($date === '') {
+			return '';
+		}
+
+		foreach ([ 'Y-m-d\TH:i:s', 'Y-m-d\TH:i', 'Y-m-d' ] as $format) {
+			$datetime = \DateTime::createFromFormat($format, $date, new \DateTimeZone(\Calendar_Event::DISPLAY_TIMEZONE));
+
+			// createFromFormat rolls overflowing values over (99:99 becomes a
+			// later day) instead of failing: only a value that round-trips
+			// exactly is a real date.
+			if ($datetime !== false && $datetime->format($format) === $date) {
+				if ($format === 'Y-m-d') {
+					return $datetime->format('Y-m-d\T09:00');
+				}
+
+				return $datetime->format('Y-m-d\TH:i');
+			}
+		}
+
+		return '';
 	}
 
 	/**

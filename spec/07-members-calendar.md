@@ -70,7 +70,9 @@ the note there.
 `Admin\Calendar` (`admin/calendar`) show a "Members access link" info card with
 the general copyable URL (`/members?access=<password>`, unlocks files AND
 calendar) plus a warning that the URL embeds the shared password and grants the
-whole gate.
+whole gate. *(2026-12-07: the calendar's card moved to the new
+`/admin/calendar/settings` screen — the event page shows the calendar and the
+event list only. The files screen keeps its card.)*
 **2026-09-28: the two share links stated the same warning twice.** The card
 warned about the embedded password, and every file row repeated a red "Anyone
 with this URL can download this file without the password" under its name —

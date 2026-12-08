@@ -2,8 +2,8 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: front-en.1796216665\n"
-"PO-Revision-Date: 2026-12-02 13:04+0000\n"
+"Project-Id-Version: front-en.1796635473\n"
+"PO-Revision-Date: 2026-12-07 09:24+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -114,6 +114,9 @@ msgstr ""
 msgid "Archive"
 msgstr ""
 
+msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
+msgstr ""
+
 msgid "Ask a question"
 msgstr ""
 
@@ -171,6 +174,9 @@ msgstr ""
 msgid "Calendar link (live)"
 msgstr ""
 
+msgid "Calendar settings"
+msgstr ""
+
 msgid "Camps"
 msgstr ""
 
@@ -226,6 +232,9 @@ msgid "City"
 msgstr ""
 
 msgid "Click a row to download."
+msgstr ""
+
+msgid "Click an empty day to create an event on that date."
 msgstr ""
 
 msgid "close"
@@ -696,6 +705,9 @@ msgstr ""
 msgid "more than 2,000 metres of rope"
 msgstr ""
 
+msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
+msgstr ""
+
 msgid "Name"
 msgstr ""
 
@@ -1068,6 +1080,9 @@ msgstr ""
 msgid "The next ten scheduled events, hidden ones included and flagged."
 msgstr ""
 
+msgid "The password behind the members gate and the access link above."
+msgstr ""
+
 msgid "The Rally"
 msgstr ""
 
@@ -1209,6 +1224,9 @@ msgstr ""
 msgid "What"
 msgstr ""
 
+msgid "What is caving (spéléologie)?"
+msgstr ""
+
 msgid "What is SRT?"
 msgstr ""
 
@@ -1219,6 +1237,9 @@ msgid "What we stand for"
 msgstr ""
 
 msgid "When"
+msgstr ""
+
+msgid "Where can you go caving in Belgium?"
 msgstr ""
 
 msgid "Where to find us"
@@ -1302,15 +1323,3 @@ msgstr ""
 msgid "≈ 250 participants from across Europe"
 msgstr ""
 
-
-msgid "What is caving (spéléologie)?"
-msgstr ""
-
-msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
-msgstr ""
-
-msgid "Where can you go caving in Belgium?"
-msgstr ""
-
-msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
-msgstr ""

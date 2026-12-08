@@ -1,17 +1,19 @@
 {% extends "_default/layout.public.twig" %}
 
+{% set canonical_page = 'rallye' %}
+
 {% block page_title %}{{ 'Rally'|trans }} {{ rally_year }}: GS Redan{% endblock page_title %}
 {% block page_description %}{% trans 'Basilica caving rally: 3 routes, 2,000+ metres of rope on the Koekelberg Basilica and a view all the way to the Atomium.' %}{% endblock page_description %}
 
 {% block page_head %}
-	<link rel="canonical" href="https://www.gsredan.be/rallye/">
+	<link rel="canonical" href="{{ canonical_url }}">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="GS Redan">
 	<meta property="og:title" content="{{ 'Rally'|trans }} {{ rally_year }}: GS Redan">
 	<meta property="og:description"
 		content="{% trans 'Basilica caving rally: 3 routes, 2,000+ metres of rope on the Koekelberg Basilica and a view all the way to the Atomium.' %}">
 	<meta property="og:image" content="https://www.gsredan.be/rallye-main.webp">
-	<meta property="og:url" content="https://www.gsredan.be/rallye/">
+	<meta property="og:url" content="{{ canonical_url }}">
 	<meta property="og:locale" content="fr_BE">
 	<meta property="og:locale:alternate" content="nl_BE">
 	<meta property="og:locale:alternate" content="en_GB">
@@ -54,6 +56,19 @@
 			"@type": "SportsOrganization",
 			"name": "Groupe Spéléo du Redan",
 			"url": "https://www.gsredan.be/"
+		},
+		"performer": {
+			"@type": "SportsOrganization",
+			"name": "Groupe Spéléo du Redan",
+			"url": "https://www.gsredan.be/"
+		},
+		{# No price yet (the registration is not open either, see the page
+		   copy): the Offer carries the page URL so the event stays eligible
+		   for rich results; add "price" + "priceCurrency" (and
+		   "availability") here once they are known. #}
+		"offers": {
+			"@type": "Offer",
+			"url": "https://www.gsredan.be/rallye/"
 		},
 		"url": "https://www.gsredan.be/rallye/"
 	}

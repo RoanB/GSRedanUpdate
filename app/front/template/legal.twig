@@ -1,17 +1,19 @@
 {% extends "_default/layout.public.twig" %}
 
+{% set canonical_page = 'legal' %}
+
 {% block page_title %}{{ 'Legal & privacy: GS Redan'|trans }}{% endblock page_title %}
 {% block page_description %}{% trans 'Legal notice, privacy, cookies and photo credits of the Groupe Spéléo du Redan website (non-profit 0474.156.883, Brussels).' %}{% endblock page_description %}
 
 {% block page_head %}
-	<link rel="canonical" href="https://www.gsredan.be/legal/">
+	<link rel="canonical" href="{{ canonical_url }}">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="GS Redan">
 	<meta property="og:title" content="{{ 'Legal & privacy: GS Redan'|trans }}">
 	<meta property="og:description"
 		content="{% trans 'Legal notice, privacy, cookies and photo credits of the Groupe Spéléo du Redan website (non-profit 0474.156.883, Brussels).' %}">
 	<meta property="og:image" content="https://www.gsredan.be/caving-banner.webp">
-	<meta property="og:url" content="https://www.gsredan.be/legal/">
+	<meta property="og:url" content="{{ canonical_url }}">
 	<meta property="og:locale" content="fr_BE">
 	<meta property="og:locale:alternate" content="nl_BE">
 	<meta property="og:locale:alternate" content="en_GB">

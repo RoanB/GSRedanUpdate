@@ -250,6 +250,27 @@ measurement.
 Tabler's `card-header` is a flex row, so a `card-title` paired with a
 `card-subtitle` must be wrapped together in a `<div>` to stack vertically.
 
+**Login page footer (2026-12-07).** The login layout had no footer, so the
+`/en/login` page showed neither the language selector nor the colour theme
+switcher that every other area has in its footer bar. The layout now renders
+the same chrome as the admin footer: a `footer.footer.footer-transparent`
+bar with the language list and a copyright column, plus the
+`data-theme-mount` placeholder theme.js fills with the small switcher —
+login is no longer the one Tabler page without the control.
+
+Structure: the card area moved into an outer `div.page` (Tabler makes
+`.page` a full-height flex column) with the previous `div.page.page-center`
+as its child, so the card stays vertically centred while the footer sits at
+the viewport bottom. `base.css` grew the child (`flex: 1 0 auto` under
+`.page .page-center`) and neutralises the double page chrome: the inner
+`.page` inherits Tabler's border/background/radius, which would paint a
+faint outline around the card area the outer page already carries. The
+language selector switches with `?language=xx` (session-based, handled in
+the front `Module` event), not the members footer's path mirroring — the
+login URL has no content to mirror and the session switch is what the
+simple admin footer uses too. `base.css` cache-buster bumped to
+`20261207a` in all three Tabler layouts.
+
 ## Block admin (`App\Front\Module\Admin\Block`)
 
 One screen (`template/admin/block.twig`) + one edit form
@@ -653,7 +674,57 @@ FullCalendar v6 bundles its own CSS at runtime (no css file to include).
   deletion (`Block::is_deletable()`); the server answers
   `/admin/block?delete_failed=1` and the template explains why.
 
+**2026-12-07 — settings split into their own tab + click-to-create:**
+
+- The event screen had become a settings page: the "Members access link"
+  card and the "Calendar in clients" card (CalDAV view/edit + ICS) sat
+  between the month view and the event list. Both moved to a new screen
+  `/admin/calendar/settings` — module `App\Front\Module\Admin\Calendar\Settings`
+  (file `module/Admin/Calendar/Settings.php`, the router resolves
+  `App\Front\Module\Admin\Calendar\Settings` from the path directly),
+  template `admin/calendar_settings.twig`. The Administration dropdown
+  gained the entry ("Calendar", calendar icon;
+  `administration_modules` lists the path so the group renders active);
+  the Content dropdown keeps the events screen. The membership password
+  card ("Download center password") moved here too, out of
+  `/admin/settings` — it feeds the access link rendered right above it.
+  Same handling as before (bcrypt hash for the members gate + plaintext
+  mirror for the links), now in `Admin\Calendar\Settings::display()`; the
+  card and its POST block left `Admin\Settings`.
+- `/admin/calendar` is reorganized: month view full width on top (card
+  subtitle "Click an empty day to create an event on that date."),
+  event list below, category legend in the calendar card footer. The
+  module stopped assigning the members/CalDAV template variables.
+- **Click a day → new event on that date.** fullcalendar's `dateClick`
+  (the interaction plugin ships inside the standard bundle) navigates to
+  `/admin/calendar?action=edit&date=<info.dateStr>` (base.js,
+  `init_admin_calendar`; month view sends a bare date, the week view a
+  timed slot). The add form (`display_edit` with `id=0`) prefills
+  `starts_at_display` through the new `Calendar::prefill_start()`: a bare
+  date becomes 09:00, a slot keeps its own time, and the value must
+  round-trip exactly (`createFromFormat` rolls `99:99` over instead of
+  failing, so only an exact re-format is accepted) — anything malformed
+  leaves the form blank. Verified in headless Chromium (2026-12-07):
+  synthetic mousedown+mouseup with real cell coordinates on 2026-12-14
+  fired `dateClick:2026-12-14` (`allDay=true`, month view — note: pointer
+  events alone do not trigger it, the interaction plugin listens for the
+  mousedown/mouseup drag pair), and the add form rendered with
+  `starts_at` prefilled `2026-12-14T09:00`; `/admin/calendar/settings`
+  resolves to the admin module (login redirect like every admin URL) and
+  renders both moved cards plus the password form.
+- `base.js` cache-buster bumped to `20261207a` in the three Tabler
+  layouts; new msgids (435 → 438) listed in 05-i18n.md.
+- **Clickable affordance (same day):** the admin grid gets a pointer
+  cursor on its day cells, day-number anchors and (week view) time
+  slots — scoped to `#admin-calendar` in `base.css` only, so the
+  read-only members grid keeps the default cursor. Verified in headless
+  Chromium (computed styles): admin day cell + number = `pointer`
+  (month view), week slot = `pointer`, members cell = `auto`, column
+  headers = `auto`. `base.css` buster bumped to `20261207b`.
+
 ## Live preview (edit screen)
+
+
 
 The edit screen gains a **preview pane**. **2026-09-17 rework:** the
 preview is a **full-width horizontal panel above the editor grid** that is

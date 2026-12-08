@@ -46,7 +46,7 @@
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-flags.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-payments.min.css" />
-	<link rel="stylesheet" href="/base.css?v=20261202d" />
+	<link rel="stylesheet" href="/base.css?v=20261207b" />
 
 	{% block header_css %}{% endblock header_css %}
 </head>
@@ -141,6 +141,11 @@
 							<li class="list-inline-item">
 								Copyright © {{ 'now'|date('Y') }} GS Redan.
 							</li>
+							<li class="list-inline-item">
+								{# Placeholder the shared theme.js fills with the small
+								   colour theme switcher; empty for no-JS visitors. #}
+								<span data-theme-mount></span>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -149,8 +154,8 @@
 	</div>
 	<script src="/tabler--core/dist/js/tabler.min.js"></script>
 	{% block footer_scripts %}{% endblock footer_scripts %}
-	<script src="/theme.js?v=20261202d"></script>
-	<script src="/base.js?v=20261202d"></script>
+	<script src="/theme.js?v=20261207a"></script>
+	<script src="/base.js?v=20261207a"></script>
 	{% include '_default/analytics.twig' %}
 </body>
 </html>

@@ -38,30 +38,70 @@
 	<link rel="apple-touch-icon" href="/favicon.jpg?v=20260918a" />
 
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
-	<link rel="stylesheet" href="/base.css?v=20261202d" />
+	<link rel="stylesheet" href="/base.css?v=20261207b" />
 
 	{% block header_css %}{% endblock header_css %}
 </head>
 <body>
-	<div class="page page-center">
-		<div class="container container-tight py-4">
-			<div class="text-center mb-4">
-				<a href="/" class="navbar-brand navbar-brand-autodark">
-					{{ tabler.icon('home') }}
-					<span>GS Redan</span>
-				</a>
-			</div>
-			{% if environment != 'production' %}
-				<div class="alert alert-warning text-center rounded-0 text-center d-block" role="alert">
-					<strong>{% trans 'Notice' %}</strong>: {% trans 'You are currently working in a test environment.' %}
+	{# The outer .page is a full-height flex column: the inner
+	   .page-center grows to fill it (base.css) and keeps the card
+	   vertically centred, while the footer sits at the viewport
+	   bottom. Same chrome as the admin and members footers: language
+	   selector and the placeholder theme.js fills with the small
+	   colour theme switcher. #}
+	<div class="page">
+		<div class="page page-center">
+			<div class="container container-tight py-4">
+				<div class="text-center mb-4">
+					<a href="/" class="navbar-brand navbar-brand-autodark">
+						{{ tabler.icon('home') }}
+						<span>GS Redan</span>
+					</a>
 				</div>
-			{% endif %}
-			{% block content %}{% endblock %}
+				{% if environment != 'production' %}
+					<div class="alert alert-warning text-center rounded-0 text-center d-block" role="alert">
+						<strong>{% trans 'Notice' %}</strong>: {% trans 'You are currently working in a test environment.' %}
+					</div>
+				{% endif %}
+				{% block content %}{% endblock %}
+			</div>
 		</div>
+		<footer class="footer footer-transparent d-print-none">
+			<div class="container-xl">
+				<div class="row text-center align-items-center flex-row-reverse">
+					<div class="col-lg-auto ms-lg-auto">
+						<ul class="list-inline list-inline-dots mb-0">
+							<li class="list-inline-item">
+								{% for language in languages %}
+									{% if language.id == env.session.language.id %}
+										<strong>{{ language.name_short|upper }}</strong>
+									{% else %}
+										<a class="link-secondary" href="?language={{ language.name_short }}">{{ language.name_short|upper }}</a>
+									{% endif %}
+									{% if loop.last == false %} - {% endif %}
+								{% endfor %}
+							</li>
+							<li class="list-inline-item">
+								{# Placeholder the shared theme.js fills with the small
+								   colour theme switcher; empty for no-JS visitors. #}
+								<span data-theme-mount></span>
+							</li>
+						</ul>
+					</div>
+					<div class="col-12 col-lg-auto mt-3 mt-lg-0">
+						<ul class="list-inline list-inline-dots mb-0">
+							<li class="list-inline-item">
+								Copyright © {{ 'now'|date('Y') }} GS Redan.
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</footer>
 	</div>
 	<script src="/tabler--core/dist/js/tabler.min.js"></script>
-	<script src="/theme.js?v=20261202d"></script>
-	<script src="/base.js?v=20261202d"></script>
+	<script src="/theme.js?v=20261207a"></script>
+	<script src="/base.js?v=20261207a"></script>
 	{% include '_default/analytics.twig' %}
 </body>
 </html>

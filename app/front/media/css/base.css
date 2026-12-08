@@ -115,6 +115,17 @@
 	min-height: 3rem;
 }
 
+/* The admin grid is clickable (dateClick starts an event on that day): the
+   pointer cursor says so. Scoped to #admin-calendar only — the read-only
+   members grid keeps the default cursor. The day-number anchor needs it
+   explicitly (its own default would win) and the week view gets the same
+   treatment on its time slots. */
+#admin-calendar .fc-daygrid-day,
+#admin-calendar .fc-daygrid-day-number,
+#admin-calendar .fc-timegrid-slot {
+	cursor: pointer;
+}
+
 #admin-calendar .fc-scrollgrid {
 	width: 100%;
 	border-collapse: collapse;
@@ -310,6 +321,19 @@
 	padding-bottom: .5rem;
 	background-color: rgba(255, 255, 255, .85);
 	backdrop-filter: blur(4px);
+}
+
+/* Login layout: the outer .page is a full-height flex column and the inner
+   .page-center (itself .page: flex column, justify-content center) grows to
+   fill it, so the card stays vertically centred while the footer sits at
+   the viewport bottom. The inner .page also inherits Tabler's page chrome
+   (border, background, radius) from its .page class, which would paint a
+   faint outline around the card area; the outer .page already carries it. */
+.page .page-center {
+	flex: 1 0 auto;
+	border: 0;
+	background: transparent;
+	border-radius: 0;
 }
 
 /* --------------------------------------------------------------------------

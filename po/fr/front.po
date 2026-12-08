@@ -2,8 +2,8 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: front-fr.1796216665\n"
-"PO-Revision-Date: 2026-12-02 13:04+0000\n"
+"Project-Id-Version: front-fr.1796635473\n"
+"PO-Revision-Date: 2026-12-07 09:24+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -114,6 +114,9 @@ msgstr "Sert aussi de login et d’adresse pour les mails de réinitialisation."
 msgid "Archive"
 msgstr "Archiver"
 
+msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
+msgstr "La spéléologie, telle que nous la pratiquons, est avant tout un sport : cordes, technique et travail d’équipe pour progresser dans les grottes et les gouffres, avec un peu de science et de géologie en chemin. Nous l’enseignons dans notre local sous la Basilique, puis nous allons la pratiquer dans les vraies grottes des Ardennes."
+
 msgid "Ask a question"
 msgstr "Poser une question"
 
@@ -171,6 +174,9 @@ msgstr "Le calendrier dans les applications"
 msgid "Calendar link (live)"
 msgstr "Lien calendrier (live)"
 
+msgid "Calendar settings"
+msgstr "Paramètres du calendrier"
+
 msgid "Camps"
 msgstr "Les camps"
 
@@ -227,6 +233,9 @@ msgstr "Ville"
 
 msgid "Click a row to download."
 msgstr "Cliquez sur une ligne pour télécharger."
+
+msgid "Click an empty day to create an event on that date."
+msgstr "Cliquez sur un jour libre pour créer un événement à cette date."
 
 msgid "close"
 msgstr "fermer"
@@ -696,6 +705,9 @@ msgstr "Min. 8 caractères."
 msgid "more than 2,000 metres of rope"
 msgstr "plus de 2 000 mètres de corde"
 
+msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
+msgstr "La plupart des grottes naturelles de Belgique se trouvent dans les Ardennes, le long de la bande calcaire qui va de Couvin à Liège. Chawresse, Trou d’Haquin et Trou de l’Église sont nos classiques. À Bruxelles, notre local sous la Basilique permet de s’entraîner sur corde toute l’année, et d’autres clubs équipent carrières et vieux forts (Barchon, Farciennes)."
+
 msgid "Name"
 msgstr "Nom"
 
@@ -1068,6 +1080,9 @@ msgstr "Le lien n'est valable qu'une seule fois et expire 24 heures après l'env
 msgid "The next ten scheduled events, hidden ones included and flagged."
 msgstr "Les dix prochains événements programmés, y compris les masqués (signalés)."
 
+msgid "The password behind the members gate and the access link above."
+msgstr "Le mot de passe derrière l'accès membres et le lien d'accès ci-dessus."
+
 msgid "The Rally"
 msgstr "Le Rallye"
 
@@ -1209,6 +1224,9 @@ msgstr "Mercredi après-midi (année scolaire)"
 msgid "What"
 msgstr "Quoi"
 
+msgid "What is caving (spéléologie)?"
+msgstr "Qu’est-ce que la spéléologie ?"
+
 msgid "What is SRT?"
 msgstr "Qu’est-ce que la SRT ?"
 
@@ -1220,6 +1238,9 @@ msgstr "Nos valeurs"
 
 msgid "When"
 msgstr "Quand"
+
+msgid "Where can you go caving in Belgium?"
+msgstr "Où fait-on de la spéléo en Belgique ?"
 
 msgid "Where to find us"
 msgstr "Où nous trouver"
@@ -1302,15 +1323,3 @@ msgstr "Code postal"
 msgid "≈ 250 participants from across Europe"
 msgstr "≈ 250 participants venus de toute l’Europe"
 
-
-msgid "What is caving (spéléologie)?"
-msgstr "Qu’est-ce que la spéléologie ?"
-
-msgid "As we practice it, caving (spéléologie, speleologie, speleology) is above all a sport: ropes, technique and teamwork to move through caves and potholes, with a bit of science and geology along the way. We teach it in our hall under the Basilica and then take it to the real caves of the Ardennes."
-msgstr "La spéléologie, telle que nous la pratiquons, est avant tout un sport : cordes, technique et travail d’équipe pour progresser dans les grottes et les gouffres, avec un peu de science et de géologie en chemin. Nous l’enseignons dans notre local sous la Basilique, puis nous allons la pratiquer dans les vraies grottes des Ardennes."
-
-msgid "Where can you go caving in Belgium?"
-msgstr "Où fait-on de la spéléo en Belgique ?"
-
-msgid "Most of Belgium’s natural caves lie in the Ardennes, along the limestone band that runs from Couvin to Liège. Chawresse, Trou d’Haquin and Trou de l’Église are our classics. In Brussels, our hall under the Basilica lets you train on ropes all year round, and other clubs rig quarries and old forts (Barchon, Farciennes)."
-msgstr "La plupart des grottes naturelles de Belgique se trouvent dans les Ardennes, le long de la bande calcaire qui va de Couvin à Liège. Chawresse, Trou d’Haquin et Trou de l’Église sont nos classiques. À Bruxelles, notre local sous la Basilique permet de s’entraîner sur corde toute l’année, et d’autres clubs équipent carrières et vieux forts (Barchon, Farciennes)."
